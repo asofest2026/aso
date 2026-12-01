@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <!-- Librería Lottie para reproducir animagologo.json -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <style>
     :root {
       --bg-deep: #180c2e;
@@ -88,74 +90,34 @@
     .container { max-width: 680px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
 
     /* =========================================================
-       HERO Y ANIMACIÓN DINÁMICA PERIÓDICA DEL LOGO PNG
+       HERO Y ANIMACIÓN LOTTIE CON FLOTACIÓN CONTINUA
     ========================================================= */
     .hero { text-align: center; padding: 0.75rem 0 2.75rem; }
 
     .floating-logo-box {
       position: relative;
       display: inline-block;
-      margin-bottom: 1.25rem;
-      overflow: hidden;
-      border-radius: 24px;
-      animation: logoDynamicCycle 5.5s ease-in-out infinite;
+      width: 340px;
+      max-width: 86vw;
+      margin: 0 auto 1.25rem;
+      animation: logoFloatSubtle 4.5s ease-in-out infinite;
       filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+      will-change: transform;
     }
 
-    .floating-logo-box::after {
-      content: "";
-      position: absolute;
-      top: -20%;
-      left: -60%;
-      width: 45%;
-      height: 140%;
-      background: linear-gradient(
-        115deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.05) 35%,
-        rgba(255, 255, 255, 0.65) 50%,
-        rgba(255, 255, 255, 0.05) 65%,
-        transparent 100%
-      );
-      transform: skewX(-20deg);
-      animation: logoShimmerSweep 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes logoDynamicCycle {
-      0%, 100% {
-        transform: translateY(0px) scale(1) rotate(0deg);
-        clip-path: inset(0 0% 0 0);
-      }
-      12% {
-        transform: translateY(-6px) scale(1.03) rotate(-1deg);
-      }
-      24% {
-        transform: translateY(0px) scale(1) rotate(0deg);
-      }
-      58% {
-        transform: scale(0.96);
-        clip-path: inset(0 100% 0 0);
-      }
-      72% {
-        transform: scale(1.05) rotate(1deg);
-        clip-path: inset(0 0% 0 0);
-      }
-      78% {
-        transform: scale(1) rotate(0deg);
-      }
-    }
-
-    @keyframes logoShimmerSweep {
-      0%, 55% { left: -60%; }
-      78%, 100% { left: 140%; }
-    }
-
-    .hero-logo-png {
-      width: 310px;
-      max-width: 82vw;
+    #lottie-hero-logo {
+      width: 100%;
       height: auto;
       display: block;
+    }
+
+    @keyframes logoFloatSubtle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
     }
 
     .event-date-badge {
@@ -487,7 +449,7 @@
       padding: 0.85rem 1.25rem 0.6rem;
       border-bottom: 1px solid rgba(3, 31, 14, 0.14);
       background: rgba(255, 255, 255, 0.22);
-      padding-right: 3.1rem; /* Espacio para el botón X de cerrar */
+      padding-right: 3.1rem;
     }
 
     .ticket-brand-logo {
@@ -512,7 +474,6 @@
       position: relative;
     }
 
-    /* ÍCONO CHECK VISTO GIGANTE Y ANIMADO */
     .check-hero-circle {
       width: 68px;
       height: 68px;
@@ -532,7 +493,6 @@
       50% { transform: scale(1.09); }
     }
 
-    /* TÍTULO PRINCIPAL GIGANTE */
     .status-approved {
       font-size: clamp(1.7rem, 6vw, 2rem);
       font-weight: 900;
@@ -543,7 +503,6 @@
       margin-bottom: 0.85rem;
     }
 
-    /* NOMBRE DEL ASISTENTE MUY DESTACADO */
     .attendee-hero-box {
       background: rgba(255, 255, 255, 0.93);
       padding: 0.95rem 0.85rem;
@@ -567,7 +526,6 @@
       line-height: 1.2;
     }
 
-    /* MUESCAS LATERALES Y LÍNEA TROQUELADA */
     .ticket-perforation {
       position: relative;
       height: 26px;
@@ -595,7 +553,6 @@
       border-top: 2px dashed rgba(3, 31, 14, 0.45);
     }
 
-    /* TALÓN INFERIOR CON CÓDIGO DE BARRAS, CÉDULA Y RELOJ COMPACTO */
     .ticket-stub-section {
       padding: 0.4rem 1.15rem 1.15rem;
       background: rgba(3, 31, 14, 0.12);
@@ -761,7 +718,6 @@
     .gauge-center-text span { font-size: 1.7rem; font-weight: 900; color: var(--accent-cyan); }
     .gauge-center-text small { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
 
-    /* TARJETAS KPI RESPONSIVAS CON ÍCONOS DE PERSONAS */
     .kpi-cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -858,10 +814,10 @@
   </header>
 
   <main class="container">
-    <!-- HERO PRINCIPAL CON PNG FLOTANTE Y ANIMACIÓN PERIÓDICA -->
+    <!-- HERO PRINCIPAL CON ANIMACIÓN LOTTIE FLOTANTE -->
     <section class="hero">
-      <div class="floating-logo-box">
-        <img src="asofestlogopng.png" alt="Aso Fest 2026" class="hero-logo-png" />
+      <div class="floating-logo-box" aria-label="Aso Fest 2026">
+        <div id="lottie-hero-logo"></div>
       </div>
 
       <div>
@@ -1042,7 +998,6 @@
           </div>
 
           <div class="ticket-top-section">
-            <!-- ÍCONO CHECK VISTO PROTAGONISTA -->
             <div class="check-hero-circle">
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
@@ -1057,12 +1012,10 @@
             </div>
           </div>
 
-          <!-- MUESCAS LATERALES Y LÍNEA TROQUELADA -->
           <div class="ticket-perforation">
             <div class="dashed-line"></div>
           </div>
 
-          <!-- TALÓN INFERIOR CON CÓDIGO DE BARRAS, CÉDULA Y RELOJ COMPACTO -->
           <div class="ticket-stub-section">
             <div class="barcode-visual"></div>
             <div class="stub-meta-row">
@@ -1093,7 +1046,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: DASHBOARD ADMINISTRADOR (RESPONSIVO Y SIN TABLA DE NOMBRES) -->
+  <!-- MODAL 2: DASHBOARD ADMINISTRADOR -->
   <div id="adminModal" class="modal-overlay hidden">
     <div class="admin-panel">
       <div class="admin-header">
@@ -1129,7 +1082,6 @@
           <span id="roleBadge" style="background:rgba(255,255,255,0.12); padding:0.2rem 0.6rem; border-radius:6px;">Control de Puerta</span>
         </div>
 
-        <!-- GRÁFICO CIRCULAR ANIMADO -->
         <div class="gauge-wrapper">
           <div class="gauge-card">
             <svg class="progress-ring" width="168" height="168">
@@ -1143,7 +1095,6 @@
           </div>
         </div>
 
-        <!-- SOLO 3 TARJETAS KPI CON ÍCONOS DE PERSONAS -->
         <div class="kpi-cards">
           <div class="kpi-box kpi-total-card">
             <svg class="kpi-person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1176,7 +1127,6 @@
           </div>
         </div>
 
-        <!-- BOTONES DE GESTIÓN -->
         <div class="admin-actions-grid">
           <label for="csvFileInput" id="btnUploadWrapper" class="btn-tool btn-upload hidden">📤 Cargar CSV (Inscritos)</label>
           <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
@@ -1188,6 +1138,30 @@
     </div>
   </div>
 
+  <!-- SCRIPT PARA ANIMACIÓN LOTTIE DEL LOGO PRINCIPAL -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const lottieContainer = document.getElementById("lottie-hero-logo");
+      if (lottieContainer && window.lottie) {
+        const PAUSA_ENTRE_BUCLES_MS = 6000; // 6 segundos en reposo flotando antes de repetir
+        const heroAnim = lottie.loadAnimation({
+          container: lottieContainer,
+          renderer: "svg",
+          loop: false,
+          autoplay: true,
+          path: "animagologo.json"
+        });
+
+        heroAnim.addEventListener("complete", () => {
+          setTimeout(() => {
+            heroAnim.goToAndPlay(0, true);
+          }, PAUSA_ENTRE_BUCLES_MS);
+        });
+      }
+    });
+  </script>
+
+  <!-- SCRIPT PRINCIPAL DE FIREBASE Y CONTROL DE ACCESO -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
