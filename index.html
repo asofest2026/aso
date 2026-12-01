@@ -6,38 +6,40 @@
   <title>Aso Fest 2026 | Control de Acceso & Evento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #1e1038;
-      --bg-purple: #2c1a4d;
+      --bg-deep: #180c2e;
+      --bg-card: #231340;
+      --border-subtle: rgba(255, 255, 255, 0.1);
       --accent-cyan: #29abe2;
       --accent-magenta: #e6007e;
       --accent-yellow: #fcee21;
       --valid-green: #00e676;
       --error-red: #ff1744;
       --text-white: #ffffff;
-      --text-muted: #d1c4e9;
+      --text-muted: #b8a9d6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background: radial-gradient(circle at top right, #432371, var(--bg-deep) 70%);
+      background: radial-gradient(circle at top center, #381d66 0%, var(--bg-deep) 65%);
       color: var(--text-white);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
+    /* Patrón de fondo */
     .bg-pattern {
       position: fixed;
       inset: 0;
       background-image: url('asofest1.svg');
       background-repeat: repeat;
       background-size: 320px auto;
-      opacity: 0.06;
+      opacity: 0.05;
       pointer-events: none;
       z-index: -2;
     }
@@ -45,222 +47,282 @@
     .bg-beams {
       position: fixed;
       inset: 0;
-      background: linear-gradient(125deg, transparent 40%, rgba(230, 0, 126, 0.14) 65%, rgba(41, 171, 226, 0.18) 100%);
+      background: linear-gradient(135deg, transparent 35%, rgba(230, 0, 126, 0.12) 65%, rgba(41, 171, 226, 0.16) 100%);
       pointer-events: none;
       z-index: -1;
     }
 
+    /* NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
-      background: rgba(30, 16, 56, 0.88);
+      background: rgba(24, 12, 46, 0.88);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid var(--border-subtle);
       z-index: 50;
     }
 
     .nav-container {
-      max-width: 1100px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .nav-logo { height: 42px; width: auto; }
+    .nav-logo { height: 40px; width: auto; }
 
     .nav-links { display: flex; align-items: center; gap: 1.25rem; }
-    .nav-links a { color: var(--text-white); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .nav-links a { color: var(--text-white); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
 
     .btn-nav-cta {
       background: var(--accent-cyan);
       color: #110824;
       border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-
-    .hero { text-align: center; padding: 1.5rem 0 3rem; }
-
-    .logo-sticker-wrapper {
-      display: inline-block;
-      padding: 1rem 1.5rem;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 28px;
-      box-shadow: 0 12px 35px rgba(230, 0, 126, 0.35), 0 0 0 5px rgba(255, 255, 255, 0.25);
-      margin-bottom: 1.5rem;
-      animation: floatLogo 4s ease-in-out infinite;
-    }
-
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-6px) rotate(1deg); }
-    }
-
-    .hero-logo { width: 240px; max-width: 72vw; height: auto; display: block; }
-
-    .event-date-badge {
-      display: inline-block;
-      background: rgba(252, 238, 33, 0.15);
-      border: 1px solid var(--accent-yellow);
-      color: var(--accent-yellow);
-      padding: 0.4rem 1rem;
+      padding: 0.45rem 1rem;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+
+    /* HERO CON LOGO PNG FLOTANTE */
+    .hero { text-align: center; padding: 1rem 0 2.75rem; }
+
+    .floating-logo-box {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      animation: floatLogo 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .hero-logo-png {
+      width: 310px;
+      max-width: 82vw;
+      height: auto;
+      display: block;
+    }
+
+    .event-date-badge {
+      display: inline-block;
+      background: rgba(252, 238, 33, 0.14);
+      border: 1px solid rgba(252, 238, 33, 0.65);
+      color: var(--accent-yellow);
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
       letter-spacing: 1px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1.75rem;
     }
 
-    .hero-title {
-      font-size: clamp(1.8rem, 5vw, 3rem);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 2rem;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .countdown-wrapper { margin-bottom: 2.5rem; }
-    .countdown-label { font-size: 0.8rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; }
+    /* CONTADOR REGRESIVO */
+    .countdown-wrapper { margin-bottom: 2.25rem; }
+    .countdown-label { font-size: 0.78rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; }
 
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      max-width: 480px;
+      gap: 0.65rem;
+      max-width: 440px;
       margin: 0 auto;
     }
 
     .time-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 0.9rem 0.5rem;
+      padding: 0.85rem 0.4rem;
       backdrop-filter: blur(8px);
     }
 
     .time-card span {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
       font-weight: 800;
       color: var(--text-white);
     }
 
     .time-card.highlight-sec span { color: var(--accent-yellow); }
-    .time-card small { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .time-card small { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
 
+    /* BOTÓN PRINCIPAL GENERA TU BOLETO */
     .btn-giant-cta {
       background: linear-gradient(135deg, var(--accent-magenta), #ff2a85);
       color: white;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      padding: 1.25rem 2.5rem;
-      font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      padding: 1.15rem 2.4rem;
+      font-size: clamp(1.1rem, 3.5vw, 1.35rem);
       font-weight: 900;
-      border-radius: 20px;
+      border-radius: 18px;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(230, 0, 126, 0.6);
+      box-shadow: 0 10px 30px rgba(230, 0, 126, 0.55);
       transition: transform 0.2s, box-shadow 0.2s;
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
-    .btn-giant-cta:hover { transform: scale(1.04); box-shadow: 0 14px 40px rgba(230, 0, 126, 0.85); }
+    .btn-giant-cta:hover { transform: scale(1.03); box-shadow: 0 14px 36px rgba(230, 0, 126, 0.8); }
 
-    .cta-subtext { margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+    .cta-subtext { margin-top: 0.9rem; font-size: 0.86rem; color: var(--text-muted); }
     .cta-subtext strong { color: var(--accent-yellow); }
 
-    .glass-section {
-      background: rgba(44, 26, 77, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 2rem 1.5rem;
-      margin-bottom: 2rem;
+    /* SECCIONES ESTILO LIMPIO (AGENDA Y RESTRICCIONES) */
+    .section-block { margin-bottom: 2.5rem; }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header-row svg { width: 24px; height: 24px; color: #c084fc; flex-shrink: 0; }
+    .section-header-row h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-white); }
+
+    /* AGENDA VERTICAL CON LÍNEA CONECTORA */
+    .agenda-card {
+      background: rgba(35, 19, 64, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 0.5rem 1.25rem;
       backdrop-filter: blur(10px);
     }
 
-    .section-title {
-      text-align: center;
-      font-size: 1.5rem;
-      font-weight: 900;
-      margin-bottom: 1.75rem;
-      color: var(--accent-cyan);
-      letter-spacing: 1px;
+    .agenda-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
     }
 
-    .timeline { display: flex; flex-direction: column; gap: 1rem; }
+    .agenda-row:last-child { border-bottom: none; }
 
-    .timeline-item {
+    .agenda-left { display: flex; align-items: center; gap: 1rem; }
+
+    .agenda-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+      min-width: 52px;
+    }
+
+    .agenda-dot-line {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+    }
+
+    .agenda-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid #c084fc;
+      background: var(--bg-card);
+      z-index: 2;
+    }
+
+    .agenda-row:first-child .agenda-dot,
+    .agenda-row:last-child .agenda-dot {
+      background: #c084fc;
+    }
+
+    .agenda-title { font-weight: 700; font-size: 0.95rem; color: var(--text-white); }
+    .agenda-icon { color: var(--text-muted); opacity: 0.65; width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* TARJETAS DE RESTRICCIONES */
+    .rules-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    .rule-item {
       display: flex;
       align-items: flex-start;
       gap: 1rem;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 1rem;
-      border-radius: 14px;
+      background: rgba(35, 19, 64, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.15rem;
+      backdrop-filter: blur(10px);
     }
 
-    .time-pill {
+    .rule-item.rule-highlight {
+      border-color: rgba(252, 238, 33, 0.6);
+      background: rgba(252, 238, 33, 0.06);
+    }
+
+    .rule-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #c084fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rule-highlight .rule-badge-icon {
       background: var(--accent-yellow);
-      color: #1e1038;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 800;
-      padding: 0.4rem 0.75rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      color: #180c2e;
     }
 
-    .timeline-content h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .timeline-content p { font-size: 0.88rem; color: var(--text-muted); }
+    .rule-text h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .rule-highlight .rule-text h3 { color: var(--accent-yellow); }
+    .rule-text p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
 
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-    }
-
-    .rule-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 1.25rem;
-      border-radius: 16px;
-    }
-
-    .rule-priority { border-color: var(--accent-yellow); background: rgba(252, 238, 33, 0.08); }
-    .rule-icon { font-size: 1.6rem; display: block; margin-bottom: 0.5rem; }
-    .rule-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
-    .rule-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
-
+    /* FOOTER */
     .footer {
-      text-align: center;
-      padding: 2rem 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .btn-admin-link {
-      margin-top: 0.75rem;
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.5);
-      padding: 0.3rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      border: none;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
+      opacity: 0.75;
     }
+
+    .btn-admin-link:hover { opacity: 1; color: white; }
 
     .hidden { display: none !important; }
 
+    /* =========================================================
+       MODALES Y BOLETO CON FORMA DE ENTRADA DE CONCIERTO
+    ========================================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(12, 6, 26, 0.88);
+      background: rgba(10, 5, 22, 0.88);
       backdrop-filter: blur(8px);
       display: flex;
       justify-content: center;
@@ -270,22 +332,30 @@
     }
 
     .modal-card {
-      background: #281647;
-      border: 2px solid rgba(255, 255, 255, 0.15);
+      background: #231340;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px;
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       padding: 1.75rem 1.5rem;
       position: relative;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Contenedor especial transparente cuando se muestra el boleto tipo concierto */
+    .modal-card.ticket-mode {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0.5rem;
     }
 
     .modal-close {
       position: absolute;
       top: 14px;
       right: 16px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border: none;
       color: white;
       width: 34px;
@@ -293,21 +363,22 @@
       border-radius: 50%;
       font-size: 1.3rem;
       cursor: pointer;
+      z-index: 20;
     }
 
-    .modal-logo { width: 140px; margin-bottom: 1rem; }
-    .modal-desc { font-size: 0.92rem; color: var(--text-muted); margin: 0.5rem 0 1.25rem; line-height: 1.5; }
+    .modal-logo { width: 155px; margin: 0 auto 1rem; display: block; }
+    .modal-desc { font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0 1.25rem; line-height: 1.45; }
 
     #cedulaInput, #adminPassInput, #adminUserSelect {
       width: 100%;
       padding: 0.95rem;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
       text-align: center;
       border-radius: 14px;
       border: 2px solid var(--accent-cyan);
-      background: #180c2e;
+      background: #140926;
       color: white;
       margin-bottom: 1rem;
     }
@@ -326,15 +397,17 @@
       cursor: pointer;
     }
 
-    .ticket-live-card {
-      border-radius: 20px;
-      padding: 1.5rem 1.1rem;
-      color: #052914;
-      background: linear-gradient(-45deg, #00e676, #69f0ae, #00c853, #b9f6ca);
+    /* DISEÑO DE BOLETO TIPO CONCIERTO (CON MUESCAS Y TALÓN TROQUELADO) */
+    .concert-ticket {
+      position: relative;
+      border-radius: 24px;
+      color: #042411;
+      background: linear-gradient(-45deg, #00e676, #69f0ae, #00c853, #a5d6a7);
       background-size: 300% 300%;
-      animation: liveGradientShift 3s ease infinite;
-      box-shadow: 0 0 30px rgba(0, 230, 118, 0.55);
-      border: 3px solid #ffffff;
+      animation: liveGradientShift 2.8s ease infinite;
+      box-shadow: 0 18px 45px rgba(0, 230, 118, 0.45);
+      overflow: hidden;
+      text-align: center;
     }
 
     @keyframes liveGradientShift {
@@ -343,17 +416,30 @@
       100% { background-position: 0% 50%; }
     }
 
+    .ticket-top-section {
+      padding: 1.6rem 1.25rem 1.25rem;
+      position: relative;
+    }
+
+    .ticket-event-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      opacity: 0.75;
+      margin-bottom: 0.5rem;
+    }
+
     .live-security-banner {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(5, 41, 20, 0.85);
+      background: #042411;
       color: #69f0ae;
-      padding: 0.35rem 0.8rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 800;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
     .pulse-dot {
@@ -361,28 +447,111 @@
       height: 9px;
       background: #00e676;
       border-radius: 50%;
-      animation: pingDot 1s infinite;
+      animation: pingDot 0.9s infinite;
     }
 
     @keyframes pingDot {
       0% { transform: scale(0.9); opacity: 1; }
-      50% { transform: scale(1.5); opacity: 0.4; }
+      50% { transform: scale(1.55); opacity: 0.35; }
       100% { transform: scale(0.9); opacity: 1; }
     }
 
-    .status-approved { font-size: 1.55rem; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 0.85rem; }
+    .status-approved {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
 
-    .live-clock-box { background: #052914; color: #00e676; padding: 0.65rem; border-radius: 12px; margin-bottom: 1rem; }
-    .live-clock-box small { display: block; font-size: 0.65rem; letter-spacing: 1.5px; color: #a5d6a7; }
-    .live-clock-digits { font-family: 'JetBrains Mono', monospace; font-size: 1.65rem; font-weight: 800; }
+    .live-clock-box {
+      background: #042411;
+      color: #00e676;
+      padding: 0.6rem;
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+    }
 
-    .attendee-details { background: rgba(255, 255, 255, 0.85); padding: 0.9rem; border-radius: 12px; margin-bottom: 0.9rem; }
-    .detail-label { font-size: 0.7rem; font-weight: 800; opacity: 0.7; }
-    .attendee-name { font-size: 1.2rem; font-weight: 900; margin: 0.2rem 0; text-transform: uppercase; }
-    .attendee-id { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem; }
+    .live-clock-box small {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 1.5px;
+      color: #a5d6a7;
+    }
 
-    .guard-instruction { font-size: 0.8rem; font-weight: 700; background: rgba(255, 255, 255, 0.6); padding: 0.55rem; border-radius: 8px; }
+    .live-clock-digits {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
 
+    .attendee-details {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0.9rem 0.75rem;
+      border-radius: 14px;
+    }
+
+    .detail-label { font-size: 0.68rem; font-weight: 800; opacity: 0.65; letter-spacing: 1px; }
+    .attendee-name { font-size: 1.18rem; font-weight: 900; margin: 0.25rem 0; text-transform: uppercase; line-height: 1.2; }
+    .attendee-id { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.05rem; }
+
+    /* LÍNEA TROQUELADA Y MUESCAS LATERALES DE BOLETO */
+    .ticket-perforation {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: #0e071c;
+      border-radius: 50%;
+      top: 0;
+    }
+
+    .ticket-perforation::before { left: -14px; }
+    .ticket-perforation::after { right: -14px; }
+
+    .dashed-line {
+      width: calc(100% - 36px);
+      border-top: 3px dashed rgba(4, 36, 17, 0.45);
+    }
+
+    /* TALÓN INFERIOR DEL BOLETO */
+    .ticket-stub-section {
+      padding: 0.6rem 1.25rem 1.35rem;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .barcode-visual {
+      height: 34px;
+      width: 82%;
+      margin: 0 auto 0.55rem;
+      background: repeating-linear-gradient(
+        90deg,
+        #042411 0px, #042411 3px,
+        transparent 3px, transparent 6px,
+        #042411 6px, #042411 7px,
+        transparent 7px, transparent 11px,
+        #042411 11px, #042411 15px,
+        transparent 15px, transparent 18px
+      );
+      opacity: 0.85;
+    }
+
+    .guard-instruction {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    /* ALERTA ROJA */
     .ticket-error-card {
       background: linear-gradient(135deg, #b71c1c, #ff1744);
       color: white;
@@ -392,20 +561,23 @@
     }
 
     .error-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    .error-text { margin-top: 0.75rem; font-size: 0.98rem; line-height: 1.45; font-weight: 600; }
+    .error-text { margin-top: 0.75rem; font-size: 0.96rem; line-height: 1.45; font-weight: 600; }
 
     .btn-secondary-action {
       margin-top: 1rem;
       width: 100%;
       padding: 0.85rem;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: white;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
+    /* =========================================================
+       DASHBOARD ADMINISTRADOR
+    ========================================================= */
     .admin-panel {
       background: #1b0f33;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -463,11 +635,13 @@
     .kpi-yellow h3 { color: var(--accent-yellow); }
 
     .admin-tools-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-bottom: 1rem; }
-    .search-box input { padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: #120924; color: white; min-width: 260px; }
+    .search-box input { padding: 0.65rem 1rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: #120924; color: white; min-width: 250px; }
     .csv-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .btn-tool { padding: 0.65rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; border: none; }
+    .btn-tool { padding: 0.65rem 0.95rem; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; border: none; }
     .btn-upload { background: var(--accent-magenta); color: white; }
     .btn-export { background: var(--accent-cyan); color: #110824; }
+    .btn-reset { background: #ff1744; color: white; }
+
     .upload-status { background: rgba(41, 171, 226, 0.15); border: 1px solid var(--accent-cyan); padding: 0.65rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.85rem; }
 
     .table-wrapper { overflow-x: auto; background: rgba(0, 0, 0, 0.25); border-radius: 14px; }
@@ -482,9 +656,10 @@
   <div class="bg-pattern"></div>
   <div class="bg-beams"></div>
 
+  <!-- NAVEGACIÓN -->
   <header class="navbar">
     <div class="nav-container">
-      <img src="asofestlogo.svg" alt="Aso Fest Logo" class="nav-logo" />
+      <img src="asofestlogopng.png" alt="Aso Fest Logo" class="nav-logo" />
       <nav class="nav-links">
         <a href="#agenda">Agenda</a>
         <a href="#info">Restricciones</a>
@@ -494,13 +669,15 @@
   </header>
 
   <main class="container">
+    <!-- HERO PRINCIPAL CON PNG FLOTANTE -->
     <section class="hero">
-      <div class="logo-sticker-wrapper">
-        <img src="asofestlogo.svg" alt="Aso Fest" class="hero-logo" />
+      <div class="floating-logo-box">
+        <img src="asofestlogopng.png" alt="Aso Fest 2026" class="hero-logo-png" />
       </div>
 
-      <p class="event-date-badge">VIERNES 5 DE DICIEMBRE • 12:00 PM</p>
-      <h1 class="hero-title">¡LA FIESTA QUE LO CAMBIA TODO!</h1>
+      <div>
+        <p class="event-date-badge">VIERNES 5 DE DICIEMBRE • 12:00 PM</p>
+      </div>
 
       <div id="countdownBox" class="countdown-wrapper">
         <p class="countdown-label">FALTAN PARA EL INICIO:</p>
@@ -521,86 +698,121 @@
       </div>
     </section>
 
-    <section id="agenda" class="glass-section">
-      <h2 class="section-title">AGENDA DEL EVENTO</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="time-pill">12:00</span>
-          <div class="timeline-content">
-            <h3>Apertura de Puertas y Bienvenida</h3>
-            <p>Habilitación de boletos digitales en puerta y música de recepción.</p>
+    <!-- AGENDA DEL EVENTO -->
+    <section id="agenda" class="section-block">
+      <div class="section-header-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <h2>Agenda del evento</h2>
+      </div>
+
+      <div class="agenda-card">
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">12:00</span>
+            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <span class="agenda-title">Apertura de puertas y bienvenida</span>
           </div>
+          <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
         </div>
-        <div class="timeline-item">
-          <span class="time-pill">13:30</span>
-          <div class="timeline-content">
-            <h3>Presentación Grupo X</h3>
-            <p>Show musical en vivo para encender la tarde.</p>
+
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">13:30</span>
+            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <span class="agenda-title">Presentación Grupo X</span>
           </div>
+          <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </div>
-        <div class="timeline-item">
-          <span class="time-pill">15:30</span>
-          <div class="timeline-content">
-            <h3>Sorteo de Premios</h3>
-            <p>Participan todos los asistentes registrados dentro del evento.</p>
+
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">15:30</span>
+            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <span class="agenda-title">Sorteo de premios</span>
           </div>
+          <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
         </div>
-        <div class="timeline-item">
-          <span class="time-pill">17:00</span>
-          <div class="timeline-content">
-            <h3>Presentación Grupo Y</h3>
-            <p>Concierto estelar en tarima principal.</p>
+
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">17:00</span>
+            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <span class="agenda-title">Presentación Grupo Y</span>
           </div>
+          <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </div>
-        <div class="timeline-item">
-          <span class="time-pill">19:00</span>
-          <div class="timeline-content">
-            <h3>Gran Sorteo Final y Cierre</h3>
-            <p>Premios mayores y despedida oficial del Aso Fest.</p>
+
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">19:00</span>
+            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <span class="agenda-title">Gran sorteo estelar y cierre</span>
           </div>
+          <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
       </div>
     </section>
 
-    <section id="info" class="glass-section">
-      <h2 class="section-title">INFO IMPORTANTE Y RESTRICCIONES</h2>
-      <div class="rules-grid">
-        <div class="rule-card rule-priority">
-          <span class="rule-icon">🚪</span>
-          <h3>Genera tu Boleto en Puerta</h3>
-          <p><strong>No generes tu boleto desde casa.</strong> Actívalo únicamente frente al guardia al ingresar para evitar bloquear tu entrada.</p>
+    <!-- ANTES DE INGRESAR / RESTRICCIONES -->
+    <section id="info" class="section-block">
+      <div class="section-header-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <h2>Antes de ingresar</h2>
+      </div>
+
+      <div class="rules-stack">
+        <div class="rule-item rule-highlight">
+          <div class="rule-badge-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="rule-text">
+            <h3>Genera tu boleto únicamente en la puerta</h3>
+            <p>Activa tu pase frente al filtro de ingreso del Aso Fest para evitar quemar o bloquear tu entrada antes de llegar.</p>
+          </div>
         </div>
-        <div class="rule-card">
-          <span class="rule-icon">🪪</span>
-          <h3>Boleto Personal e Intransferible</h3>
-          <p>Cada número de cédula habilita <strong>un único ingreso</strong>. El guardia verificará la pantalla activa en tiempo real.</p>
+
+        <div class="rule-item">
+          <div class="rule-badge-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+          </div>
+          <div class="rule-text">
+            <h3>Boleto personal e intransferible</h3>
+            <p>Tu boleto digital está vinculado a tu número de cédula y habilita un único ingreso en tiempo real.</p>
+          </div>
         </div>
-        <div class="rule-card">
-          <span class="rule-icon">🚫</span>
-          <h3>Objetos Prohibidos</h3>
-          <p>No se permite el ingreso de bebidas externas, envases de vidrio ni objetos cortopunzantes.</p>
-        </div>
-        <div class="rule-card">
-          <span class="rule-icon">🔄</span>
-          <h3>Política de Reingreso</h3>
-          <p>Una vez validado tu acceso en puerta, no está permitido salir y volver a ingresar.</p>
+
+        <div class="rule-item">
+          <div class="rule-badge-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <div class="rule-text">
+            <h3>Políticas de seguridad</h3>
+            <p>Prohibido ingresar con objetos cortopunzantes, bebidas externas u objetos que representen un riesgo. No hay reingreso.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <p>Aso Fest 2026 • Todos los derechos reservados</p>
-    <button id="btnOpenAdmin" class="btn-admin-link">Admin</button>
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <img src="asofestlogopng.png" alt="Aso Fest" style="height:26px; width:auto;" />
+      <span>© 2026</span>
+    </div>
+    <button id="btnOpenAdmin" class="btn-admin-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Admin
+    </button>
   </footer>
 
-  <!-- MODAL 0: POPUP ANTES DE LAS 12:00 PM DEL 5 DE DICIEMBRE -->
+  <!-- MODAL 0: POPUP PREVENTIVO (CUANDO SE ACTIVE EL BLOQUEO HORARIO) -->
   <div id="earlyPopupModal" class="modal-overlay hidden">
     <div class="modal-card">
       <button id="btnCloseEarly" class="modal-close">&times;</button>
       <div style="font-size: 3rem; margin-bottom: 0.5rem;">⏳</div>
       <h3 style="color: var(--accent-yellow); font-weight: 900; margin-bottom: 0.75rem;">ACCESO AÚN NO HABILITADO</h3>
-      <p class="modal-desc" style="color: white; font-size: 0.98rem;">
+      <p class="modal-desc" style="color: white; font-size: 0.96rem;">
         El botón de ingreso se habilitará el <strong>viernes 5 de diciembre a partir de las 12h00</strong>.<br><br>
         Genera tu ingreso únicamente cuando estés <strong>en la puerta del Aso Fest</strong> para no quemar tu entrada.
       </p>
@@ -608,15 +820,16 @@
     </div>
   </div>
 
-  <!-- MODAL 1: GENERADOR Y BOLETO DIGITAL -->
+  <!-- MODAL 1: GENERADOR Y BOLETO TIPO CONCIERTO -->
   <div id="ticketModal" class="modal-overlay hidden">
-    <div class="modal-card">
+    <div id="ticketModalCard" class="modal-card">
       <button id="btnCloseModal" class="modal-close">&times;</button>
 
+      <!-- FORMULARIO DE CÉDULA -->
       <div id="stepForm" class="modal-step">
-        <img src="asofestlogo.svg" alt="Aso Fest" class="modal-logo" />
+        <img src="asofestlogopng.png" alt="Aso Fest" class="modal-logo" />
         <h3>VALIDA TU INGRESO</h3>
-        <p class="modal-desc">Ingresa tu número de cédula (10 dígitos) en la puerta para activar tu boleto.</p>
+        <p class="modal-desc">Ingresa tu número de cédula (10 dígitos) para generar tu pase oficial.</p>
         <form id="ticketForm">
           <input type="tel" id="cedulaInput" maxlength="10" placeholder="Ej: 1712345678" autocomplete="off" required />
           <button type="submit" id="btnSubmitCedula" class="btn-validate">GENERAR BOLETO</button>
@@ -624,29 +837,49 @@
         <div id="loadingSpinner" class="hidden" style="margin-top:0.8rem; color:var(--accent-cyan); font-weight:700;">Validando en base de datos...</div>
       </div>
 
+      <!-- BOLETO HABILITADO CON FORMA DE ENTRADA DE CONCIERTO -->
       <div id="stepValid" class="modal-step hidden">
-        <div class="ticket-live-card">
-          <div class="live-security-banner">
-            <span class="pulse-dot"></span>
-            <span>BOLETO ACTIVO EN TIEMPO REAL</span>
+        <div class="concert-ticket">
+          <div class="ticket-top-section">
+            <div class="ticket-event-tag">ASO FEST 2026 • PASE OFICIAL</div>
+
+            <div class="live-security-banner">
+              <span class="pulse-dot"></span>
+              <span>BOLETO ACTIVO EN TIEMPO REAL</span>
+            </div>
+
+            <h2 class="status-approved">INGRESO HABILITADO</h2>
+
+            <div class="live-clock-box">
+              <small>HORA OFICIAL EN VIVO</small>
+              <div id="liveClock" class="live-clock-digits">00:00:00.00</div>
+            </div>
+
+            <div class="attendee-details">
+              <p class="detail-label">ASISTENTE AUTORIZADO</p>
+              <h4 id="validName" class="attendee-name">NOMBRE APELLIDO</h4>
+              <p id="validCedula" class="attendee-id">C.I. 0000000000</p>
+            </div>
           </div>
-          <h2 class="status-approved">INGRESO HABILITADO</h2>
-          <div class="live-clock-box">
-            <small>HORA OFICIAL EN VIVO</small>
-            <div id="liveClock" class="live-clock-digits">00:00:00.00</div>
+
+          <!-- MUESCAS LATERALES Y LÍNEA TROQUELADA -->
+          <div class="ticket-perforation">
+            <div class="dashed-line"></div>
           </div>
-          <div class="attendee-details">
-            <p class="detail-label">ASISTENTE AUTORIZADO</p>
-            <h4 id="validName" class="attendee-name">NOMBRE APELLIDO</h4>
-            <p id="validCedula" class="attendee-id">C.I. 0000000000</p>
-          </div>
-          <div class="guard-instruction">
-            ✋ MUESTRA ESTA PANTALLA EN MOVIMIENTO AL GUARDIA PARA INGRESAR
+
+          <!-- TALÓN INFERIOR DEL BOLETO -->
+          <div class="ticket-stub-section">
+            <div class="barcode-visual"></div>
+            <div class="guard-instruction">
+              ✋ PRESENTA ESTE BOLETO EN MOVIMIENTO EN PUERTA
+            </div>
           </div>
         </div>
+
         <button id="btnAnotherPerson" class="btn-secondary-action">+ Validar otro acompañante</button>
       </div>
 
+      <!-- ALERTA ROJA -->
       <div id="stepError" class="modal-step hidden">
         <div class="ticket-error-card">
           <div class="error-icon">⛔</div>
@@ -670,7 +903,7 @@
       </div>
 
       <div id="adminLoginBox" class="admin-login">
-        <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil de administrador e ingresa el PIN:</p>
+        <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil e ingresa tu número de cédula autorizado:</p>
         <select id="adminUserSelect">
           <option value="Admin 01">Administrador 01</option>
           <option value="Admin 02">Administrador 02</option>
@@ -681,16 +914,17 @@
           <option value="Admin 07">Administrador 07</option>
           <option value="Admin 08">Administrador 08</option>
           <option value="Admin 09">Administrador 09</option>
-          <option value="Admin 10">Administrador 10</option>
+          <option value="Admin 10">Administrador 10 (Super Admin)</option>
         </select>
-        <input type="password" id="adminPassInput" placeholder="PIN Admin (2026)" />
+        <input type="tel" id="adminPassInput" maxlength="10" placeholder="Cédula de acceso (10 dígitos)" />
         <button id="btnAdminLogin" class="btn-validate">Ingresar al Panel</button>
-        <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">PIN incorrecto</p>
+        <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula incorrecta para este perfil</p>
       </div>
 
       <div id="adminDashboardContent" class="hidden">
-        <div style="margin-bottom:1rem; font-size:0.85rem; color:var(--accent-yellow);">
-          Sesión activa: <strong id="currentAdminLabel">Admin 01</strong>
+        <div style="margin-bottom:1rem; font-size:0.85rem; color:var(--accent-yellow); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+          <span>Sesión activa: <strong id="currentAdminLabel">Admin 01</strong></span>
+          <span id="roleBadge" style="background:rgba(255,255,255,0.1); padding:0.2rem 0.6rem; border-radius:6px;">Control de Puerta</span>
         </div>
 
         <div class="dashboard-top-grid">
@@ -717,8 +951,12 @@
             <input type="text" id="adminSearchInput" placeholder="🔍 Buscar por cédula o nombre..." />
           </div>
           <div class="csv-buttons">
-            <label for="csvFileInput" class="btn-tool btn-upload">📤 Cargar CSV (1.200)</label>
+            <!-- SOLO VISIBLES PARA ADMIN 10 -->
+            <label for="csvFileInput" id="btnUploadWrapper" class="btn-tool btn-upload hidden">📤 Cargar CSV (1.200)</label>
             <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
+            <button id="btnResetCount" class="btn-tool btn-reset hidden">🔄 Resetear Conteo</button>
+
+            <!-- VISIBLE PARA TODOS LOS ADMINS -->
             <button id="btnExportCsv" class="btn-tool btn-export">📥 Descargar Reporte</button>
           </div>
         </div>
@@ -756,7 +994,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // TU CONFIGURACIÓN REAL DE FIREBASE (asofest2026-e3762)
     const firebaseConfig = {
       apiKey: "AIzaSyB_f5qz19evhg0yeOsCl-0Xz4IZBLGd5w4",
       authDomain: "asofest2026-e3762.firebaseapp.com",
@@ -769,13 +1006,15 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // FECHA OFICIAL: Viernes 5 de diciembre 2026 - 12:00 PM (Ecuador UTC-5)
+    // =========================================================
+    // CONTROL HORARIO: HABILITADO POR AHORA PARA PRUEBAS
+    // Cambia "true" a "false" antes del evento para activar el bloqueo hasta las 12h00
+    // =========================================================
+    const GATE_OPEN_FOR_TESTING = true;
     const EVENT_DATE = new Date("2026-12-05T12:00:00-05:00").getTime();
-    // Modo prueba oculto: añade ?test=1 al final de tu URL para probar antes del 5 de dic
-    const IS_TEST_MODE = new URLSearchParams(window.location.search).get("test") === "1";
 
     function isGateOpen() {
-      return IS_TEST_MODE || Date.now() >= EVENT_DATE;
+      return GATE_OPEN_FOR_TESTING || Date.now() >= EVENT_DATE;
     }
 
     function updateCountdown() {
@@ -826,6 +1065,7 @@
 
     const earlyPopupModal = document.getElementById("earlyPopupModal");
     const ticketModal = document.getElementById("ticketModal");
+    const ticketModalCard = document.getElementById("ticketModalCard");
     const stepForm = document.getElementById("stepForm");
     const stepValid = document.getElementById("stepValid");
     const stepError = document.getElementById("stepError");
@@ -833,6 +1073,12 @@
     function showStep(stepElement) {
       [stepForm, stepValid, stepError].forEach((el) => el.classList.add("hidden"));
       stepElement.classList.remove("hidden");
+
+      if (stepElement === stepValid) {
+        ticketModalCard.classList.add("ticket-mode");
+      } else {
+        ticketModalCard.classList.remove("ticket-mode");
+      }
     }
 
     function handleOpenGate() {
@@ -949,9 +1195,23 @@
     });
 
     // =========================================================
-    // PANEL DE LOS 10 ADMINISTRADORES EN TIEMPO REAL
+    // 10 ADMINISTRADORES CON CÉDULAS INDIVIDUALES Y PERMISOS
+    // Por ahora todos usan 0401444765; cambia cada valor cuando tengas las 10 cédulas reales.
+    // Solo "Admin 10" puede cargar CSV y resetear conteo.
     // =========================================================
-    const ADMIN_PIN = "2026";
+    const ADMIN_CREDENTIALS = {
+      "Admin 01": "0401444765",
+      "Admin 02": "0401444765",
+      "Admin 03": "0401444765",
+      "Admin 04": "0401444765",
+      "Admin 05": "0401444765",
+      "Admin 06": "0401444765",
+      "Admin 07": "0401444765",
+      "Admin 08": "0401444765",
+      "Admin 09": "0401444765",
+      "Admin 10": "0401444765" // Super Admin (único con carga CSV y reseteo)
+    };
+
     let currentAdmin = "Admin 01";
     let allAttendees = [];
     let unsubscribeSnapshot = null;
@@ -961,12 +1221,24 @@
     document.getElementById("btnCloseAdmin").addEventListener("click", () => adminModal.classList.add("hidden"));
 
     document.getElementById("btnAdminLogin").addEventListener("click", () => {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === ADMIN_PIN) {
-        currentAdmin = document.getElementById("adminUserSelect").value;
+      const selectedProfile = document.getElementById("adminUserSelect").value;
+      const enteredCedula = document.getElementById("adminPassInput").value.trim();
+
+      if (ADMIN_CREDENTIALS[selectedProfile] && ADMIN_CREDENTIALS[selectedProfile] === enteredCedula) {
+        currentAdmin = selectedProfile;
         document.getElementById("currentAdminLabel").textContent = currentAdmin;
+        document.getElementById("adminLoginError").classList.add("hidden");
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminDashboardContent").classList.remove("hidden");
+
+        // Control de permisos: Solo Admin 10 ve Cargar CSV y Resetear Conteo
+        const isSuperAdmin = currentAdmin === "Admin 10";
+        document.getElementById("btnUploadWrapper").classList.toggle("hidden", !isSuperAdmin);
+        document.getElementById("btnResetCount").classList.toggle("hidden", !isSuperAdmin);
+        document.getElementById("roleBadge").textContent = isSuperAdmin
+          ? "Super Admin (Control Total)"
+          : "Control de Puerta";
+
         initRealtimeDashboard();
       } else {
         document.getElementById("adminLoginError").classList.remove("hidden");
@@ -1039,8 +1311,9 @@
       });
     };
 
-    // CARGA MASIVA CSV (1.200 INVITADOS)
+    // CARGA MASIVA CSV (EXCLUSIVO ADMIN 10)
     document.getElementById("csvFileInput").addEventListener("change", async (e) => {
+      if (currentAdmin !== "Admin 10") return;
       const file = e.target.files[0];
       if (!file) return;
 
@@ -1078,6 +1351,43 @@
       }
 
       statusEl.textContent = `✅ ¡Listo! ${records.length} inscritos cargados en Firebase.`;
+    });
+
+    // RESETEAR CONTEO DE TODOS LOS INSCRITOS A 0 (EXCLUSIVO ADMIN 10)
+    document.getElementById("btnResetCount").addEventListener("click", async () => {
+      if (currentAdmin !== "Admin 10") return;
+      const enteredList = allAttendees.filter((a) => a.ingresado === true);
+
+      if (enteredList.length === 0) {
+        alert("El conteo de ingresados ya está en 0.");
+        return;
+      }
+
+      const confirmReset = confirm(
+        `⚠️ ATENCIÓN: Vas a reiniciar a "Pendiente" los ${enteredList.length} ingresos registrados hasta ahora.\n\n¿Deseas resetear el conteo a 0?`
+      );
+      if (!confirmReset) return;
+
+      const statusEl = document.getElementById("uploadStatus");
+      statusEl.classList.remove("hidden");
+      statusEl.textContent = "Reseteando conteo en Firebase...";
+
+      const BATCH_SIZE = 450;
+      for (let i = 0; i < enteredList.length; i += BATCH_SIZE) {
+        const chunk = enteredList.slice(i, i + BATCH_SIZE);
+        const batch = writeBatch(db);
+        chunk.forEach((item) => {
+          batch.update(doc(db, "asistentes", item.cedula), {
+            ingresado: false,
+            horaIngreso: null,
+            gestionadoPor: ""
+          });
+        });
+        await batch.commit();
+      }
+
+      localStorage.removeItem(STORAGE_KEY);
+      statusEl.textContent = `✅ Conteo reiniciado a 0 (${enteredList.length} registros restablecidos).`;
     });
 
     // EXPORTAR REPORTE CSV
