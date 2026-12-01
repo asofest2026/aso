@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Fuerza tema oscuro en Safari y Chrome de iPhone -->
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#180c2e" />
   <title>Aso Fest 2026 | Control de Acceso & Evento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
-  <!-- Librería Lottie para reproducir animagologo.json -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <style>
     :root {
+      color-scheme: dark;
       --bg-deep: #180c2e;
       --bg-card: #231340;
       --border-subtle: rgba(255, 255, 255, 0.1);
@@ -25,13 +28,20 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      background-color: #180c2e !important;
+      color-scheme: dark;
+    }
+
     body {
       font-family: 'Montserrat', sans-serif;
-      background: radial-gradient(circle at top center, #381d66 0%, var(--bg-deep) 65%);
-      color: var(--text-white);
+      background-color: #180c2e !important;
+      background-image: radial-gradient(circle at top center, #381d66 0%, #180c2e 65%) !important;
+      color: #ffffff !important;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      -webkit-text-size-adjust: 100%;
     }
 
     .bg-pattern {
@@ -42,7 +52,7 @@
       background-size: 320px auto;
       opacity: 0.05;
       pointer-events: none;
-      z-index: -2;
+      z-index: 0;
     }
 
     .bg-beams {
@@ -50,14 +60,21 @@
       inset: 0;
       background: linear-gradient(135deg, transparent 35%, rgba(230, 0, 126, 0.12) 65%, rgba(41, 171, 226, 0.16) 100%);
       pointer-events: none;
-      z-index: -1;
+      z-index: 0;
+    }
+
+    /* Asegura que todo el contenido quede sobre los fondos */
+    .navbar, .container, .footer {
+      position: relative;
+      z-index: 1;
     }
 
     /* NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
-      background: rgba(24, 12, 46, 0.88);
+      background: rgba(24, 12, 46, 0.92);
+      -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
       z-index: 50;
@@ -89,9 +106,7 @@
 
     .container { max-width: 680px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
 
-    /* =========================================================
-       HERO Y ANIMACIÓN LOTTIE CON FLOTACIÓN CONTINUA
-    ========================================================= */
+    /* HERO Y ANIMACIÓN LOTTIE */
     .hero { text-align: center; padding: 0.75rem 0 2.75rem; }
 
     .floating-logo-box {
@@ -112,18 +127,14 @@
     }
 
     @keyframes logoFloatSubtle {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-7px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
     .event-date-badge {
       display: inline-block;
-      background: rgba(252, 238, 33, 0.14);
-      border: 1px solid rgba(252, 238, 33, 0.65);
+      background: rgba(252, 238, 33, 0.16);
+      border: 1px solid rgba(252, 238, 33, 0.75);
       color: var(--accent-yellow);
       padding: 0.4rem 1.1rem;
       border-radius: 999px;
@@ -146,11 +157,10 @@
     }
 
     .time-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
+      background: rgba(35, 19, 64, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 0.85rem 0.4rem;
-      backdrop-filter: blur(8px);
     }
 
     .time-card span {
@@ -158,13 +168,13 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: clamp(1.5rem, 4.5vw, 2.2rem);
       font-weight: 800;
-      color: var(--text-white);
+      color: #ffffff;
     }
 
     .time-card.highlight-sec span { color: var(--accent-yellow); }
     .time-card small { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
 
-    /* BOTÓN GIGANTE GENERA TU BOLETO CON ÍCONO GRANDE PALPITANTE */
+    /* BOTÓN GIGANTE GENERA TU BOLETO */
     .btn-giant-cta {
       background: linear-gradient(135deg, var(--accent-magenta), #ff2a85);
       color: white;
@@ -228,11 +238,10 @@
     .section-header-row h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-white); }
 
     .agenda-card {
-      background: rgba(35, 19, 64, 0.72);
+      background: rgba(35, 19, 64, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
       padding: 0.5rem 1.25rem;
-      backdrop-filter: blur(10px);
     }
 
     .agenda-row {
@@ -284,16 +293,15 @@
       display: flex;
       align-items: flex-start;
       gap: 1rem;
-      background: rgba(35, 19, 64, 0.72);
+      background: rgba(35, 19, 64, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
       padding: 1.15rem;
-      backdrop-filter: blur(10px);
     }
 
     .rule-item.rule-highlight {
       border-color: rgba(252, 238, 33, 0.6);
-      background: rgba(252, 238, 33, 0.06);
+      background: rgba(45, 28, 72, 0.95);
     }
 
     .rule-badge-icon {
@@ -342,12 +350,13 @@
     .hidden { display: none !important; }
 
     /* =========================================================
-       MODALES Y BOLETO DE CONCIERTO AUTÉNTICO CON LOGO NEGRO PNG
+       MODALES Y PROTECCIÓN ANTI-CAPTURA DEL BOLETO
     ========================================================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 5, 22, 0.9);
+      background: rgba(10, 5, 22, 0.92);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       display: flex;
       justify-content: center;
@@ -421,7 +430,7 @@
       cursor: pointer;
     }
 
-    /* BOLETO VIRTUAL DE CONCIERTO */
+    /* BOLETO VIRTUAL PROTEGIDO CONTRA SELECCIÓN Y REENVÍO */
     .concert-ticket {
       position: relative;
       border-radius: 26px;
@@ -433,6 +442,48 @@
       overflow: hidden;
       text-align: center;
       border: 2px solid rgba(255, 255, 255, 0.88);
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Cortina de bloqueo si intenta salir de la app o minimizar para capturar */
+    .anti-capture-shield {
+      position: absolute;
+      inset: 0;
+      background: rgba(183, 28, 28, 0.97);
+      color: #ffffff;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .anti-capture-shield h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0.5rem 0;
+      color: #fcee21;
+    }
+
+    .anti-capture-shield p {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+
+    .btn-unlock-ticket {
+      background: #ffffff;
+      color: #b71c1c;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     @keyframes vividTicketGradient {
@@ -441,7 +492,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* FRANJA SUPERIOR CON EL LOGO NEGRO PNG */
     .ticket-brand-header {
       display: flex;
       align-items: center;
@@ -457,6 +507,7 @@
       width: auto;
       display: block;
       object-fit: contain;
+      pointer-events: none;
     }
 
     .ticket-pass-meta {
@@ -617,9 +668,9 @@
     }
 
     .guard-instruction {
-      font-size: 0.7rem;
-      font-weight: 800;
-      opacity: 0.85;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: #031f0e;
       letter-spacing: 0.3px;
     }
 
@@ -647,9 +698,7 @@
       cursor: pointer;
     }
 
-    /* =========================================================
-       DASHBOARD ADMINISTRADOR (100% RESPONSIVO EN CELULAR)
-    ========================================================= */
+    /* DASHBOARD ADMINISTRADOR */
     .admin-panel {
       background: #1b0f33;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -795,6 +844,26 @@
       font-size: 0.82rem;
       text-align: center;
     }
+
+    /* Notificación toast anti-captura */
+    .security-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff1744;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      border: 2px solid #ffffff;
+      z-index: 200;
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+    }
   </style>
 </head>
 <body>
@@ -834,7 +903,7 @@
         </div>
       </div>
 
-      <!-- BOTÓN CON ÍCONO GRANDE QUE PALPITA CADA CIERTO TIEMPO -->
+      <!-- BOTÓN GENERA TU BOLETO -->
       <div class="cta-box">
         <button id="btnOpenModal" class="btn-giant-cta">
           <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -925,7 +994,7 @@
           </div>
           <div class="rule-text">
             <h3>Boleto personal e intransferible</h3>
-            <p>Tu boleto digital está vinculado a tu número de cédula y habilita un único ingreso en tiempo real.</p>
+            <p>Tu boleto digital está vinculado a tu número de cédula y habilita un único ingreso en tiempo real. No se aceptan capturas de pantalla.</p>
           </div>
         </div>
 
@@ -954,6 +1023,11 @@
     </button>
   </footer>
 
+  <!-- NOTIFICACIÓN ANTI-CAPTURA -->
+  <div id="securityToast" class="security-toast hidden">
+    🚫 No está permitido realizar capturas ni copiar este boleto.
+  </div>
+
   <!-- MODAL 0: POPUP PREVENTIVO -->
   <div id="earlyPopupModal" class="modal-overlay hidden">
     <div class="modal-card">
@@ -968,7 +1042,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: GENERADOR Y BOLETO VIRTUAL TIPO CONCIERTO -->
+  <!-- MODAL 1: GENERADOR Y BOLETO VIRTUAL -->
   <div id="ticketModal" class="modal-overlay hidden">
     <div id="ticketModalCard" class="modal-card">
       <button id="btnCloseModal" class="modal-close">&times;</button>
@@ -985,10 +1059,17 @@
         <div id="loadingSpinner" class="hidden" style="margin-top:0.8rem; color:var(--accent-cyan); font-weight:700;">Validando en base de datos...</div>
       </div>
 
-      <!-- BOLETO VIRTUAL CON LOGO NEGRO PNG + CHECK + INGRESO HABILITADO + NOMBRE -->
+      <!-- BOLETO VIRTUAL PROTEGIDO -->
       <div id="stepValid" class="modal-step hidden">
-        <div class="concert-ticket">
-          <!-- ENCABEZADO DE BOLETO CON LOGO NEGRO PNG -->
+        <div id="protectedTicketCard" class="concert-ticket">
+          <!-- Escudo automático si minimizan o salen de la app -->
+          <div id="antiCaptureShield" class="anti-capture-shield hidden">
+            <div style="font-size: 2.5rem;">🚫</div>
+            <h3>CAPTURAS NO PERMITIDAS</h3>
+            <p>Por seguridad, el boleto se oculta al salir de la pantalla. Presiona el botón para volver a mostrarlo en vivo.</p>
+            <button type="button" id="btnUnlockTicket" class="btn-unlock-ticket">Mostrar boleto en vivo</button>
+          </div>
+
           <div class="ticket-brand-header">
             <img src="asofestlogonegro.png" alt="Aso Fest" class="ticket-brand-logo" />
             <div class="ticket-pass-meta">
@@ -1026,7 +1107,7 @@
               </span>
             </div>
             <div class="guard-instruction">
-              PRESENTA ESTE BOLETO EN MOVIMIENTO AL INGRESAR
+              🚫 PROHIBIDO CAPTURAS • VÁLIDO SOLO CON RELOJ EN VIVO
             </div>
           </div>
         </div>
@@ -1138,12 +1219,13 @@
     </div>
   </div>
 
-  <!-- SCRIPT PARA ANIMACIÓN LOTTIE DEL LOGO PRINCIPAL -->
+  <!-- SCRIPT PARA ANIMACIÓN LOTTIE Y PROTECCIÓN DE PANTALLA -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // 1. Carga de animación Lottie del logo
       const lottieContainer = document.getElementById("lottie-hero-logo");
       if (lottieContainer && window.lottie) {
-        const PAUSA_ENTRE_BUCLES_MS = 6000; // 6 segundos en reposo flotando antes de repetir
+        const PAUSA_ENTRE_BUCLES_MS = 6000;
         const heroAnim = lottie.loadAnimation({
           container: lottieContainer,
           renderer: "svg",
@@ -1158,6 +1240,52 @@
           }, PAUSA_ENTRE_BUCLES_MS);
         });
       }
+
+      // 2. Medidas disuasorias anti-captura y anti-copia sobre el boleto
+      const toast = document.getElementById("securityToast");
+      const shield = document.getElementById("antiCaptureShield");
+      const stepValid = document.getElementById("stepValid");
+      const protectedCard = document.getElementById("protectedTicketCard");
+      let toastTimer = null;
+
+      function showSecurityWarning(customMsg) {
+        if (customMsg) toast.textContent = customMsg;
+        toast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 3500);
+      }
+
+      // Bloquea clic largo / menú contextual sobre el boleto
+      if (protectedCard) {
+        protectedCard.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          showSecurityWarning("🚫 No está permitido realizar capturas ni guardar este boleto.");
+        });
+      }
+
+      // Detecta PrintScreen en PC o combinaciones de captura
+      document.addEventListener("keyup", (e) => {
+        if (e.key === "PrintScreen" && !stepValid.classList.contains("hidden")) {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText("Captura bloqueada - Aso Fest 2026").catch(() => {});
+          }
+          shield.classList.remove("hidden");
+          showSecurityWarning("🚫 No está permitido realizar capturas de pantalla del boleto.");
+        }
+      });
+
+      // Si minimiza la app o cambia de pestaña con el boleto abierto, lo oculta
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && !stepValid.classList.contains("hidden")) {
+          shield.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btnUnlockTicket").addEventListener("click", () => {
+        shield.classList.add("hidden");
+      });
     });
   </script>
 
@@ -1186,10 +1314,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // =========================================================
-    // CONTROL HORARIO: HABILITADO POR AHORA PARA PRUEBAS
-    // Cambia "true" a "false" antes del evento para activar el bloqueo hasta las 12h00
-    // =========================================================
     const GATE_OPEN_FOR_TESTING = true;
     const EVENT_DATE = new Date("2026-12-05T12:00:00-05:00").getTime();
 
@@ -1217,7 +1341,6 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // RELOJ EN VIVO CON MILISEGUNDOS
     let clockInterval = null;
     function startLiveTicketClock() {
       if (clockInterval) clearInterval(clockInterval);
@@ -1232,7 +1355,6 @@
       }, 50);
     }
 
-    // ALMACENAMIENTO LOCAL DEL CELULAR
     const STORAGE_KEY = "asofest2026_tickets";
     function getSavedTickets() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
@@ -1294,11 +1416,11 @@
     function renderValidTicket(person) {
       document.getElementById("validName").textContent = person.nombre;
       document.getElementById("validCedula").textContent = `C.I. ${person.cedula}`;
+      document.getElementById("antiCaptureShield").classList.add("hidden");
       startLiveTicketClock();
       showStep(stepValid);
     }
 
-    // VALIDACIÓN EN FIRESTORE
     document.getElementById("ticketForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isGateOpen()) {
@@ -1374,9 +1496,6 @@
       }
     });
 
-    // =========================================================
-    // 10 ADMINISTRADORES CON CÉDULAS INDIVIDUALES Y PERMISOS
-    // =========================================================
     const ADMIN_CREDENTIALS = {
       "Admin 01": "0401444765",
       "Admin 02": "0401444765",
@@ -1448,7 +1567,6 @@
       circle.style.strokeDashoffset = circumference - (percent / 100) * circumference;
     }
 
-    // CARGA MASIVA CSV (EXCLUSIVO ADMIN 10)
     document.getElementById("csvFileInput").addEventListener("change", async (e) => {
       if (currentAdmin !== "Admin 10") return;
       const file = e.target.files[0];
@@ -1490,7 +1608,6 @@
       statusEl.textContent = `✅ ¡Listo! ${records.length} inscritos cargados en Firebase.`;
     });
 
-    // RESETEAR CONTEO A 0 (EXCLUSIVO ADMIN 10)
     document.getElementById("btnResetCount").addEventListener("click", async () => {
       if (currentAdmin !== "Admin 10") return;
       const enteredList = allAttendees.filter((a) => a.ingresado === true);
@@ -1527,7 +1644,6 @@
       statusEl.textContent = `✅ Conteo reiniciado a 0 (${enteredList.length} registros restablecidos).`;
     });
 
-    // EXPORTAR REPORTE EXCEL/CSV
     document.getElementById("btnExportCsv").addEventListener("click", () => {
       let csv = "Cedula;Nombre;Estado;Hora_Ingreso;Gestionado_Por\n";
       allAttendees.forEach((p) => {
