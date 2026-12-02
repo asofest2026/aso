@@ -187,7 +187,6 @@
       margin-bottom: 1.15rem;
     }
 
-    /* BOTÓN GIGANTE GENERA TU BOLETO (AHORA PROTAGONISTA JUNTO AL LOGO) */
     .cta-box {
       margin-bottom: 1.5rem;
     }
@@ -241,7 +240,7 @@
     .cta-subtext { margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-muted); }
     .cta-subtext strong { color: var(--accent-yellow); }
 
-    /* CONTADOR REGRESIVO MÁS COMPACTO Y DISCRETO */
+    /* CONTADOR REGRESIVO COMPACTO */
     .countdown-wrapper {
       margin-top: 0.5rem;
       padding-top: 0.85rem;
@@ -357,7 +356,6 @@
       color: var(--accent-cyan);
     }
 
-    /* CONTENEDOR DE TIMELINE VERTICAL CONECTADA */
     .timeline-track {
       position: relative;
       width: 20px;
@@ -368,7 +366,6 @@
       flex-shrink: 0;
     }
 
-    /* Segmento superior que une con el bullet anterior */
     .timeline-line-top {
       position: absolute;
       top: -1.1rem;
@@ -380,7 +377,6 @@
       transition: background 0.4s ease, box-shadow 0.4s ease;
     }
 
-    /* Segmento inferior que une con el bullet siguiente */
     .timeline-line-bottom {
       position: absolute;
       top: 50%;
@@ -397,7 +393,6 @@
       display: none;
     }
 
-    /* Línea encendida cuando el tramo ya ocurrió */
     .agenda-row.is-lit .timeline-line-top,
     .agenda-row.is-current .timeline-line-top {
       background: linear-gradient(180deg, #00e676, #29abe2);
@@ -419,14 +414,12 @@
       transition: all 0.4s ease;
     }
 
-    /* Bullet encendido (etapa cumplida o activa) */
     .agenda-row.is-lit .agenda-dot {
       background: var(--valid-green);
       border-color: #ffffff;
       box-shadow: 0 0 12px rgba(0, 230, 118, 0.9);
     }
 
-    /* Bullet activo en este preciso momento */
     .agenda-row.is-current .agenda-dot {
       background: var(--accent-yellow);
       border-color: #ffffff;
@@ -472,7 +465,7 @@
     }
 
     /* =========================================================
-       SECCIÓN INFO (ANTES RESTRICCIONES)
+       SECCIÓN INFO
     ========================================================= */
     .rules-stack { display: flex; flex-direction: column; gap: 0.85rem; }
 
@@ -739,7 +732,7 @@
       margin-bottom: 0.85rem;
     }
 
-    /* CAJÓN BLANCO DE TITULAR CON MARCA DE AGUA CONTINUA DE ASOFEST1.SVG */
+    /* CAJÓN BLANCO DE TITULAR CON MARCA DE AGUA VISIBLE DE ASOFEST1.SVG */
     .attendee-hero-box {
       position: relative;
       overflow: hidden;
@@ -756,8 +749,9 @@
       background-image: url('asofest1.svg');
       background-repeat: repeat;
       background-size: 95px auto;
-      opacity: 0.085;
-      filter: invert(1);
+      opacity: 0.12;
+      -webkit-filter: brightness(0);
+      filter: brightness(0);
       transform: rotate(-16deg);
       animation: watermarkDrift 12s linear infinite;
       pointer-events: none;
@@ -889,7 +883,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* ALERTA ROJA */
     .ticket-error-card {
       background: linear-gradient(135deg, #b71c1c, #ff1744);
       color: white;
@@ -913,13 +906,15 @@
       cursor: pointer;
     }
 
-    /* DASHBOARD ADMINISTRADOR */
+    /* =========================================================
+       DASHBOARD ADMINISTRADOR + VISOR EN VIVO SIN DESCARGA
+    ========================================================= */
     .admin-panel {
       background: #1b0f33;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
       width: 100%;
-      max-width: 540px;
+      max-width: 600px;
       max-height: 92vh;
       overflow-y: auto;
       overflow-x: hidden;
@@ -1047,7 +1042,7 @@
     }
 
     .btn-upload { background: var(--accent-magenta); color: white; }
-    .btn-export { background: var(--accent-cyan); color: #110824; }
+    .btn-view-list { background: var(--accent-cyan); color: #110824; }
     .btn-reset { background: #ff1744; color: white; }
 
     .upload-status {
@@ -1057,6 +1052,146 @@
       border-radius: 10px;
       margin-top: 0.85rem;
       font-size: 0.82rem;
+      text-align: center;
+    }
+
+    /* VISOR DE LISTADO EN VIVO DEBAJO DE LOS BOTONES */
+    .live-list-container {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .list-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .search-attendee-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 11px;
+      border: 1px solid rgba(41, 171, 226, 0.55);
+      background: #140926;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+
+    .filter-tab-btn {
+      padding: 0.5rem 0.35rem;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-tab-btn.active {
+      background: var(--accent-cyan);
+      color: #110824;
+      border-color: var(--accent-cyan);
+    }
+
+    .table-scroll-box {
+      max-height: 310px;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #140926;
+    }
+
+    .attendees-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.78rem;
+    }
+
+    .attendees-table thead {
+      position: sticky;
+      top: 0;
+      background: #28164a;
+      z-index: 2;
+    }
+
+    .attendees-table th {
+      padding: 0.65rem 0.6rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.7rem;
+      letter-spacing: 0.4px;
+    }
+
+    .attendees-table td {
+      padding: 0.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+
+    .td-cedula {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #d1fae5;
+      white-space: nowrap;
+    }
+
+    .td-name {
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .status-pill-in {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(0, 230, 118, 0.18);
+      color: var(--valid-green);
+      border: 1px solid rgba(0, 230, 118, 0.5);
+      font-weight: 800;
+      font-size: 0.66rem;
+      white-space: nowrap;
+    }
+
+    .status-pill-pending {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(252, 238, 33, 0.14);
+      color: var(--accent-yellow);
+      border: 1px solid rgba(252, 238, 33, 0.45);
+      font-weight: 800;
+      font-size: 0.66rem;
+      white-space: nowrap;
+    }
+
+    .td-time-sub {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .list-footer-note {
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
       text-align: center;
     }
 
@@ -1227,7 +1362,7 @@
       </div>
     </section>
 
-    <!-- INFO (ANTES RESTRICCIONES) -->
+    <!-- INFO -->
     <section id="info" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
@@ -1345,7 +1480,6 @@
 
             <h2 class="status-approved">INGRESO HABILITADO</h2>
 
-            <!-- CAJÓN BLANCO CON MARCA DE AGUA CONTINUA DE ASOFEST1.SVG -->
             <div class="attendee-hero-box">
               <div class="attendee-watermark" aria-hidden="true"></div>
               <div class="attendee-label-mini">TITULAR DE LA ENTRADA</div>
@@ -1387,7 +1521,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: DASHBOARD ADMINISTRADOR -->
+  <!-- MODAL 2: DASHBOARD ADMINISTRADOR (SOLICITA CREDENCIALES SIEMPRE Y VISOR SIN DESCARGA) -->
   <div id="adminModal" class="modal-overlay hidden">
     <div class="admin-panel">
       <div class="admin-header">
@@ -1398,6 +1532,7 @@
         <button id="btnCloseAdmin" class="modal-close">&times;</button>
       </div>
 
+      <!-- PANTALLA DE LOGIN OBLIGATORIA CADA VEZ QUE SE ABRE ADMIN -->
       <div id="adminLoginBox" class="admin-login">
         <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil e ingresa tu número de cédula (10 dígitos):</p>
         <select id="adminUserSelect">
@@ -1412,11 +1547,12 @@
           <option value="Admin 09">Administrador 09</option>
           <option value="Admin 10">Administrador 10 (Super Admin)</option>
         </select>
-        <input type="tel" id="adminPassInput" maxlength="10" placeholder="Cédula de acceso (10 dígitos)" />
+        <input type="tel" id="adminPassInput" maxlength="10" placeholder="Cédula de acceso (10 dígitos)" autocomplete="off" />
         <button id="btnAdminLogin" class="btn-validate">Ingresar al Panel</button>
         <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula incorrecta o formato inválido</p>
       </div>
 
+      <!-- CONTENIDO DEL PANEL TRAS AUTENTICARSE -->
       <div id="adminDashboardContent" class="hidden">
         <div class="admin-session-bar">
           <span>Sesión: <strong id="currentAdminLabel">Admin 01</strong></span>
@@ -1468,13 +1604,51 @@
           </div>
         </div>
 
+        <!-- BOTONES DE ACCIÓN (SIN NINGUNA DESCARGA) -->
         <div class="admin-actions-grid">
           <label for="csvFileInput" id="btnUploadWrapper" class="btn-tool btn-upload hidden">📤 Cargar CSV (Inscritos)</label>
           <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
           <button id="btnResetCount" class="btn-tool btn-reset hidden">🔄 Resetear Conteo a 0</button>
-          <button id="btnExportCsv" class="btn-tool btn-export">📥 Descargar Reporte Excel/CSV</button>
+          <button id="btnToggleLiveList" class="btn-tool btn-view-list">👁️ Ver Listado en Vivo</button>
         </div>
+
         <div id="uploadStatus" class="upload-status hidden"></div>
+
+        <!-- TABLA DE VISUALIZACIÓN EN VIVO DESPLEGADA DEBAJO (SIN DESCARGA) -->
+        <div id="liveListSection" class="live-list-container hidden">
+          <div class="list-controls">
+            <input
+              type="text"
+              id="attendeeSearchInput"
+              class="search-attendee-input"
+              placeholder="🔍 Buscar por nombre o cédula..."
+              autocomplete="off"
+            />
+            <div class="filter-tabs">
+              <button type="button" class="filter-tab-btn active" data-filter="ALL">Todos</button>
+              <button type="button" class="filter-tab-btn" data-filter="ENTERED">Ingresados</button>
+              <button type="button" class="filter-tab-btn" data-filter="PENDING">Pendientes</button>
+            </div>
+          </div>
+
+          <div class="table-scroll-box">
+            <table class="attendees-table">
+              <thead>
+                <tr>
+                  <th>CÉDULA</th>
+                  <th>ASISTENTE</th>
+                  <th>ESTADO</th>
+                </tr>
+              </thead>
+              <tbody id="attendeesTableBody">
+                <tr>
+                  <td colspan="3" style="text-align:center; padding:1rem; color:var(--text-muted);">Cargando listado...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="list-footer-note">Vista de solo consulta en tiempo real • Descargas deshabilitadas por seguridad</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1502,7 +1676,7 @@
       }
 
       // 2. Scroll rápido y suave en la misma página entre secciones del menú
-      function fastSmoothScrollTo(targetSelector, duration = 320) {
+      function fastSmoothScrollTo(targetSelector, duration = 300) {
         const target = document.querySelector(targetSelector);
         if (!target) return;
         const navOffset = 68;
@@ -1528,8 +1702,7 @@
         });
       });
 
-      // 3. Timeline de "El Show": enciende bullets y líneas conectadas según la hora del evento
-      // Día del evento: 5 de diciembre de 2026 (mes 11 en JS porque enero es 0)
+      // 3. Timeline de "El Show"
       const EVENT_YEAR = 2026;
       const EVENT_MONTH = 11;
       const EVENT_DAY = 5;
@@ -1540,7 +1713,6 @@
         if (!rows.length) return;
 
         const now = new Date();
-        // Mapeamos cada fila con su timestamp real del día del evento
         const schedule = rows.map((row) => {
           const [hh, mm] = row.getAttribute("data-time").split(":").map(Number);
           const itemDate = new Date(EVENT_YEAR, EVENT_MONTH, EVENT_DAY, hh, mm, 0);
@@ -1584,6 +1756,7 @@
       const shield = document.getElementById("antiCaptureShield");
       const stepValid = document.getElementById("stepValid");
       const protectedCard = document.getElementById("protectedTicketCard");
+      const liveListSection = document.getElementById("liveListSection");
       let toastTimer = null;
 
       function showSecurityWarning(customMsg) {
@@ -1599,6 +1772,13 @@
         protectedCard.addEventListener("contextmenu", (e) => {
           e.preventDefault();
           showSecurityWarning("🚫 No está permitido realizar capturas ni guardar este boleto.");
+        });
+      }
+
+      if (liveListSection) {
+        liveListSection.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          showSecurityWarning("🚫 Copia y descarga deshabilitadas por seguridad.");
         });
       }
 
@@ -1832,24 +2012,53 @@
     });
 
     // =========================================================
-    // ACCESO ADMIN:
-    // - Admin 01 al 09: ingresan con cualquier número de 10 dígitos
-    // - Admin 10 (Super Admin): requiere estrictamente la cédula autorizada
+    // ACCESO ADMIN Y SUPER ADMIN:
+    // - Cierra sesión automáticamente cada vez que se cierra o abre el panel
+    // - Pide credenciales siempre para poder probar cualquier perfil
     // =========================================================
     const SUPER_ADMIN_CEDULA = "0401444765";
 
     let currentAdmin = "Admin 01";
     let allAttendees = [];
     let unsubscribeSnapshot = null;
+    let currentListFilter = "ALL";
+    let currentSearchTerm = "";
 
     const adminModal = document.getElementById("adminModal");
-    document.getElementById("btnOpenAdmin").addEventListener("click", () => adminModal.classList.remove("hidden"));
-    document.getElementById("btnCloseAdmin").addEventListener("click", () => adminModal.classList.add("hidden"));
+    const adminLoginBox = document.getElementById("adminLoginBox");
+    const adminDashboardContent = document.getElementById("adminDashboardContent");
+    const adminPassInput = document.getElementById("adminPassInput");
+    const adminLoginError = document.getElementById("adminLoginError");
+    const liveListSection = document.getElementById("liveListSection");
+    const btnToggleLiveList = document.getElementById("btnToggleLiveList");
+
+    function resetAdminSessionToLogin() {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      allAttendees = [];
+      adminPassInput.value = "";
+      adminLoginError.classList.add("hidden");
+      adminDashboardContent.classList.add("hidden");
+      liveListSection.classList.add("hidden");
+      btnToggleLiveList.textContent = "👁️ Ver Listado en Vivo";
+      adminLoginBox.classList.remove("hidden");
+    }
+
+    document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+      resetAdminSessionToLogin();
+      adminModal.classList.remove("hidden");
+    });
+
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
+      resetAdminSessionToLogin();
+      adminModal.classList.add("hidden");
+    });
 
     document.getElementById("btnAdminLogin").addEventListener("click", () => {
       const selectedProfile = document.getElementById("adminUserSelect").value;
-      const enteredCedula = document.getElementById("adminPassInput").value.trim();
-      const errorEl = document.getElementById("adminLoginError");
+      const enteredCedula = adminPassInput.value.trim();
 
       const isTenDigits = /^\d{10}$/.test(enteredCedula);
       const isSuperAdmin = selectedProfile === "Admin 10";
@@ -1861,9 +2070,9 @@
       if (isAuthorized) {
         currentAdmin = selectedProfile;
         document.getElementById("currentAdminLabel").textContent = `${currentAdmin} (${enteredCedula})`;
-        errorEl.classList.add("hidden");
-        document.getElementById("adminLoginBox").classList.add("hidden");
-        document.getElementById("adminDashboardContent").classList.remove("hidden");
+        adminLoginError.classList.add("hidden");
+        adminLoginBox.classList.add("hidden");
+        adminDashboardContent.classList.remove("hidden");
 
         document.getElementById("btnUploadWrapper").classList.toggle("hidden", !isSuperAdmin);
         document.getElementById("btnResetCount").classList.toggle("hidden", !isSuperAdmin);
@@ -1873,19 +2082,23 @@
 
         initRealtimeDashboard();
       } else {
-        errorEl.textContent = isSuperAdmin
+        adminLoginError.textContent = isSuperAdmin
           ? "Cédula incorrecta para Super Admin"
           : "Ingresa un número válido de 10 dígitos";
-        errorEl.classList.remove("hidden");
+        adminLoginError.classList.remove("hidden");
       }
     });
 
     function initRealtimeDashboard() {
       if (unsubscribeSnapshot) return;
-      onSnapshot(collection(db, "asistentes"), (snapshot) => {
+      unsubscribeSnapshot = onSnapshot(collection(db, "asistentes"), (snapshot) => {
         allAttendees = [];
         snapshot.forEach((d) => allAttendees.push({ cedula: d.id, ...d.data() }));
+        allAttendees.sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
         updateDashboardKPIs();
+        if (!liveListSection.classList.contains("hidden")) {
+          renderAttendeesTable();
+        }
       });
     }
 
@@ -1906,6 +2119,88 @@
       circle.style.strokeDashoffset = circumference - (percent / 100) * circumference;
     }
 
+    // DESPLEGAR / OCULTAR LISTADO EN VIVO DEBAJO DE LOS BOTONES (SIN DESCARGA)
+    btnToggleLiveList.addEventListener("click", () => {
+      const isCurrentlyHidden = liveListSection.classList.contains("hidden");
+      if (isCurrentlyHidden) {
+        liveListSection.classList.remove("hidden");
+        btnToggleLiveList.textContent = "🔼 Ocultar Listado en Vivo";
+        renderAttendeesTable();
+      } else {
+        liveListSection.classList.add("hidden");
+        btnToggleLiveList.textContent = "👁️ Ver Listado en Vivo";
+      }
+    });
+
+    document.getElementById("attendeeSearchInput").addEventListener("input", (e) => {
+      currentSearchTerm = e.target.value.trim().toLowerCase();
+      renderAttendeesTable();
+    });
+
+    document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentListFilter = btn.getAttribute("data-filter");
+        renderAttendeesTable();
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAttendeesTable() {
+      const tbody = document.getElementById("attendeesTableBody");
+      const filtered = allAttendees.filter((person) => {
+        if (currentListFilter === "ENTERED" && person.ingresado !== true) return false;
+        if (currentListFilter === "PENDING" && person.ingresado === true) return false;
+
+        if (currentSearchTerm) {
+          const matchCedula = (person.cedula || "").includes(currentSearchTerm);
+          const matchNombre = (person.nombre || "").toLowerCase().includes(currentSearchTerm);
+          return matchCedula || matchNombre;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:1.1rem; color:var(--text-muted);">No se encontraron registros con ese filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p) => {
+        let estadoHtml = `<span class="status-pill-pending">PENDIENTE</span>`;
+        if (p.ingresado === true) {
+          let horaTexto = "";
+          if (p.horaIngreso && p.horaIngreso.toDate) {
+            horaTexto = p.horaIngreso.toDate().toLocaleTimeString("es-EC", {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit"
+            });
+          }
+          estadoHtml = `
+            <span class="status-pill-in">INGRESÓ</span>
+            ${horaTexto ? `<span class="td-time-sub">${horaTexto}</span>` : ""}
+          `;
+        }
+
+        return `
+          <tr>
+            <td class="td-cedula">${escapeHtml(p.cedula)}</td>
+            <td class="td-name">${escapeHtml(p.nombre)}</td>
+            <td>${estadoHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // CARGA MASIVA CSV (EXCLUSIVO ADMIN 10)
     document.getElementById("csvFileInput").addEventListener("change", async (e) => {
       if (currentAdmin !== "Admin 10") return;
       const file = e.target.files[0];
@@ -1947,6 +2242,7 @@
       statusEl.textContent = `✅ ¡Listo! ${records.length} inscritos cargados en Firebase.`;
     });
 
+    // RESETEAR CONTEO A 0 (EXCLUSIVO ADMIN 10)
     document.getElementById("btnResetCount").addEventListener("click", async () => {
       if (currentAdmin !== "Admin 10") return;
       const enteredList = allAttendees.filter((a) => a.ingresado === true);
@@ -1981,22 +2277,6 @@
 
       localStorage.removeItem(STORAGE_KEY);
       statusEl.textContent = `✅ Conteo reiniciado a 0 (${enteredList.length} registros restablecidos).`;
-    });
-
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      let csv = "Cedula;Nombre;Estado;Hora_Ingreso;Gestionado_Por\n";
-      allAttendees.forEach((p) => {
-        const estado = p.ingresado ? "INGRESO" : "PENDIENTE";
-        const hora = p.ingresado && p.horaIngreso && p.horaIngreso.toDate
-          ? p.horaIngreso.toDate().toLocaleTimeString("es-EC") : "";
-        csv += `${p.cedula};"${p.nombre}";${estado};${hora};"${p.gestionadoPor || ""}"\n`;
-      });
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Reporte_AsoFest2026_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
     });
   </script>
 </body>
