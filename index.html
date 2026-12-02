@@ -20,6 +20,7 @@
       --accent-magenta: #e6007e;
       --accent-yellow: #fcee21;
       --valid-green: #00e676;
+      --whatsapp-green: #25d366;
       --error-red: #ff1744;
       --text-white: #ffffff;
       --text-muted: #b8a9d6;
@@ -44,13 +45,14 @@
       -webkit-text-size-adjust: 100%;
     }
 
+    /* MARCA DE AGUA DE FONDO LIGERAMENTE MÁS VISIBLE */
     .bg-pattern {
       position: fixed;
       inset: 0;
       background-image: url('asofest1.svg');
       background-repeat: repeat;
-      background-size: 320px auto;
-      opacity: 0.05;
+      background-size: 300px auto;
+      opacity: 0.095;
       pointer-events: none;
       z-index: 0;
     }
@@ -58,7 +60,7 @@
     .bg-beams {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, transparent 35%, rgba(230, 0, 126, 0.12) 65%, rgba(41, 171, 226, 0.16) 100%);
+      background: linear-gradient(135deg, transparent 35%, rgba(230, 0, 126, 0.14) 65%, rgba(41, 171, 226, 0.18) 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -69,12 +71,12 @@
     }
 
     /* =========================================================
-       NAVBAR SUPERIOR CON ÍCONOS BÁSICOS Y SCROLL RÁPIDO
+       NAVBAR SUPERIOR SIN LOGO IZQUIERDO + COMPARTIR EN WHATSAPP
     ========================================================= */
     .navbar {
       position: sticky;
       top: 0;
-      background: rgba(24, 12, 46, 0.94);
+      background: rgba(24, 12, 46, 0.92);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -91,30 +93,34 @@
       gap: 0.5rem;
     }
 
-    .nav-logo { height: 36px; width: auto; flex-shrink: 0; }
-
-    .nav-links {
+    .nav-links-left {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.45rem;
+    }
+
+    .nav-links-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
     }
 
     .nav-link-item {
       color: var(--text-white);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.32rem;
-      padding: 0.35rem 0.45rem;
-      border-radius: 8px;
+      gap: 0.3rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 10px;
       transition: color 0.2s, background 0.2s;
     }
 
     .nav-link-item:hover {
       color: var(--accent-cyan);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .nav-link-item svg {
@@ -124,42 +130,78 @@
       flex-shrink: 0;
     }
 
+    .btn-nav-share {
+      background: rgba(37, 211, 102, 0.16);
+      color: #69f0ae;
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      padding: 0.42rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      flex-shrink: 0;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .btn-nav-share:hover {
+      background: rgba(37, 211, 102, 0.26);
+      transform: scale(1.03);
+    }
+
+    .btn-nav-share svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
     .btn-nav-cta {
       background: var(--accent-cyan);
       color: #110824;
       border: none;
-      padding: 0.45rem 0.9rem;
+      padding: 0.44rem 0.85rem;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.32rem;
       flex-shrink: 0;
     }
 
     .btn-nav-cta svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
     }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 1.35rem 1.25rem 3.5rem; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
 
     /* =========================================================
-       HERO PROTAGONISTA: LOGO + GENERA TU BOLETO + CONTADOR COMPACTO
+       PRIMERA PANTALLA CENTRADA (100dvh): LOGO + GENERA TU BOLETO
     ========================================================= */
-    .hero { text-align: center; padding: 0.35rem 0 2.25rem; }
+    .hero-screen {
+      min-height: calc(100dvh - 58px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem 0 2.5rem;
+      position: relative;
+    }
 
     .floating-logo-box {
       position: relative;
       display: inline-block;
-      width: 365px;
+      width: 390px;
       max-width: 88vw;
-      margin: 0 auto 0.85rem;
+      margin: 0 auto 1.1rem;
       animation: logoFloatSubtle 4.5s ease-in-out infinite;
-      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.6));
       will-change: transform;
     }
 
@@ -177,30 +219,33 @@
     .event-date-badge {
       display: inline-block;
       background: rgba(252, 238, 33, 0.16);
-      border: 1px solid rgba(252, 238, 33, 0.75);
+      border: 1px solid rgba(252, 238, 33, 0.78);
       color: var(--accent-yellow);
-      padding: 0.34rem 1rem;
+      padding: 0.38rem 1.1rem;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.76rem;
-      letter-spacing: 0.8px;
-      margin-bottom: 1.15rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.9px;
+      margin-bottom: 1.45rem;
     }
 
     .cta-box {
-      margin-bottom: 1.5rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .btn-giant-cta {
       background: linear-gradient(135deg, var(--accent-magenta), #ff2a85);
       color: white;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      padding: 1.15rem 2.3rem;
-      font-size: clamp(1.12rem, 4vw, 1.38rem);
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      padding: 1.2rem 2.4rem;
+      font-size: clamp(1.14rem, 4.2vw, 1.4rem);
       font-weight: 900;
-      border-radius: 20px;
+      border-radius: 22px;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(230, 0, 126, 0.65);
+      box-shadow: 0 12px 34px rgba(230, 0, 126, 0.68);
       transition: transform 0.2s, box-shadow 0.2s;
       display: inline-flex;
       align-items: center;
@@ -211,7 +256,7 @@
 
     .btn-giant-cta:hover {
       transform: scale(1.04);
-      box-shadow: 0 14px 38px rgba(230, 0, 126, 0.85);
+      box-shadow: 0 16px 40px rgba(230, 0, 126, 0.88);
     }
 
     .cta-ticket-icon {
@@ -237,39 +282,74 @@
       92% { transform: scale(1.2) rotate(-4deg); }
     }
 
-    .cta-subtext { margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-muted); }
+    .cta-subtext {
+      margin-top: 0.95rem;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      max-width: 390px;
+      line-height: 1.45;
+    }
     .cta-subtext strong { color: var(--accent-yellow); }
 
-    /* CONTADOR REGRESIVO COMPACTO */
+    /* Indicador sutil de deslizar hacia abajo */
+    .scroll-cue {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0.7;
+      text-decoration: none;
+      animation: cueBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes cueBounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 5px); }
+    }
+
+    /* =========================================================
+       CONTADOR COMPACTO (APARECE AL HACER SCROLL)
+    ========================================================= */
+    .countdown-section {
+      padding: 1.25rem 0 2.25rem;
+      text-align: center;
+      scroll-margin-top: 72px;
+    }
+
     .countdown-wrapper {
-      margin-top: 0.5rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      max-width: 330px;
-      margin-left: auto;
-      margin-right: auto;
+      background: rgba(35, 19, 64, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 0.9rem 1rem;
+      max-width: 340px;
+      margin: 0 auto;
     }
 
     .countdown-label {
       font-size: 0.65rem;
       letter-spacing: 1.6px;
       color: var(--text-muted);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
       font-weight: 700;
-      opacity: 0.85;
     }
 
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.45rem;
-      max-width: 310px;
-      margin: 0 auto;
     }
 
     .time-card {
-      background: rgba(35, 19, 64, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(24, 12, 46, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 11px;
       padding: 0.48rem 0.25rem;
     }
@@ -277,7 +357,7 @@
     .time-card span {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+      font-size: clamp(1.05rem, 3.4vw, 1.32rem);
       font-weight: 800;
       color: #ffffff;
       line-height: 1.1;
@@ -465,7 +545,7 @@
     }
 
     /* =========================================================
-       SECCIÓN INFO
+       SECCIÓN INFO Y TARJETA DE COMPARTIR POR WHATSAPP
     ========================================================= */
     .rules-stack { display: flex; flex-direction: column; gap: 0.85rem; }
 
@@ -501,6 +581,48 @@
     .rule-highlight .rule-text h3 { color: var(--accent-yellow); }
     .rule-text p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
 
+    .share-banner-card {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.16), rgba(41, 171, 226, 0.14));
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      border-radius: 18px;
+      padding: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .share-banner-text h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .share-banner-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-whatsapp-share {
+      background: #25d366;
+      color: #072412;
+      border: none;
+      padding: 0.72rem 1.15rem;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* FOOTER SIMPLIFICADO SOLO CON TEXTO ASOFEST © 2026 */
     .footer {
       max-width: 680px;
       margin: 0 auto;
@@ -511,6 +633,12 @@
       align-items: center;
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    .footer-brand-text {
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.75);
     }
 
     .btn-admin-link {
@@ -530,7 +658,7 @@
     .hidden { display: none !important; }
 
     /* =========================================================
-       MODALES Y BOLETO CON MARCA DE AGUA EN TITULAR
+       MODALES Y BOLETO CON MARCA DE AGUA VISIBLE EN TITULAR
     ========================================================= */
     .modal-overlay {
       position: fixed;
@@ -582,10 +710,10 @@
     .modal-logo { width: 155px; margin: 0 auto 1rem; display: block; }
     .modal-desc { font-size: 0.9rem; color: var(--text-muted); margin: 0.4rem 0 1.25rem; line-height: 1.45; }
 
-    #cedulaInput, #adminPassInput, #adminUserSelect {
+    #cedulaInput, #adminPassInput, #adminUserSelect, #newAdminCedulaInput {
       width: 100%;
-      padding: 0.95rem;
-      font-size: 1.05rem;
+      padding: 0.92rem;
+      font-size: 1.02rem;
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
       text-align: center;
@@ -593,7 +721,7 @@
       border: 2px solid var(--accent-cyan);
       background: #140926;
       color: white;
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
 
     #cedulaInput { font-size: 1.35rem; letter-spacing: 2px; }
@@ -732,12 +860,12 @@
       margin-bottom: 0.85rem;
     }
 
-    /* CAJÓN BLANCO DE TITULAR CON MARCA DE AGUA VISIBLE DE ASOFEST1.SVG */
+    /* CAJÓN BLANCO DE TITULAR CON MARCA DE AGUA DE COLOR MÁS GRANDE Y VISIBLE */
     .attendee-hero-box {
       position: relative;
       overflow: hidden;
       background: #ffffff;
-      padding: 1.05rem 0.9rem;
+      padding: 1.15rem 0.9rem;
       border-radius: 16px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
       border: 1px solid rgba(3, 31, 14, 0.15);
@@ -745,22 +873,20 @@
 
     .attendee-watermark {
       position: absolute;
-      inset: -40%;
-      background-image: url('asofest1.svg');
+      inset: -45%;
+      background-image: url('asofestlogopng.png');
       background-repeat: repeat;
-      background-size: 95px auto;
-      opacity: 0.12;
-      -webkit-filter: brightness(0);
-      filter: brightness(0);
+      background-size: 135px auto;
+      opacity: 0.15;
       transform: rotate(-16deg);
-      animation: watermarkDrift 12s linear infinite;
+      animation: watermarkDrift 14s linear infinite;
       pointer-events: none;
       z-index: 0;
     }
 
     @keyframes watermarkDrift {
       0% { background-position: 0 0; }
-      100% { background-position: 95px 95px; }
+      100% { background-position: 135px 135px; }
     }
 
     .attendee-label-mini,
@@ -773,17 +899,17 @@
       font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 1.5px;
-      color: #2e5c41;
+      color: #1f4d33;
       margin-bottom: 0.25rem;
     }
 
     .attendee-name {
-      font-size: clamp(1.22rem, 4.6vw, 1.42rem);
+      font-size: clamp(1.24rem, 4.7vw, 1.44rem);
       font-weight: 900;
       color: #061c0f;
       text-transform: uppercase;
       line-height: 1.2;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+      text-shadow: 0 0 10px #ffffff, 0 0 6px #ffffff;
     }
 
     .ticket-perforation {
@@ -907,7 +1033,7 @@
     }
 
     /* =========================================================
-       DASHBOARD ADMINISTRADOR + VISOR EN VIVO SIN DESCARGA
+       DASHBOARD ADMIN & SUPER ADMIN
     ========================================================= */
     .admin-panel {
       background: #1b0f33;
@@ -1042,6 +1168,7 @@
     }
 
     .btn-upload { background: var(--accent-magenta); color: white; }
+    .btn-manage-admins { background: var(--accent-yellow); color: #180c2e; }
     .btn-view-list { background: var(--accent-cyan); color: #110824; }
     .btn-reset { background: #ff1744; color: white; }
 
@@ -1055,7 +1182,85 @@
       text-align: center;
     }
 
-    /* VISOR DE LISTADO EN VIVO DEBAJO DE LOS BOTONES */
+    /* GESTIÓN DE ADMINS AUTORIZADOS (SUPER ADMIN) */
+    .admin-manager-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: rgba(252, 238, 33, 0.08);
+      border: 1px solid rgba(252, 238, 33, 0.45);
+    }
+
+    .admin-manager-box h4 {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      margin-bottom: 0.35rem;
+    }
+
+    .admin-manager-box p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .add-admin-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .add-admin-row input {
+      margin-bottom: 0 !important;
+      padding: 0.68rem !important;
+      font-size: 0.95rem !important;
+    }
+
+    .btn-add-admin {
+      background: var(--valid-green);
+      color: #031f0e;
+      border: none;
+      border-radius: 12px;
+      padding: 0 1rem;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .authorized-admins-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .admin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #140926;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.38rem 0.65rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-remove-admin {
+      background: #ff1744;
+      color: white;
+      border: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* VISOR DE LISTADO EN VIVO DEBAJO DE LOS BOTONES (INGRESADOS / AÚN PENDIENTES) */
     .live-list-container {
       margin-top: 1.15rem;
       padding-top: 1rem;
@@ -1084,17 +1289,17 @@
 
     .filter-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.4rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
     }
 
     .filter-tab-btn {
-      padding: 0.5rem 0.35rem;
-      border-radius: 9px;
+      padding: 0.58rem 0.45rem;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.15);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1219,13 +1424,10 @@
   <div class="bg-pattern"></div>
   <div class="bg-beams"></div>
 
-  <!-- NAVEGACIÓN: EL SHOW -> INFO -> MI BOLETO -->
+  <!-- BARRA SUPERIOR SIN LOGO IZQUIERDO + COMPARTIR POR WHATSAPP -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="#top" aria-label="Inicio Aso Fest">
-        <img src="asofestlogopng.png" alt="Aso Fest Logo" class="nav-logo" />
-      </a>
-      <nav class="nav-links">
+      <nav class="nav-links-left">
         <a href="#el-show" class="nav-link-item" data-scroll-target="#el-show">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13"></path>
@@ -1242,25 +1444,39 @@
           </svg>
           <span>Info</span>
         </a>
+      </nav>
+
+      <div class="nav-links-right">
+        <button type="button" class="btn-nav-share js-share-whatsapp" aria-label="Compartir por WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Compartir</span>
+        </button>
+
         <button id="btnOpenTicketNav" class="btn-nav-cta">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4z"/>
           </svg>
           <span>Mi Boleto</span>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- HERO PRINCIPAL: LOGO + BOTÓN GENERA TU BOLETO + CONTADOR COMPACTO -->
-    <section class="hero">
+    <!-- PRIMERA PANTALLA CENTRADA: LOGO + GENERA TU BOLETO -->
+    <section class="hero-screen">
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
         <div id="lottie-hero-logo"></div>
       </div>
 
       <div>
-        <p class="event-date-badge">VIERNES 5 DE DICIEMBRE • 12:00 PM</p>
+        <p class="event-date-badge">SÁBADO 5 DE DICIEMBRE • 12:00 PM</p>
       </div>
 
       <div class="cta-box">
@@ -1273,6 +1489,16 @@
         <p class="cta-subtext">Genera tu pase <strong>únicamente cuando estés en la puerta del evento</strong> para no quemar tu entrada.</p>
       </div>
 
+      <a href="#contador" class="scroll-cue" data-scroll-target="#contador">
+        <span>VER MÁS</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- CONTADOR COMPACTO AL HACER SCROLL -->
+    <section id="contador" class="countdown-section">
       <div id="countdownBox" class="countdown-wrapper">
         <p class="countdown-label">FALTAN PARA EL INICIO:</p>
         <div class="countdown-grid">
@@ -1402,15 +1628,26 @@
           </div>
         </div>
       </div>
+
+      <!-- TARJETA VISIBLE PARA COMPARTIR ENLACE POR WHATSAPP -->
+      <div class="share-banner-card">
+        <div class="share-banner-text">
+          <h3>¿Vas con más compañeros?</h3>
+          <p>Comparte el enlace oficial para que generen su pase en puerta.</p>
+        </div>
+        <button type="button" class="btn-whatsapp-share js-share-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.91 9.914 9.914 0 0 0 12.031 2zm5.805 14.129c-.244.688-1.422 1.316-1.969 1.398-.504.076-1.141.107-1.842-.115-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.871-4.238-5.018-4.434-.146-.195-1.198-1.594-1.198-3.041 0-1.447.758-2.158 1.027-2.453.27-.295.588-.369.784-.369.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.033.906 2.18.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.295.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.638-.074.172-.196.736-.859.932-1.153.196-.295.392-.245.662-.147.27.098 1.716.81 2.011.957.294.147.49.221.563.344.074.122.074.711-.17 1.399z"/>
+          </svg>
+          <span>Compartir por WhatsApp</span>
+        </button>
+      </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER SIMPLIFICADO SOLO CON TEXTO -->
   <footer class="footer">
-    <div style="display:flex; align-items:center; gap:0.6rem;">
-      <img src="asofestlogopng.png" alt="Aso Fest" style="height:26px; width:auto;" />
-      <span>© 2026</span>
-    </div>
+    <span class="footer-brand-text">ASOFEST © 2026</span>
     <button id="btnOpenAdmin" class="btn-admin-link">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       Admin
@@ -1429,7 +1666,7 @@
       <div style="font-size: 3rem; margin-bottom: 0.5rem;">⏳</div>
       <h3 style="color: var(--accent-yellow); font-weight: 900; margin-bottom: 0.75rem;">ACCESO AÚN NO HABILITADO</h3>
       <p class="modal-desc" style="color: white; font-size: 0.96rem;">
-        El botón de ingreso se habilitará el <strong>viernes 5 de diciembre a partir de las 12h00</strong>.<br><br>
+        El botón de ingreso se habilitará el <strong>sábado 5 de diciembre a partir de las 12h00</strong>.<br><br>
         Genera tu ingreso únicamente cuando estés <strong>en la puerta del Aso Fest</strong> para no quemar tu entrada.
       </p>
       <button id="btnAcknowledgeEarly" class="btn-validate">Entendido</button>
@@ -1453,7 +1690,7 @@
         <div id="loadingSpinner" class="hidden" style="margin-top:0.8rem; color:var(--accent-cyan); font-weight:700;">Validando en base de datos...</div>
       </div>
 
-      <!-- BOLETO VIRTUAL PROTEGIDO CON MARCA DE AGUA EN TITULAR -->
+      <!-- BOLETO VIRTUAL PROTEGIDO CON MARCA DE AGUA GRANDE Y DE COLOR -->
       <div id="stepValid" class="modal-step hidden">
         <div id="protectedTicketCard" class="concert-ticket">
           <div id="antiCaptureShield" class="anti-capture-shield hidden">
@@ -1467,7 +1704,7 @@
             <img src="asofestlogonegro.png" alt="Aso Fest" class="ticket-brand-logo" />
             <div class="ticket-pass-meta">
               <div>PASE OFICIAL</div>
-              <div>05 DIC 2026</div>
+              <div>SÁB 05 DIC 2026</div>
             </div>
           </div>
 
@@ -1521,41 +1758,33 @@
     </div>
   </div>
 
-  <!-- MODAL 2: DASHBOARD ADMINISTRADOR (SOLICITA CREDENCIALES SIEMPRE Y VISOR SIN DESCARGA) -->
+  <!-- MODAL 2: DASHBOARD ADMIN & SUPER ADMIN -->
   <div id="adminModal" class="modal-overlay hidden">
     <div class="admin-panel">
       <div class="admin-header">
         <div>
           <h2>PANEL DE CONTROL • ASO FEST</h2>
-          <span class="live-badge">● SINCRONIZADO EN VIVO (10 ADMINS)</span>
+          <span class="live-badge">● SINCRONIZADO EN VIVO</span>
         </div>
         <button id="btnCloseAdmin" class="modal-close">&times;</button>
       </div>
 
-      <!-- PANTALLA DE LOGIN OBLIGATORIA CADA VEZ QUE SE ABRE ADMIN -->
+      <!-- LOGIN OBLIGATORIO CON SOLO 2 PERFILES: ADMIN Y SUPER ADMIN -->
       <div id="adminLoginBox" class="admin-login">
-        <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil e ingresa tu número de cédula (10 dígitos):</p>
+        <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil e ingresa tu número de cédula autorizado:</p>
         <select id="adminUserSelect">
-          <option value="Admin 01">Administrador 01</option>
-          <option value="Admin 02">Administrador 02</option>
-          <option value="Admin 03">Administrador 03</option>
-          <option value="Admin 04">Administrador 04</option>
-          <option value="Admin 05">Administrador 05</option>
-          <option value="Admin 06">Administrador 06</option>
-          <option value="Admin 07">Administrador 07</option>
-          <option value="Admin 08">Administrador 08</option>
-          <option value="Admin 09">Administrador 09</option>
-          <option value="Admin 10">Administrador 10 (Super Admin)</option>
+          <option value="Admin">Admin</option>
+          <option value="Super Admin">Super Admin</option>
         </select>
         <input type="tel" id="adminPassInput" maxlength="10" placeholder="Cédula de acceso (10 dígitos)" autocomplete="off" />
         <button id="btnAdminLogin" class="btn-validate">Ingresar al Panel</button>
-        <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula incorrecta o formato inválido</p>
+        <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula no autorizada para este perfil</p>
       </div>
 
-      <!-- CONTENIDO DEL PANEL TRAS AUTENTICARSE -->
+      <!-- CONTENIDO DEL PANEL -->
       <div id="adminDashboardContent" class="hidden">
         <div class="admin-session-bar">
-          <span>Sesión: <strong id="currentAdminLabel">Admin 01</strong></span>
+          <span>Sesión: <strong id="currentAdminLabel">Admin</strong></span>
           <span id="roleBadge" style="background:rgba(255,255,255,0.12); padding:0.2rem 0.6rem; border-radius:6px;">Control de Puerta</span>
         </div>
 
@@ -1608,13 +1837,25 @@
         <div class="admin-actions-grid">
           <label for="csvFileInput" id="btnUploadWrapper" class="btn-tool btn-upload hidden">📤 Cargar CSV (Inscritos)</label>
           <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
+          <button id="btnToggleAdminManager" class="btn-tool btn-manage-admins hidden">👥 Gestionar Cédulas de Admin</button>
           <button id="btnResetCount" class="btn-tool btn-reset hidden">🔄 Resetear Conteo a 0</button>
           <button id="btnToggleLiveList" class="btn-tool btn-view-list">👁️ Ver Listado en Vivo</button>
         </div>
 
         <div id="uploadStatus" class="upload-status hidden"></div>
 
-        <!-- TABLA DE VISUALIZACIÓN EN VIVO DESPLEGADA DEBAJO (SIN DESCARGA) -->
+        <!-- GESTOR DE CÉDULAS DE ADMIN (EXCLUSIVO SUPER ADMIN) -->
+        <div id="adminManagerSection" class="admin-manager-box hidden">
+          <h4>CÉDULAS AUTORIZADAS COMO ADMIN</h4>
+          <p>Agrega las cédulas (10 dígitos) del equipo que podrá ingresar al panel como <strong>Admin</strong>.</p>
+          <div class="add-admin-row">
+            <input type="tel" id="newAdminCedulaInput" maxlength="10" placeholder="Ej: 1712345678" autocomplete="off" />
+            <button type="button" id="btnAddAdminCedula" class="btn-add-admin">+ Agregar</button>
+          </div>
+          <div id="authorizedAdminsList" class="authorized-admins-list"></div>
+        </div>
+
+        <!-- TABLA DE VISUALIZACIÓN EN VIVO (PRIMERO INGRESADOS, LUEGO AÚN PENDIENTES) -->
         <div id="liveListSection" class="live-list-container hidden">
           <div class="list-controls">
             <input
@@ -1625,9 +1866,8 @@
               autocomplete="off"
             />
             <div class="filter-tabs">
-              <button type="button" class="filter-tab-btn active" data-filter="ALL">Todos</button>
-              <button type="button" class="filter-tab-btn" data-filter="ENTERED">Ingresados</button>
-              <button type="button" class="filter-tab-btn" data-filter="PENDING">Pendientes</button>
+              <button type="button" class="filter-tab-btn active" data-filter="ENTERED">Ingresados</button>
+              <button type="button" class="filter-tab-btn" data-filter="PENDING">Aún pendientes</button>
             </div>
           </div>
 
@@ -1653,7 +1893,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT PARA LOTTIE, SCROLL RÁPIDO, TIMELINE DE EL SHOW Y ANTI-CAPTURA -->
+  <!-- SCRIPT PARA LOTTIE, SCROLL RÁPIDO, TIMELINE, COMPARTIR WS Y ANTI-CAPTURA -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // 1. Carga de animación Lottie del logo
@@ -1675,11 +1915,21 @@
         });
       }
 
-      // 2. Scroll rápido y suave en la misma página entre secciones del menú
+      // 2. Compartir página por WhatsApp (en barra superior y tarjeta de Info)
+      document.querySelectorAll(".js-share-whatsapp").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const shareUrl = window.location.origin + window.location.pathname;
+          const shareText = `🎉 ¡Nos vemos en el Aso Fest 2026! Este sábado 5 de diciembre desde las 12h00. Genera tu pase en puerta aquí: ${shareUrl}`;
+          const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        });
+      });
+
+      // 3. Scroll rápido y suave en la misma página entre secciones del menú
       function fastSmoothScrollTo(targetSelector, duration = 300) {
         const target = document.querySelector(targetSelector);
         if (!target) return;
-        const navOffset = 68;
+        const navOffset = 66;
         const targetY = target.getBoundingClientRect().top + window.scrollY - navOffset;
         const startY = window.scrollY;
         const diff = targetY - startY;
@@ -1702,9 +1952,9 @@
         });
       });
 
-      // 3. Timeline de "El Show"
+      // 4. Timeline de "El Show" (Sábado 5 de diciembre de 2026)
       const EVENT_YEAR = 2026;
-      const EVENT_MONTH = 11;
+      const EVENT_MONTH = 11; // Diciembre (0-indexado)
       const EVENT_DAY = 5;
 
       function updateShowTimeline() {
@@ -1751,7 +2001,7 @@
       updateShowTimeline();
       setInterval(updateShowTimeline, 15000);
 
-      // 4. Medidas disuasorias anti-captura y anti-copia
+      // 5. Medidas disuasorias anti-captura y anti-copia
       const toast = document.getElementById("securityToast");
       const shield = document.getElementById("antiCaptureShield");
       const stepValid = document.getElementById("stepValid");
@@ -1811,6 +2061,8 @@
       getFirestore,
       collection,
       doc,
+      getDoc,
+      setDoc,
       runTransaction,
       onSnapshot,
       writeBatch,
@@ -2012,16 +2264,17 @@
     });
 
     // =========================================================
-    // ACCESO ADMIN Y SUPER ADMIN:
-    // - Cierra sesión automáticamente cada vez que se cierra o abre el panel
-    // - Pide credenciales siempre para poder probar cualquier perfil
+    // GESTIÓN DE ADMIN Y SUPER ADMIN CON CÉDULAS DINÁMICAS EN FIREBASE
     // =========================================================
     const SUPER_ADMIN_CEDULA = "0401444765";
+    const ADMINS_CONFIG_DOC = doc(db, "configuracion", "adminsAutorizados");
 
-    let currentAdmin = "Admin 01";
+    let currentRole = "Admin";
+    let authorizedAdminCedulas = [];
     let allAttendees = [];
     let unsubscribeSnapshot = null;
-    let currentListFilter = "ALL";
+    let unsubscribeAdminsConfig = null;
+    let currentListFilter = "ENTERED"; // Por defecto muestra primero "Ingresados"
     let currentSearchTerm = "";
 
     const adminModal = document.getElementById("adminModal");
@@ -2029,19 +2282,26 @@
     const adminDashboardContent = document.getElementById("adminDashboardContent");
     const adminPassInput = document.getElementById("adminPassInput");
     const adminLoginError = document.getElementById("adminLoginError");
+    const btnAdminLogin = document.getElementById("btnAdminLogin");
     const liveListSection = document.getElementById("liveListSection");
     const btnToggleLiveList = document.getElementById("btnToggleLiveList");
+    const adminManagerSection = document.getElementById("adminManagerSection");
 
     function resetAdminSessionToLogin() {
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
       }
+      if (unsubscribeAdminsConfig) {
+        unsubscribeAdminsConfig();
+        unsubscribeAdminsConfig = null;
+      }
       allAttendees = [];
       adminPassInput.value = "";
       adminLoginError.classList.add("hidden");
       adminDashboardContent.classList.add("hidden");
       liveListSection.classList.add("hidden");
+      adminManagerSection.classList.add("hidden");
       btnToggleLiveList.textContent = "👁️ Ver Listado en Vivo";
       adminLoginBox.classList.remove("hidden");
     }
@@ -2056,50 +2316,88 @@
       adminModal.classList.add("hidden");
     });
 
-    document.getElementById("btnAdminLogin").addEventListener("click", () => {
-      const selectedProfile = document.getElementById("adminUserSelect").value;
+    btnAdminLogin.addEventListener("click", async () => {
+      const selectedRole = document.getElementById("adminUserSelect").value;
       const enteredCedula = adminPassInput.value.trim();
 
-      const isTenDigits = /^\d{10}$/.test(enteredCedula);
-      const isSuperAdmin = selectedProfile === "Admin 10";
-
-      const isAuthorized = isSuperAdmin
-        ? enteredCedula === SUPER_ADMIN_CEDULA
-        : isTenDigits;
-
-      if (isAuthorized) {
-        currentAdmin = selectedProfile;
-        document.getElementById("currentAdminLabel").textContent = `${currentAdmin} (${enteredCedula})`;
-        adminLoginError.classList.add("hidden");
-        adminLoginBox.classList.add("hidden");
-        adminDashboardContent.classList.remove("hidden");
-
-        document.getElementById("btnUploadWrapper").classList.toggle("hidden", !isSuperAdmin);
-        document.getElementById("btnResetCount").classList.toggle("hidden", !isSuperAdmin);
-        document.getElementById("roleBadge").textContent = isSuperAdmin
-          ? "Super Admin"
-          : "Control de Puerta";
-
-        initRealtimeDashboard();
-      } else {
-        adminLoginError.textContent = isSuperAdmin
-          ? "Cédula incorrecta para Super Admin"
-          : "Ingresa un número válido de 10 dígitos";
+      if (!/^\d{10}$/.test(enteredCedula)) {
+        adminLoginError.textContent = "Ingresa un número de cédula válido de 10 dígitos.";
         adminLoginError.classList.remove("hidden");
+        return;
+      }
+
+      btnAdminLogin.disabled = true;
+      btnAdminLogin.textContent = "Verificando...";
+
+      try {
+        let isAuthorized = false;
+
+        if (selectedRole === "Super Admin") {
+          isAuthorized = enteredCedula === SUPER_ADMIN_CEDULA;
+        } else {
+          // Consulta en Firebase la lista de cédulas habilitadas por el Super Admin
+          const cfgSnap = await getDoc(ADMINS_CONFIG_DOC);
+          const list = cfgSnap.exists() && Array.isArray(cfgSnap.data().cedulas)
+            ? cfgSnap.data().cedulas
+            : [];
+          authorizedAdminCedulas = list;
+          isAuthorized = list.includes(enteredCedula) || enteredCedula === SUPER_ADMIN_CEDULA;
+        }
+
+        if (isAuthorized) {
+          currentRole = selectedRole;
+          const isSuperAdmin = currentRole === "Super Admin";
+
+          document.getElementById("currentAdminLabel").textContent = `${currentRole} (${enteredCedula})`;
+          adminLoginError.classList.add("hidden");
+          adminLoginBox.classList.add("hidden");
+          adminDashboardContent.classList.remove("hidden");
+
+          document.getElementById("btnUploadWrapper").classList.toggle("hidden", !isSuperAdmin);
+          document.getElementById("btnToggleAdminManager").classList.toggle("hidden", !isSuperAdmin);
+          document.getElementById("btnResetCount").classList.toggle("hidden", !isSuperAdmin);
+          document.getElementById("roleBadge").textContent = isSuperAdmin
+            ? "Super Admin"
+            : "Control de Puerta";
+
+          initRealtimeDashboard(isSuperAdmin);
+        } else {
+          adminLoginError.textContent = selectedRole === "Super Admin"
+            ? "Cédula incorrecta para Super Admin."
+            : "Esta cédula no está autorizada como Admin. Solicita acceso al Super Admin.";
+          adminLoginError.classList.remove("hidden");
+        }
+      } catch (err) {
+        console.error(err);
+        adminLoginError.textContent = "Error de conexión al validar credenciales.";
+        adminLoginError.classList.remove("hidden");
+      } finally {
+        btnAdminLogin.disabled = false;
+        btnAdminLogin.textContent = "Ingresar al Panel";
       }
     });
 
-    function initRealtimeDashboard() {
-      if (unsubscribeSnapshot) return;
-      unsubscribeSnapshot = onSnapshot(collection(db, "asistentes"), (snapshot) => {
-        allAttendees = [];
-        snapshot.forEach((d) => allAttendees.push({ cedula: d.id, ...d.data() }));
-        allAttendees.sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
-        updateDashboardKPIs();
-        if (!liveListSection.classList.contains("hidden")) {
-          renderAttendeesTable();
-        }
-      });
+    function initRealtimeDashboard(isSuperAdmin) {
+      if (!unsubscribeSnapshot) {
+        unsubscribeSnapshot = onSnapshot(collection(db, "asistentes"), (snapshot) => {
+          allAttendees = [];
+          snapshot.forEach((d) => allAttendees.push({ cedula: d.id, ...d.data() }));
+          allAttendees.sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
+          updateDashboardKPIs();
+          if (!liveListSection.classList.contains("hidden")) {
+            renderAttendeesTable();
+          }
+        });
+      }
+
+      if (isSuperAdmin && !unsubscribeAdminsConfig) {
+        unsubscribeAdminsConfig = onSnapshot(ADMINS_CONFIG_DOC, (docSnap) => {
+          authorizedAdminCedulas = docSnap.exists() && Array.isArray(docSnap.data().cedulas)
+            ? docSnap.data().cedulas
+            : [];
+          renderAuthorizedAdminsList();
+        });
+      }
     }
 
     function updateDashboardKPIs() {
@@ -2119,7 +2417,57 @@
       circle.style.strokeDashoffset = circumference - (percent / 100) * circumference;
     }
 
-    // DESPLEGAR / OCULTAR LISTADO EN VIVO DEBAJO DE LOS BOTONES (SIN DESCARGA)
+    // GESTOR DE CÉDULAS DE ADMIN (EXCLUSIVO SUPER ADMIN)
+    document.getElementById("btnToggleAdminManager").addEventListener("click", () => {
+      adminManagerSection.classList.toggle("hidden");
+      renderAuthorizedAdminsList();
+    });
+
+    function renderAuthorizedAdminsList() {
+      const container = document.getElementById("authorizedAdminsList");
+      if (!authorizedAdminCedulas.length) {
+        container.innerHTML = `<span style="font-size:0.76rem; color:var(--text-muted);">Aún no has agregado cédulas de Admin.</span>`;
+        return;
+      }
+
+      container.innerHTML = authorizedAdminCedulas.map((ced) => `
+        <span class="admin-chip">
+          <span>${ced}</span>
+          <button type="button" class="btn-remove-admin" data-remove-ced="${ced}" title="Quitar acceso">&times;</button>
+        </span>
+      `).join("");
+
+      container.querySelectorAll("[data-remove-ced]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetCed = btn.getAttribute("data-remove-ced");
+          const updated = authorizedAdminCedulas.filter((c) => c !== targetCed);
+          await setDoc(ADMINS_CONFIG_DOC, { cedulas: updated }, { merge: true });
+        });
+      });
+    }
+
+    document.getElementById("btnAddAdminCedula").addEventListener("click", async () => {
+      if (currentRole !== "Super Admin") return;
+      const input = document.getElementById("newAdminCedulaInput");
+      const newCed = input.value.trim();
+
+      if (!/^\d{10}$/.test(newCed)) {
+        alert("Ingresa un número de cédula válido de 10 dígitos.");
+        return;
+      }
+
+      if (authorizedAdminCedulas.includes(newCed)) {
+        alert("Esa cédula ya está registrada como Admin.");
+        input.value = "";
+        return;
+      }
+
+      const updated = [...authorizedAdminCedulas, newCed];
+      await setDoc(ADMINS_CONFIG_DOC, { cedulas: updated }, { merge: true });
+      input.value = "";
+    });
+
+    // VISOR DE LISTADO EN VIVO DEBAJO DE LOS BOTONES (INGRESADOS PRIMERO / AÚN PENDIENTES)
     btnToggleLiveList.addEventListener("click", () => {
       const isCurrentlyHidden = liveListSection.classList.contains("hidden");
       if (isCurrentlyHidden) {
@@ -2169,12 +2517,15 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:1.1rem; color:var(--text-muted);">No se encontraron registros con ese filtro.</td></tr>`;
+        const emptyLabel = currentListFilter === "ENTERED"
+          ? "Aún no hay asistentes ingresados con ese filtro."
+          : "No hay asistentes pendientes con ese filtro.";
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:1.1rem; color:var(--text-muted);">${emptyLabel}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map((p) => {
-        let estadoHtml = `<span class="status-pill-pending">PENDIENTE</span>`;
+        let estadoHtml = `<span class="status-pill-pending">AÚN PENDIENTE</span>`;
         if (p.ingresado === true) {
           let horaTexto = "";
           if (p.horaIngreso && p.horaIngreso.toDate) {
@@ -2200,9 +2551,9 @@
       }).join("");
     }
 
-    // CARGA MASIVA CSV (EXCLUSIVO ADMIN 10)
+    // CARGA MASIVA CSV (EXCLUSIVO SUPER ADMIN)
     document.getElementById("csvFileInput").addEventListener("change", async (e) => {
-      if (currentAdmin !== "Admin 10") return;
+      if (currentRole !== "Super Admin") return;
       const file = e.target.files[0];
       if (!file) return;
 
@@ -2242,9 +2593,9 @@
       statusEl.textContent = `✅ ¡Listo! ${records.length} inscritos cargados en Firebase.`;
     });
 
-    // RESETEAR CONTEO A 0 (EXCLUSIVO ADMIN 10)
+    // RESETEAR CONTEO A 0 (EXCLUSIVO SUPER ADMIN)
     document.getElementById("btnResetCount").addEventListener("click", async () => {
-      if (currentAdmin !== "Admin 10") return;
+      if (currentRole !== "Super Admin") return;
       const enteredList = allAttendees.filter((a) => a.ingresado === true);
 
       if (enteredList.length === 0) {
