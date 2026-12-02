@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Fuerza tema oscuro en Safari y Chrome de iPhone -->
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#180c2e" />
   <title>Aso Fest 2026 | Control de Acceso & Evento</title>
@@ -31,6 +30,7 @@
     html {
       background-color: #180c2e !important;
       color-scheme: dark;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -63,17 +63,18 @@
       z-index: 0;
     }
 
-    /* Asegura que todo el contenido quede sobre los fondos */
     .navbar, .container, .footer {
       position: relative;
       z-index: 1;
     }
 
-    /* NAVBAR */
+    /* =========================================================
+       NAVBAR SUPERIOR CON ÍCONOS BÁSICOS Y SCROLL RÁPIDO
+    ========================================================= */
     .navbar {
       position: sticky;
       top: 0;
-      background: rgba(24, 12, 46, 0.92);
+      background: rgba(24, 12, 46, 0.94);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -83,38 +84,80 @@
     .nav-container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 0.7rem 1.25rem;
+      padding: 0.65rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
     }
 
-    .nav-logo { height: 40px; width: auto; }
-    .nav-links { display: flex; align-items: center; gap: 1.1rem; }
-    .nav-links a { color: var(--text-white); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+    .nav-logo { height: 36px; width: auto; flex-shrink: 0; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .nav-link-item {
+      color: var(--text-white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.35rem 0.45rem;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-link-item:hover {
+      color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-link-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
 
     .btn-nav-cta {
       background: var(--accent-cyan);
       color: #110824;
       border: none;
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
     }
 
-    .container { max-width: 680px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
+    .btn-nav-cta svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
 
-    /* HERO Y ANIMACIÓN LOTTIE */
-    .hero { text-align: center; padding: 0.75rem 0 2.75rem; }
+    .container { max-width: 680px; margin: 0 auto; padding: 1.35rem 1.25rem 3.5rem; }
+
+    /* =========================================================
+       HERO PROTAGONISTA: LOGO + GENERA TU BOLETO + CONTADOR COMPACTO
+    ========================================================= */
+    .hero { text-align: center; padding: 0.35rem 0 2.25rem; }
 
     .floating-logo-box {
       position: relative;
       display: inline-block;
-      width: 340px;
-      max-width: 86vw;
-      margin: 0 auto 1.25rem;
+      width: 365px;
+      max-width: 88vw;
+      margin: 0 auto 0.85rem;
       animation: logoFloatSubtle 4.5s ease-in-out infinite;
       filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
       will-change: transform;
@@ -136,55 +179,29 @@
       background: rgba(252, 238, 33, 0.16);
       border: 1px solid rgba(252, 238, 33, 0.75);
       color: var(--accent-yellow);
-      padding: 0.4rem 1.1rem;
+      padding: 0.34rem 1rem;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 1px;
-      margin-bottom: 1.75rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 1.15rem;
     }
 
-    /* CONTADOR REGRESIVO */
-    .countdown-wrapper { margin-bottom: 2.25rem; }
-    .countdown-label { font-size: 0.78rem; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.65rem;
-      max-width: 440px;
-      margin: 0 auto;
+    /* BOTÓN GIGANTE GENERA TU BOLETO (AHORA PROTAGONISTA JUNTO AL LOGO) */
+    .cta-box {
+      margin-bottom: 1.5rem;
     }
 
-    .time-card {
-      background: rgba(35, 19, 64, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 0.85rem 0.4rem;
-    }
-
-    .time-card span {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .time-card.highlight-sec span { color: var(--accent-yellow); }
-    .time-card small { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
-
-    /* BOTÓN GIGANTE GENERA TU BOLETO */
     .btn-giant-cta {
       background: linear-gradient(135deg, var(--accent-magenta), #ff2a85);
       color: white;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      padding: 1.1rem 2.2rem;
-      font-size: clamp(1.1rem, 3.8vw, 1.35rem);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      padding: 1.15rem 2.3rem;
+      font-size: clamp(1.12rem, 4vw, 1.38rem);
       font-weight: 900;
       border-radius: 20px;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(230, 0, 126, 0.6);
+      box-shadow: 0 10px 30px rgba(230, 0, 126, 0.65);
       transition: transform 0.2s, box-shadow 0.2s;
       display: inline-flex;
       align-items: center;
@@ -221,72 +238,242 @@
       92% { transform: scale(1.2) rotate(-4deg); }
     }
 
-    .cta-subtext { margin-top: 0.9rem; font-size: 0.86rem; color: var(--text-muted); }
+    .cta-subtext { margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-muted); }
     .cta-subtext strong { color: var(--accent-yellow); }
 
-    /* SECCIONES DE AGENDA Y RESTRICCIONES */
-    .section-block { margin-bottom: 2.5rem; }
+    /* CONTADOR REGRESIVO MÁS COMPACTO Y DISCRETO */
+    .countdown-wrapper {
+      margin-top: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 330px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .countdown-label {
+      font-size: 0.65rem;
+      letter-spacing: 1.6px;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+    .time-card {
+      background: rgba(35, 19, 64, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 0.48rem 0.25rem;
+    }
+
+    .time-card span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .time-card.highlight-sec span { color: var(--accent-yellow); }
+    .time-card small { font-size: 0.56rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; }
+
+    /* =========================================================
+       SECCIÓN EL SHOW (TIMELINE CONECTADO Y ENCENDIDO PROGRESIVO)
+    ========================================================= */
+    .section-block {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 72px;
+    }
 
     .section-header-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.65rem;
       margin-bottom: 1rem;
     }
 
-    .section-header-row svg { width: 24px; height: 24px; color: #c084fc; flex-shrink: 0; }
-    .section-header-row h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-white); }
+    .section-title-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-title-left svg { width: 24px; height: 24px; color: #c084fc; flex-shrink: 0; }
+    .section-title-left h2 { font-size: 1.35rem; font-weight: 800; color: var(--text-white); }
+
+    .show-status-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(41, 171, 226, 0.14);
+      border: 1px solid rgba(41, 171, 226, 0.45);
+      color: var(--accent-cyan);
+      letter-spacing: 0.5px;
+    }
 
     .agenda-card {
       background: rgba(35, 19, 64, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 0.5rem 1.25rem;
+      padding: 0.35rem 1.25rem;
     }
 
     .agenda-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1rem 0;
+      padding: 1.05rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       position: relative;
+      transition: opacity 0.35s ease;
     }
 
     .agenda-row:last-child { border-bottom: none; }
-    .agenda-left { display: flex; align-items: center; gap: 1rem; }
+    .agenda-left { display: flex; align-items: center; gap: 0.95rem; }
 
     .agenda-time {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--accent-cyan);
-      min-width: 52px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      min-width: 50px;
+      transition: color 0.35s ease;
     }
 
-    .agenda-dot-line {
+    .agenda-row.is-lit .agenda-time,
+    .agenda-row.is-current .agenda-time {
+      color: var(--accent-cyan);
+    }
+
+    /* CONTENEDOR DE TIMELINE VERTICAL CONECTADA */
+    .timeline-track {
       position: relative;
+      width: 20px;
+      align-self: stretch;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Segmento superior que une con el bullet anterior */
+    .timeline-line-top {
+      position: absolute;
+      top: -1.1rem;
+      bottom: 50%;
+      width: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      z-index: 1;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Segmento inferior que une con el bullet siguiente */
+    .timeline-line-bottom {
+      position: absolute;
+      top: 50%;
+      bottom: -1.1rem;
+      width: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      z-index: 1;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .agenda-row:first-child .timeline-line-top,
+    .agenda-row:last-child .timeline-line-bottom {
+      display: none;
+    }
+
+    /* Línea encendida cuando el tramo ya ocurrió */
+    .agenda-row.is-lit .timeline-line-top,
+    .agenda-row.is-current .timeline-line-top {
+      background: linear-gradient(180deg, #00e676, #29abe2);
+      box-shadow: 0 0 8px rgba(0, 230, 118, 0.65);
+    }
+
+    .agenda-row.is-lit .timeline-line-bottom {
+      background: linear-gradient(180deg, #29abe2, #00e676);
+      box-shadow: 0 0 8px rgba(41, 171, 226, 0.65);
     }
 
     .agenda-dot {
-      width: 10px;
-      height: 10px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      border: 2px solid #c084fc;
+      border: 2.5px solid rgba(192, 132, 252, 0.45);
       background: var(--bg-card);
       z-index: 2;
+      transition: all 0.4s ease;
     }
 
-    .agenda-row:first-child .agenda-dot,
-    .agenda-row:last-child .agenda-dot { background: #c084fc; }
+    /* Bullet encendido (etapa cumplida o activa) */
+    .agenda-row.is-lit .agenda-dot {
+      background: var(--valid-green);
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 230, 118, 0.9);
+    }
 
-    .agenda-title { font-weight: 700; font-size: 0.95rem; color: var(--text-white); }
-    .agenda-icon { color: var(--text-muted); opacity: 0.65; width: 20px; height: 20px; flex-shrink: 0; }
+    /* Bullet activo en este preciso momento */
+    .agenda-row.is-current .agenda-dot {
+      background: var(--accent-yellow);
+      border-color: #ffffff;
+      transform: scale(1.22);
+      box-shadow: 0 0 14px rgba(252, 238, 33, 0.95);
+      animation: bulletPulseLive 1.6s infinite;
+    }
 
+    @keyframes bulletPulseLive {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(252, 238, 33, 0.75); }
+      50% { box-shadow: 0 0 0 7px rgba(252, 238, 33, 0); }
+    }
+
+    .agenda-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      transition: color 0.35s ease;
+    }
+
+    .agenda-row.is-lit .agenda-title,
+    .agenda-row.is-current .agenda-title {
+      color: #ffffff;
+    }
+
+    .agenda-icon {
+      color: var(--text-muted);
+      opacity: 0.45;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: all 0.35s ease;
+    }
+
+    .agenda-row.is-lit .agenda-icon {
+      color: var(--valid-green);
+      opacity: 1;
+    }
+
+    .agenda-row.is-current .agenda-icon {
+      color: var(--accent-yellow);
+      opacity: 1;
+    }
+
+    /* =========================================================
+       SECCIÓN INFO (ANTES RESTRICCIONES)
+    ========================================================= */
     .rules-stack { display: flex; flex-direction: column; gap: 0.85rem; }
 
     .rule-item {
@@ -350,7 +537,7 @@
     .hidden { display: none !important; }
 
     /* =========================================================
-       MODALES Y PROTECCIÓN ANTI-CAPTURA DEL BOLETO
+       MODALES Y BOLETO CON MARCA DE AGUA EN TITULAR
     ========================================================= */
     .modal-overlay {
       position: fixed;
@@ -430,7 +617,6 @@
       cursor: pointer;
     }
 
-    /* BOLETO VIRTUAL PROTEGIDO CONTRA SELECCIÓN Y REENVÍO */
     .concert-ticket {
       position: relative;
       border-radius: 26px;
@@ -447,7 +633,6 @@
       -webkit-touch-callout: none;
     }
 
-    /* Cortina de bloqueo si intenta salir de la app o minimizar para capturar */
     .anti-capture-shield {
       position: absolute;
       inset: 0;
@@ -554,11 +739,40 @@
       margin-bottom: 0.85rem;
     }
 
+    /* CAJÓN BLANCO DE TITULAR CON MARCA DE AGUA CONTINUA DE ASOFEST1.SVG */
     .attendee-hero-box {
-      background: rgba(255, 255, 255, 0.93);
-      padding: 0.95rem 0.85rem;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 1.05rem 0.9rem;
       border-radius: 16px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(3, 31, 14, 0.15);
+    }
+
+    .attendee-watermark {
+      position: absolute;
+      inset: -40%;
+      background-image: url('asofest1.svg');
+      background-repeat: repeat;
+      background-size: 95px auto;
+      opacity: 0.085;
+      filter: invert(1);
+      transform: rotate(-16deg);
+      animation: watermarkDrift 12s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes watermarkDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 95px 95px; }
+    }
+
+    .attendee-label-mini,
+    .attendee-name {
+      position: relative;
+      z-index: 1;
     }
 
     .attendee-label-mini {
@@ -566,15 +780,16 @@
       font-weight: 800;
       letter-spacing: 1.5px;
       color: #2e5c41;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .attendee-name {
-      font-size: clamp(1.2rem, 4.5vw, 1.4rem);
+      font-size: clamp(1.22rem, 4.6vw, 1.42rem);
       font-weight: 900;
       color: #061c0f;
       text-transform: uppercase;
       line-height: 1.2;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
     }
 
     .ticket-perforation {
@@ -845,7 +1060,6 @@
       text-align: center;
     }
 
-    /* Notificación toast anti-captura */
     .security-toast {
       position: fixed;
       bottom: 24px;
@@ -866,24 +1080,45 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="bg-pattern"></div>
   <div class="bg-beams"></div>
 
-  <!-- NAVEGACIÓN -->
+  <!-- NAVEGACIÓN: EL SHOW -> INFO -> MI BOLETO -->
   <header class="navbar">
     <div class="nav-container">
-      <img src="asofestlogopng.png" alt="Aso Fest Logo" class="nav-logo" />
+      <a href="#top" aria-label="Inicio Aso Fest">
+        <img src="asofestlogopng.png" alt="Aso Fest Logo" class="nav-logo" />
+      </a>
       <nav class="nav-links">
-        <a href="#agenda">Agenda</a>
-        <a href="#info">Restricciones</a>
-        <button id="btnOpenTicketNav" class="btn-nav-cta">Mi Boleto</button>
+        <a href="#el-show" class="nav-link-item" data-scroll-target="#el-show">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span>El Show</span>
+        </a>
+        <a href="#info" class="nav-link-item" data-scroll-target="#info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Info</span>
+        </a>
+        <button id="btnOpenTicketNav" class="btn-nav-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4z"/>
+          </svg>
+          <span>Mi Boleto</span>
+        </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- HERO PRINCIPAL CON ANIMACIÓN LOTTIE FLOTANTE -->
+    <!-- HERO PRINCIPAL: LOGO + BOTÓN GENERA TU BOLETO + CONTADOR COMPACTO -->
     <section class="hero">
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
         <div id="lottie-hero-logo"></div>
@@ -891,6 +1126,16 @@
 
       <div>
         <p class="event-date-badge">VIERNES 5 DE DICIEMBRE • 12:00 PM</p>
+      </div>
+
+      <div class="cta-box">
+        <button id="btnOpenModal" class="btn-giant-cta">
+          <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
+          </svg>
+          <span>GENERA TU BOLETO</span>
+        </button>
+        <p class="cta-subtext">Genera tu pase <strong>únicamente cuando estés en la puerta del evento</strong> para no quemar tu entrada.</p>
       </div>
 
       <div id="countdownBox" class="countdown-wrapper">
@@ -902,67 +1147,79 @@
           <div class="time-card highlight-sec"><span id="cd-seconds">00</span><small>SEG</small></div>
         </div>
       </div>
-
-      <!-- BOTÓN GENERA TU BOLETO -->
-      <div class="cta-box">
-        <button id="btnOpenModal" class="btn-giant-cta">
-          <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
-          </svg>
-          <span>GENERA TU BOLETO</span>
-        </button>
-        <p class="cta-subtext">Genera tu pase <strong>únicamente cuando estés en la puerta del evento</strong> para no quemar tu entrada.</p>
-      </div>
     </section>
 
-    <!-- AGENDA DEL EVENTO -->
-    <section id="agenda" class="section-block">
+    <!-- EL SHOW (TIMELINE CONECTADO Y ENCENDIDO SEGÚN LA HORA) -->
+    <section id="el-show" class="section-block">
       <div class="section-header-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <h2>Agenda del evento</h2>
+        <div class="section-title-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <h2>El Show</h2>
+        </div>
+        <span id="showTimelineStatus" class="show-status-pill">CRONOGRAMA</span>
       </div>
 
-      <div class="agenda-card">
-        <div class="agenda-row">
+      <div class="agenda-card" id="showTimelineList">
+        <div class="agenda-row" data-time="12:00">
           <div class="agenda-left">
             <span class="agenda-time">12:00</span>
-            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
             <span class="agenda-title">Apertura de puertas y bienvenida</span>
           </div>
           <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
         </div>
 
-        <div class="agenda-row">
+        <div class="agenda-row" data-time="13:30">
           <div class="agenda-left">
             <span class="agenda-time">13:30</span>
-            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
             <span class="agenda-title">Presentación Grupo X</span>
           </div>
           <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </div>
 
-        <div class="agenda-row">
+        <div class="agenda-row" data-time="15:30">
           <div class="agenda-left">
             <span class="agenda-time">15:30</span>
-            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
             <span class="agenda-title">Sorteo de premios</span>
           </div>
           <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
         </div>
 
-        <div class="agenda-row">
+        <div class="agenda-row" data-time="17:00">
           <div class="agenda-left">
             <span class="agenda-time">17:00</span>
-            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
             <span class="agenda-title">Presentación Grupo Y</span>
           </div>
           <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </div>
 
-        <div class="agenda-row">
+        <div class="agenda-row" data-time="19:00">
           <div class="agenda-left">
             <span class="agenda-time">19:00</span>
-            <div class="agenda-dot-line"><span class="agenda-dot"></span></div>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
             <span class="agenda-title">Gran sorteo estelar y cierre</span>
           </div>
           <svg class="agenda-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -970,11 +1227,13 @@
       </div>
     </section>
 
-    <!-- ANTES DE INGRESAR / RESTRICCIONES -->
+    <!-- INFO (ANTES RESTRICCIONES) -->
     <section id="info" class="section-block">
       <div class="section-header-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        <h2>Antes de ingresar</h2>
+        <div class="section-title-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <h2>Info</h2>
+        </div>
       </div>
 
       <div class="rules-stack">
@@ -1059,10 +1318,9 @@
         <div id="loadingSpinner" class="hidden" style="margin-top:0.8rem; color:var(--accent-cyan); font-weight:700;">Validando en base de datos...</div>
       </div>
 
-      <!-- BOLETO VIRTUAL PROTEGIDO -->
+      <!-- BOLETO VIRTUAL PROTEGIDO CON MARCA DE AGUA EN TITULAR -->
       <div id="stepValid" class="modal-step hidden">
         <div id="protectedTicketCard" class="concert-ticket">
-          <!-- Escudo automático si minimizan o salen de la app -->
           <div id="antiCaptureShield" class="anti-capture-shield hidden">
             <div style="font-size: 2.5rem;">🚫</div>
             <h3>CAPTURAS NO PERMITIDAS</h3>
@@ -1087,7 +1345,9 @@
 
             <h2 class="status-approved">INGRESO HABILITADO</h2>
 
+            <!-- CAJÓN BLANCO CON MARCA DE AGUA CONTINUA DE ASOFEST1.SVG -->
             <div class="attendee-hero-box">
+              <div class="attendee-watermark" aria-hidden="true"></div>
               <div class="attendee-label-mini">TITULAR DE LA ENTRADA</div>
               <h4 id="validName" class="attendee-name">NOMBRE APELLIDO</h4>
             </div>
@@ -1139,7 +1399,7 @@
       </div>
 
       <div id="adminLoginBox" class="admin-login">
-        <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil e ingresa tu número de cédula autorizado:</p>
+        <p style="margin-bottom:1rem; color:var(--text-muted); font-size:0.9rem;">Selecciona tu perfil e ingresa tu número de cédula (10 dígitos):</p>
         <select id="adminUserSelect">
           <option value="Admin 01">Administrador 01</option>
           <option value="Admin 02">Administrador 02</option>
@@ -1154,7 +1414,7 @@
         </select>
         <input type="tel" id="adminPassInput" maxlength="10" placeholder="Cédula de acceso (10 dígitos)" />
         <button id="btnAdminLogin" class="btn-validate">Ingresar al Panel</button>
-        <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula incorrecta para este perfil</p>
+        <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula incorrecta o formato inválido</p>
       </div>
 
       <div id="adminDashboardContent" class="hidden">
@@ -1219,7 +1479,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT PARA ANIMACIÓN LOTTIE Y PROTECCIÓN DE PANTALLA -->
+  <!-- SCRIPT PARA LOTTIE, SCROLL RÁPIDO, TIMELINE DE EL SHOW Y ANTI-CAPTURA -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // 1. Carga de animación Lottie del logo
@@ -1241,7 +1501,85 @@
         });
       }
 
-      // 2. Medidas disuasorias anti-captura y anti-copia sobre el boleto
+      // 2. Scroll rápido y suave en la misma página entre secciones del menú
+      function fastSmoothScrollTo(targetSelector, duration = 320) {
+        const target = document.querySelector(targetSelector);
+        if (!target) return;
+        const navOffset = 68;
+        const targetY = target.getBoundingClientRect().top + window.scrollY - navOffset;
+        const startY = window.scrollY;
+        const diff = targetY - startY;
+        const startTime = performance.now();
+
+        function step(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+          window.scrollTo(0, startY + diff * easeOutCubic);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll("[data-scroll-target]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          fastSmoothScrollTo(link.getAttribute("data-scroll-target"), 300);
+        });
+      });
+
+      // 3. Timeline de "El Show": enciende bullets y líneas conectadas según la hora del evento
+      // Día del evento: 5 de diciembre de 2026 (mes 11 en JS porque enero es 0)
+      const EVENT_YEAR = 2026;
+      const EVENT_MONTH = 11;
+      const EVENT_DAY = 5;
+
+      function updateShowTimeline() {
+        const rows = Array.from(document.querySelectorAll("#showTimelineList .agenda-row"));
+        const statusPill = document.getElementById("showTimelineStatus");
+        if (!rows.length) return;
+
+        const now = new Date();
+        // Mapeamos cada fila con su timestamp real del día del evento
+        const schedule = rows.map((row) => {
+          const [hh, mm] = row.getAttribute("data-time").split(":").map(Number);
+          const itemDate = new Date(EVENT_YEAR, EVENT_MONTH, EVENT_DAY, hh, mm, 0);
+          return { row, timeMs: itemDate.getTime() };
+        });
+
+        let activeIndex = -1;
+        for (let i = 0; i < schedule.length; i++) {
+          if (now.getTime() >= schedule[i].timeMs) {
+            activeIndex = i;
+          }
+        }
+
+        schedule.forEach((item, idx) => {
+          item.row.classList.remove("is-lit", "is-current");
+          if (idx < activeIndex) {
+            item.row.classList.add("is-lit");
+          } else if (idx === activeIndex) {
+            item.row.classList.add("is-lit", "is-current");
+          }
+        });
+
+        if (activeIndex === -1) {
+          statusPill.textContent = "PRÓXIMAMENTE";
+        } else if (activeIndex === schedule.length - 1) {
+          statusPill.textContent = "● EN VIVO • CIERRE";
+          statusPill.style.color = "#00e676";
+          statusPill.style.borderColor = "rgba(0, 230, 118, 0.55)";
+        } else {
+          statusPill.textContent = "● EN VIVO";
+          statusPill.style.color = "#00e676";
+          statusPill.style.borderColor = "rgba(0, 230, 118, 0.55)";
+        }
+      }
+
+      updateShowTimeline();
+      setInterval(updateShowTimeline, 15000);
+
+      // 4. Medidas disuasorias anti-captura y anti-copia
       const toast = document.getElementById("securityToast");
       const shield = document.getElementById("antiCaptureShield");
       const stepValid = document.getElementById("stepValid");
@@ -1257,7 +1595,6 @@
         }, 3500);
       }
 
-      // Bloquea clic largo / menú contextual sobre el boleto
       if (protectedCard) {
         protectedCard.addEventListener("contextmenu", (e) => {
           e.preventDefault();
@@ -1265,7 +1602,6 @@
         });
       }
 
-      // Detecta PrintScreen en PC o combinaciones de captura
       document.addEventListener("keyup", (e) => {
         if (e.key === "PrintScreen" && !stepValid.classList.contains("hidden")) {
           if (navigator.clipboard) {
@@ -1276,7 +1612,6 @@
         }
       });
 
-      // Si minimiza la app o cambia de pestaña con el boleto abierto, lo oculta
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && !stepValid.classList.contains("hidden")) {
           shield.classList.remove("hidden");
@@ -1325,7 +1660,7 @@
       const diff = EVENT_DATE - Date.now();
       if (diff <= 0) {
         document.getElementById("countdownBox").innerHTML =
-          `<h2 style="color:#FCEE21; font-weight:900;">🎉 ¡EL ASO FEST HA COMENZADO! 🎉</h2>`;
+          `<h2 style="color:#FCEE21; font-weight:900; font-size:1.1rem;">🎉 ¡EL ASO FEST HA COMENZADO! 🎉</h2>`;
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1496,18 +1831,12 @@
       }
     });
 
-    const ADMIN_CREDENTIALS = {
-      "Admin 01": "0401444765",
-      "Admin 02": "0401444765",
-      "Admin 03": "0401444765",
-      "Admin 04": "0401444765",
-      "Admin 05": "0401444765",
-      "Admin 06": "0401444765",
-      "Admin 07": "0401444765",
-      "Admin 08": "0401444765",
-      "Admin 09": "0401444765",
-      "Admin 10": "0401444765"
-    };
+    // =========================================================
+    // ACCESO ADMIN:
+    // - Admin 01 al 09: ingresan con cualquier número de 10 dígitos
+    // - Admin 10 (Super Admin): requiere estrictamente la cédula autorizada
+    // =========================================================
+    const SUPER_ADMIN_CEDULA = "0401444765";
 
     let currentAdmin = "Admin 01";
     let allAttendees = [];
@@ -1520,15 +1849,22 @@
     document.getElementById("btnAdminLogin").addEventListener("click", () => {
       const selectedProfile = document.getElementById("adminUserSelect").value;
       const enteredCedula = document.getElementById("adminPassInput").value.trim();
+      const errorEl = document.getElementById("adminLoginError");
 
-      if (ADMIN_CREDENTIALS[selectedProfile] && ADMIN_CREDENTIALS[selectedProfile] === enteredCedula) {
+      const isTenDigits = /^\d{10}$/.test(enteredCedula);
+      const isSuperAdmin = selectedProfile === "Admin 10";
+
+      const isAuthorized = isSuperAdmin
+        ? enteredCedula === SUPER_ADMIN_CEDULA
+        : isTenDigits;
+
+      if (isAuthorized) {
         currentAdmin = selectedProfile;
-        document.getElementById("currentAdminLabel").textContent = currentAdmin;
-        document.getElementById("adminLoginError").classList.add("hidden");
+        document.getElementById("currentAdminLabel").textContent = `${currentAdmin} (${enteredCedula})`;
+        errorEl.classList.add("hidden");
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminDashboardContent").classList.remove("hidden");
 
-        const isSuperAdmin = currentAdmin === "Admin 10";
         document.getElementById("btnUploadWrapper").classList.toggle("hidden", !isSuperAdmin);
         document.getElementById("btnResetCount").classList.toggle("hidden", !isSuperAdmin);
         document.getElementById("roleBadge").textContent = isSuperAdmin
@@ -1537,7 +1873,10 @@
 
         initRealtimeDashboard();
       } else {
-        document.getElementById("adminLoginError").classList.remove("hidden");
+        errorEl.textContent = isSuperAdmin
+          ? "Cédula incorrecta para Super Admin"
+          : "Ingresa un número válido de 10 dígitos";
+        errorEl.classList.remove("hidden");
       }
     });
 
