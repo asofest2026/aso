@@ -199,7 +199,7 @@
       background: linear-gradient(180deg, rgba(43, 21, 82, 0.92) 0%, rgba(26, 12, 52, 0.96) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
-      padding: 1.15rem 1rem 1rem;
+      padding: 1.15rem 1rem 1.05rem;
       margin-bottom: 1.05rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       position: relative;
@@ -281,7 +281,7 @@
     .poster-divider {
       height: 1px;
       width: 82%;
-      margin: 0 auto 0.7rem;
+      margin: 0 auto 0.75rem;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
     }
 
@@ -291,7 +291,6 @@
       align-items: center;
       justify-content: center;
       gap: 0.38rem 0.55rem;
-      margin-bottom: 0.62rem;
     }
 
     .support-act-name {
@@ -306,14 +305,6 @@
       color: var(--accent-magenta);
       font-weight: 900;
       font-size: 0.9rem;
-    }
-
-    .poster-footer-tag {
-      font-size: 0.64rem;
-      font-weight: 800;
-      letter-spacing: 1.3px;
-      color: var(--text-muted);
-      text-transform: uppercase;
     }
 
     /* BLOQUE DE DATOS LIMPIO: SOLO ÍCONO + TEXTO SIN RECUADROS */
@@ -925,7 +916,7 @@
       line-height: 1.35;
     }
 
-    #cedulaInput, #adminPassInput, #adminUserSelect, #newAdminCedulaInput {
+    #cedulaInput, #adminPassInput, #adminUserSelect, #newAdminCedulaInput, #newAdminNameInput {
       width: 100%;
       padding: 0.9rem;
       font-size: 1.02rem;
@@ -937,6 +928,10 @@
       background: #140926;
       color: white;
       margin-bottom: 0.9rem;
+    }
+
+    #newAdminNameInput {
+      font-family: 'Montserrat', sans-serif;
     }
 
     #cedulaInput { font-size: 1.35rem; letter-spacing: 2px; }
@@ -1312,7 +1307,7 @@
 
     .admin-session-bar {
       margin-bottom: 1rem;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--accent-yellow);
       display: flex;
       justify-content: space-between;
@@ -1320,7 +1315,7 @@
       flex-wrap: wrap;
       gap: 0.4rem;
       background: rgba(255, 255, 255, 0.05);
-      padding: 0.5rem 0.75rem;
+      padding: 0.55rem 0.78rem;
       border-radius: 10px;
     }
 
@@ -1447,14 +1442,15 @@
 
     .add-admin-row {
       display: flex;
+      flex-direction: column;
       gap: 0.45rem;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.75rem;
     }
 
     .add-admin-row input {
       margin-bottom: 0 !important;
       padding: 0.65rem !important;
-      font-size: 0.92rem !important;
+      font-size: 0.9rem !important;
     }
 
     .btn-add-admin {
@@ -1462,11 +1458,10 @@
       color: #031f0e;
       border: none;
       border-radius: 12px;
-      padding: 0 0.95rem;
+      padding: 0.68rem 0.95rem;
       font-weight: 900;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .authorized-admins-list {
@@ -1481,10 +1476,9 @@
       gap: 0.42rem;
       background: #140926;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0.36rem 0.62rem;
+      padding: 0.36rem 0.65rem;
       border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -1721,21 +1715,21 @@
   </header>
 
   <main class="container">
-    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. INFO LIMPIA -> 4. REGISTRA TU INGRESO -->
+    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. INFO LIMPIA -> 4. BOTÓN (HABILITADO SÁBADO 13H30) -->
     <section class="poster-hero">
       <!-- 1. LOGO ASO FEST -->
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
         <div id="lottie-hero-logo"></div>
       </div>
 
-      <!-- 2. RECUADRO TERCER MUNDO HASTA PREMIOS • FIESTA -->
+      <!-- 2. RECUADRO TERCER MUNDO -->
       <div class="poster-lineup-card">
         <div class="headliners-tier">
-          <div class="tm-logo-lockup" aria-label="TERCER MUNDO - Íconos del rock nacional en vivo">
+          <div class="tm-logo-lockup" aria-label="TERCER MUNDO - Íconos del pop rock nacional en vivo">
             <div class="tm-wordmark">
               <span class="tm-thin">TERCER</span><span class="tm-bold">MUNDO</span>
             </div>
-            <span class="tm-subtitle">Íconos del rock nacional | En vivo</span>
+            <span class="tm-subtitle">Íconos del pop rock nacional | En vivo</span>
           </div>
 
           <div class="headliner-raffle">★ GRAN RIFA Y SORTEOS ★</div>
@@ -1752,11 +1746,9 @@
           <span class="support-dot">•</span>
           <span class="support-act-name">GRUPO DNJ</span>
         </div>
-
-        <div class="poster-footer-tag">MÚSICA EN VIVO • PREMIOS • FIESTA</div>
       </div>
 
-      <!-- 3. FECHA, UBICACIÓN E IMPORTANTE LIMPIO (SOLO ÍCONO + TEXTO) -->
+      <!-- 3. FECHA, UBICACIÓN Y MANILLA LIMPIO (SOLO ÍCONO + TEXTO) -->
       <div class="poster-clean-meta">
         <div class="clean-meta-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1782,13 +1774,13 @@
             <line x1="8" y1="8" x2="8" y2="16"/>
             <line x1="16" y1="8" x2="16" y2="16"/>
           </svg>
-          <span>Importante: lleva tu manilla puesta, es fundamental para el ingreso</span>
+          <span>Lleva tu manilla puesta, es fundamental para el ingreso</span>
         </div>
       </div>
 
-      <!-- 4. BOTÓN REGISTRA TU INGRESO -->
+      <!-- 4. BOTÓN REGISTRA TU INGRESO (SE HABILITA AUTOMÁTICAMENTE EL SÁBADO 5 DIC A LAS 13H30) -->
       <div class="cta-box">
-        <button id="btnOpenModal" class="btn-giant-cta">
+        <button id="btnOpenModal" class="btn-giant-cta hidden">
           <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
           </svg>
@@ -2015,7 +2007,7 @@
             </div>
             <div class="safety-point-body">
               <h4>Estación del Metro cercana</h4>
-              <p>Puedes llegar fácilmente en la Línea 1 del Metro de Quito bajando en la <strong>Estación El Labrador</strong>, ubicada a pocos minutos del recinto.</p>
+              <p>Puedes llegar fácilmente en el Metro de Quito bajando en la <strong>Estación El Labrador</strong>, ubicada a pocos metros del recinto.</p>
             </div>
           </div>
         </div>
@@ -2203,7 +2195,7 @@
               </span>
             </div>
             <div class="guard-instruction">
-              🚫 PROHIBIDO CAPTURAS • PRESENTA TU MANILLA + RELOJ EN VIVO
+              🚫 PROHIBIDO CAPTURAS • PRESENTA TU MANILLA
             </div>
           </div>
         </div>
@@ -2250,7 +2242,7 @@
 
       <div id="adminDashboardContent" class="hidden">
         <div class="admin-session-bar">
-          <span>Sesión: <strong id="currentAdminLabel">Admin</strong></span>
+          <span>👤 <strong id="currentAdminLabel">Admin</strong></span>
           <span id="roleBadge" style="background:rgba(255,255,255,0.12); padding:0.2rem 0.6rem; border-radius:6px;">Control de Puerta</span>
         </div>
 
@@ -2310,11 +2302,12 @@
         <div id="uploadStatus" class="upload-status hidden"></div>
 
         <div id="adminManagerSection" class="admin-manager-box hidden">
-          <h4>CÉDULAS AUTORIZADAS COMO ADMIN</h4>
-          <p>Agrega las cédulas (10 dígitos) del equipo que podrá ingresar al panel como <strong>Admin</strong>.</p>
+          <h4>ADMINISTRADORES AUTORIZADOS</h4>
+          <p>Equipo habilitado para ingresar como <strong>Admin</strong> en control de puerta.</p>
           <div class="add-admin-row">
-            <input type="tel" id="newAdminCedulaInput" maxlength="10" placeholder="Ej: 1712345678" autocomplete="off" />
-            <button type="button" id="btnAddAdminCedula" class="btn-add-admin">+ Agregar</button>
+            <input type="text" id="newAdminNameInput" placeholder="Nombre y apellido (Ej: Carlos Pérez)" autocomplete="off" />
+            <input type="tel" id="newAdminCedulaInput" maxlength="10" placeholder="Cédula (10 dígitos)" autocomplete="off" />
+            <button type="button" id="btnAddAdminCedula" class="btn-add-admin">+ Agregar Administrador</button>
           </div>
           <div id="authorizedAdminsList" class="authorized-admins-list"></div>
         </div>
@@ -2360,7 +2353,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v7";
+        const CACHE_NAME = "asofest2026-offline-v8";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2531,8 +2524,8 @@
 
     enableIndexedDbPersistence(db).catch(() => {});
 
-    // MODO PRUEBAS ACTIVADO (cambiar a false antes de lanzar en producción)
-    const GATE_OPEN_FOR_TESTING = true;
+    // PRODUCCIÓN: SE HABILITA EL SÁBADO 5 DE DICIEMBRE DE 2026 A LAS 13H30 (ECUADOR -05:00)
+    const GATE_OPEN_FOR_TESTING = false;
     const EVENT_DATE = new Date("2026-12-05T13:30:00-05:00").getTime();
 
     function isGateOpen() {
@@ -2540,7 +2533,9 @@
     }
 
     const btnOpenModal = document.getElementById("btnOpenModal");
-    if (!isGateOpen()) {
+    if (isGateOpen()) {
+      btnOpenModal.classList.remove("hidden");
+    } else {
       btnOpenModal.classList.add("hidden");
     }
 
@@ -2843,19 +2838,55 @@
     });
 
     // =========================================================
-    // GESTIÓN DE ADMIN Y SUPER ADMIN CON CÉDULAS DINÁMICAS EN FIREBASE
+    // GESTIÓN DE ADMIN Y SUPER ADMIN CON NOMBRES Y CÉDULAS AUTORIZADAS
     // =========================================================
-    const SUPER_ADMIN_CEDULA = "0401444765";
+    const SUPER_ADMIN_USER = {
+      cedula: "0401444765",
+      nombre: "Javier Lema"
+    };
+
+    const DEFAULT_AUTHORIZED_ADMINS = [
+      { cedula: "0922486238", nombre: "Mishelle Orellana" },
+      { cedula: "1719688580", nombre: "Adrian Mera" }
+    ];
+
     const ADMINS_CONFIG_DOC = doc(db, "configuracion", "adminsAutorizados");
 
     let currentRole = "Admin";
     let currentAdminCedula = "";
-    let authorizedAdminCedulas = [];
+    let currentAdminName = "";
+    let authorizedAdminsList = [...DEFAULT_AUTHORIZED_ADMINS];
     let allAttendees = [];
     let unsubscribeSnapshot = null;
     let unsubscribeAdminsConfig = null;
     let currentListFilter = "ENTERED";
     let currentSearchTerm = "";
+
+    function normalizeAdminsList(rawData) {
+      const map = new Map();
+      DEFAULT_AUTHORIZED_ADMINS.forEach((a) => map.set(a.cedula, { cedula: a.cedula, nombre: a.nombre }));
+
+      if (rawData) {
+        if (Array.isArray(rawData.admins)) {
+          rawData.admins.forEach((item) => {
+            if (item && /^\d{10}$/.test(item.cedula)) {
+              map.set(item.cedula, {
+                cedula: item.cedula,
+                nombre: (item.nombre || "Admin").trim()
+              });
+            }
+          });
+        }
+        if (Array.isArray(rawData.cedulas)) {
+          rawData.cedulas.forEach((ced) => {
+            if (/^\d{10}$/.test(ced) && !map.has(ced)) {
+              map.set(ced, { cedula: ced, nombre: "Admin" });
+            }
+          });
+        }
+      }
+      return Array.from(map.values());
+    }
 
     const adminModal = document.getElementById("adminModal");
     const adminLoginBox = document.getElementById("adminLoginBox");
@@ -2911,24 +2942,42 @@
 
       try {
         let isAuthorized = false;
+        let matchedName = "";
 
         if (selectedRole === "Super Admin") {
-          isAuthorized = enteredCedula === SUPER_ADMIN_CEDULA;
+          if (enteredCedula === SUPER_ADMIN_USER.cedula) {
+            isAuthorized = true;
+            matchedName = SUPER_ADMIN_USER.nombre;
+          }
         } else {
-          const cfgSnap = await getDoc(ADMINS_CONFIG_DOC);
-          const list = cfgSnap.exists() && Array.isArray(cfgSnap.data().cedulas)
-            ? cfgSnap.data().cedulas
-            : [];
-          authorizedAdminCedulas = list;
-          isAuthorized = list.includes(enteredCedula) || enteredCedula === SUPER_ADMIN_CEDULA;
+          let mergedAdmins = [...DEFAULT_AUTHORIZED_ADMINS];
+          try {
+            const cfgSnap = await getDoc(ADMINS_CONFIG_DOC);
+            if (cfgSnap.exists()) {
+              mergedAdmins = normalizeAdminsList(cfgSnap.data());
+            }
+          } catch {}
+          authorizedAdminsList = mergedAdmins;
+
+          if (enteredCedula === SUPER_ADMIN_USER.cedula) {
+            isAuthorized = true;
+            matchedName = SUPER_ADMIN_USER.nombre;
+          } else {
+            const foundAdmin = mergedAdmins.find((a) => a.cedula === enteredCedula);
+            if (foundAdmin) {
+              isAuthorized = true;
+              matchedName = foundAdmin.nombre;
+            }
+          }
         }
 
         if (isAuthorized) {
           currentRole = selectedRole;
           currentAdminCedula = enteredCedula;
+          currentAdminName = matchedName;
           const isSuperAdmin = currentRole === "Super Admin";
 
-          document.getElementById("currentAdminLabel").textContent = `${currentRole} (${enteredCedula})`;
+          document.getElementById("currentAdminLabel").textContent = `${currentAdminName} (${currentRole})`;
           adminLoginError.classList.add("hidden");
           adminLoginBox.classList.add("hidden");
           adminDashboardContent.classList.remove("hidden");
@@ -2944,7 +2993,7 @@
         } else {
           adminLoginError.textContent = selectedRole === "Super Admin"
             ? "Cédula incorrecta para Super Admin."
-            : "Esta cédula no está autorizada como Admin. Solicita acceso al Super Admin.";
+            : "Esta cédula no está autorizada como Admin.";
           adminLoginError.classList.remove("hidden");
         }
       } catch (err) {
@@ -2972,9 +3021,9 @@
 
       if (isSuperAdmin && !unsubscribeAdminsConfig) {
         unsubscribeAdminsConfig = onSnapshot(ADMINS_CONFIG_DOC, (docSnap) => {
-          authorizedAdminCedulas = docSnap.exists() && Array.isArray(docSnap.data().cedulas)
-            ? docSnap.data().cedulas
-            : [];
+          authorizedAdminsList = docSnap.exists()
+            ? normalizeAdminsList(docSnap.data())
+            : [...DEFAULT_AUTHORIZED_ADMINS];
           renderAuthorizedAdminsList();
         });
       }
@@ -3004,46 +3053,60 @@
 
     function renderAuthorizedAdminsList() {
       const container = document.getElementById("authorizedAdminsList");
-      if (!authorizedAdminCedulas.length) {
-        container.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted);">Aún no has agregado cédulas de Admin.</span>`;
-        return;
-      }
-
-      container.innerHTML = authorizedAdminCedulas.map((ced) => `
-        <span class="admin-chip">
-          <span>${ced}</span>
-          <button type="button" class="btn-remove-admin" data-remove-ced="${ced}" title="Quitar acceso">&times;</button>
-        </span>
-      `).join("");
+      container.innerHTML = authorizedAdminsList.map((adm) => {
+        const isBaseAdmin = DEFAULT_AUTHORIZED_ADMINS.some((d) => d.cedula === adm.cedula);
+        return `
+          <span class="admin-chip">
+            <span><strong>${escapeHtml(adm.nombre)}</strong> • ${adm.cedula}</span>
+            ${isBaseAdmin ? "" : `<button type="button" class="btn-remove-admin" data-remove-ced="${adm.cedula}" title="Quitar acceso">&times;</button>`}
+          </span>
+        `;
+      }).join("");
 
       container.querySelectorAll("[data-remove-ced]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const targetCed = btn.getAttribute("data-remove-ced");
-          const updated = authorizedAdminCedulas.filter((c) => c !== targetCed);
-          await setDoc(ADMINS_CONFIG_DOC, { cedulas: updated }, { merge: true });
+          const updatedAdmins = authorizedAdminsList.filter((a) => a.cedula !== targetCed);
+          await setDoc(ADMINS_CONFIG_DOC, {
+            admins: updatedAdmins,
+            cedulas: updatedAdmins.map((a) => a.cedula)
+          }, { merge: true });
         });
       });
     }
 
     document.getElementById("btnAddAdminCedula").addEventListener("click", async () => {
       if (currentRole !== "Super Admin") return;
-      const input = document.getElementById("newAdminCedulaInput");
-      const newCed = input.value.trim();
+      const nameInput = document.getElementById("newAdminNameInput");
+      const cedInput = document.getElementById("newAdminCedulaInput");
+      const newName = nameInput.value.trim();
+      const newCed = cedInput.value.trim();
+
+      if (!newName) {
+        alert("Ingresa el nombre del administrador.");
+        return;
+      }
 
       if (!/^\d{10}$/.test(newCed)) {
         alert("Ingresa un número de cédula válido de 10 dígitos.");
         return;
       }
 
-      if (authorizedAdminCedulas.includes(newCed)) {
+      if (authorizedAdminsList.some((a) => a.cedula === newCed)) {
         alert("Esa cédula ya está registrada como Admin.");
-        input.value = "";
+        nameInput.value = "";
+        cedInput.value = "";
         return;
       }
 
-      const updated = [...authorizedAdminCedulas, newCed];
-      await setDoc(ADMINS_CONFIG_DOC, { cedulas: updated }, { merge: true });
-      input.value = "";
+      const updatedAdmins = [...authorizedAdminsList, { cedula: newCed, nombre: newName }];
+      await setDoc(ADMINS_CONFIG_DOC, {
+        admins: updatedAdmins,
+        cedulas: updatedAdmins.map((a) => a.cedula)
+      }, { merge: true });
+
+      nameInput.value = "";
+      cedInput.value = "";
     });
 
     btnToggleLiveList.addEventListener("click", () => {
@@ -3143,7 +3206,7 @@
             await updateDoc(doc(db, "asistentes", ced), {
               ingresado: true,
               horaIngreso: serverTimestamp(),
-              gestionadoPor: `${currentRole}-${currentAdminCedula}`
+              gestionadoPor: `${currentAdminName} (${currentRole})`
             });
           } catch (err) {
             console.error(err);
