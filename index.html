@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#180c2e" />
-  <title>Aso Fest 2026 | Tercer Mundo & Gran Sorteo</title>
+  <title>Aso Fest 2026 | Tercer Mundo & Gran Rifa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
@@ -45,7 +45,6 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    /* MARCA DE AGUA DE FONDO LIVIANA */
     .bg-pattern {
       position: fixed;
       inset: 0;
@@ -71,7 +70,7 @@
     }
 
     /* =========================================================
-       NAVBAR SUPERIOR ULTRALIVIANA (SIN BLUR PESADO NI LOGO IZQ)
+       NAVBAR SUPERIOR ULTRALIVIANA (SOLO ÍCONO DE COMPARTIR MÓVIL)
     ========================================================= */
     .navbar {
       position: sticky;
@@ -84,7 +83,7 @@
     .nav-container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 0.6rem 0.95rem;
+      padding: 0.58rem 0.95rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -105,8 +104,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.28rem;
-      padding: 0.38rem 0.5rem;
+      padding: 0.38rem 0.48rem;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     .nav-link-item:hover {
@@ -121,32 +121,30 @@
       flex-shrink: 0;
     }
 
-    .btn-nav-share {
+    .btn-nav-share-icon {
       background: rgba(37, 211, 102, 0.16);
       color: #69f0ae;
       border: 1px solid rgba(37, 211, 102, 0.55);
-      padding: 0.4rem 0.68rem;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.76rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .btn-nav-share svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
+    .btn-nav-share-icon svg {
+      width: 16px;
+      height: 16px;
     }
 
     .btn-nav-cta {
       background: var(--accent-cyan);
       color: #110824;
       border: none;
-      padding: 0.42rem 0.82rem;
+      padding: 0.44rem 0.85rem;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.78rem;
@@ -155,6 +153,7 @@
       align-items: center;
       gap: 0.3rem;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .btn-nav-cta svg {
@@ -175,16 +174,16 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1rem 0 2.35rem;
+      padding: 0.9rem 0 2.3rem;
       position: relative;
     }
 
     .floating-logo-box {
       position: relative;
       display: inline-block;
-      width: 315px;
-      max-width: 82vw;
-      margin: 0 auto 0.65rem;
+      width: 310px;
+      max-width: 80vw;
+      margin: 0 auto 0.45rem;
       transform: translateZ(0);
     }
 
@@ -194,20 +193,13 @@
       display: block;
     }
 
-    .poster-date-strip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      background: rgba(252, 238, 33, 0.14);
-      border: 1px solid rgba(252, 238, 33, 0.78);
-      color: var(--accent-yellow);
-      padding: 0.32rem 0.95rem;
-      border-radius: 999px;
-      font-weight: 900;
-      font-size: 0.72rem;
-      letter-spacing: 0.9px;
-      margin-bottom: 0.95rem;
+    /* FECHA PEQUEÑA SIN RECUADRO */
+    .poster-date-subtle {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.9rem;
     }
 
     /* CARTEL DE LINE-UP ESTILO AFICHE PUBLICITARIO */
@@ -217,7 +209,7 @@
       background: linear-gradient(180deg, rgba(43, 21, 82, 0.92) 0%, rgba(26, 12, 52, 0.96) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
-      padding: 1.05rem 1rem 1rem;
+      padding: 1.15rem 1rem 1.05rem;
       margin-bottom: 1.15rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       position: relative;
@@ -234,26 +226,17 @@
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta), var(--accent-yellow));
     }
 
-    .poster-kicker {
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 2.2px;
-      color: var(--accent-cyan);
-      margin-bottom: 0.45rem;
-      text-transform: uppercase;
-    }
-
-    /* HEADLINERS GRANDES: TERCER MUNDO + GRAN SORTEO */
+    /* HEADLINERS GRANDES: TERCER MUNDO + GRAN RIFA Y SORTEOS */
     .headliners-tier {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.38rem;
-      margin-bottom: 0.72rem;
+      gap: 0.45rem;
+      margin-bottom: 0.78rem;
     }
 
     .headliner-band {
-      font-size: clamp(1.75rem, 7.5vw, 2.45rem);
+      font-size: clamp(1.78rem, 7.6vw, 2.48rem);
       font-weight: 900;
       line-height: 0.98;
       letter-spacing: 1px;
@@ -261,7 +244,6 @@
       background: linear-gradient(90deg, #ffffff 15%, #29abe2 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 18px rgba(41, 171, 226, 0.25);
     }
 
     .headliner-raffle {
@@ -273,34 +255,34 @@
       color: var(--accent-yellow);
       padding: 0.34rem 1rem;
       border-radius: 12px;
-      font-size: clamp(1.05rem, 4.4vw, 1.32rem);
+      font-size: clamp(0.98rem, 4.1vw, 1.24rem);
       font-weight: 900;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
     }
 
     .poster-divider {
       height: 1px;
       width: 82%;
-      margin: 0 auto 0.68rem;
+      margin: 0 auto 0.72rem;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
     }
 
-    /* ARTISTA INVITADOS EN SEGUNDA FILA DE AFICHE */
+    /* GRUPOS INVITADOS EN SEGUNDA FILA DE AFICHE */
     .support-acts-tier {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem 0.65rem;
+      gap: 0.4rem 0.62rem;
       margin-bottom: 0.65rem;
     }
 
     .support-act-name {
-      font-size: clamp(0.84rem, 3.4vw, 0.98rem);
+      font-size: clamp(0.82rem, 3.3vw, 0.95rem);
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
@@ -313,7 +295,7 @@
     .poster-footer-tag {
       font-size: 0.65rem;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       color: var(--text-muted);
       text-transform: uppercase;
     }
@@ -423,7 +405,7 @@
     .time-card small { font-size: 0.55rem; font-weight: 700; color: var(--text-muted); }
 
     /* =========================================================
-       SECCIÓN EL SHOW (AGENDA PRELIMINAR HASTA 02:00 AM)
+       SECCIÓN EL SHOW (AGENDA OFICIAL)
     ========================================================= */
     .section-block {
       margin-bottom: 2.35rem;
@@ -462,27 +444,28 @@
       background: rgba(35, 19, 64, 0.92);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 0.3rem 1.15rem;
+      padding: 0.3rem 1.1rem;
     }
 
     .agenda-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.98rem 0;
+      gap: 0.5rem;
+      padding: 0.92rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       position: relative;
     }
 
     .agenda-row:last-child { border-bottom: none; }
-    .agenda-left { display: flex; align-items: center; gap: 0.85rem; }
+    .agenda-left { display: flex; align-items: center; gap: 0.78rem; }
 
     .agenda-time {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
       font-size: 0.88rem;
       color: var(--accent-cyan);
-      min-width: 58px;
+      min-width: 52px;
     }
 
     .timeline-track {
@@ -502,8 +485,8 @@
       z-index: 1;
     }
 
-    .timeline-line-top { top: -1rem; bottom: 50%; }
-    .timeline-line-bottom { top: 50%; bottom: -1rem; }
+    .timeline-line-top { top: -0.95rem; bottom: 50%; }
+    .timeline-line-bottom { top: 50%; bottom: -0.95rem; }
 
     .agenda-row:first-child .timeline-line-top,
     .agenda-row:last-child .timeline-line-bottom { display: none; }
@@ -522,10 +505,16 @@
       border-color: #ffffff;
     }
 
+    .agenda-row.is-raffle .agenda-dot {
+      background: var(--accent-magenta);
+      border-color: var(--accent-yellow);
+    }
+
     .agenda-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #ffffff;
+      line-height: 1.25;
     }
 
     .agenda-row.is-headliner .agenda-title {
@@ -534,14 +523,15 @@
     }
 
     .agenda-tag-pill {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      padding: 0.18rem 0.5rem;
+      padding: 0.18rem 0.48rem;
       border-radius: 6px;
       background: rgba(252, 238, 33, 0.15);
       color: var(--accent-yellow);
       border: 1px solid rgba(252, 238, 33, 0.45);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* =========================================================
@@ -668,45 +658,43 @@
       line-height: 1.42;
     }
 
-    /* TARJETA COMPARTIR WHATSAPP */
-    .share-banner-card {
-      margin-top: 1.15rem;
-      background: rgba(37, 211, 102, 0.13);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      border-radius: 18px;
-      padding: 1.05rem 1.15rem;
+    /* CIERRE CENTRADO SIN RECUADRO PARA COMPARTIR POR WHATSAPP */
+    .share-closing-unframed {
+      margin-top: 1.75rem;
+      padding: 0.5rem 0.5rem 0.25rem;
+      text-align: center;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
+      gap: 0.65rem;
     }
 
-    .share-banner-text h3 {
-      font-size: 0.94rem;
+    .share-closing-unframed h3 {
+      font-size: 1rem;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 0.15rem;
     }
 
-    .share-banner-text p {
-      font-size: 0.79rem;
+    .share-closing-unframed p {
+      font-size: 0.82rem;
       color: var(--text-muted);
+      max-width: 340px;
     }
 
     .btn-whatsapp-share {
       background: #25d366;
       color: #072412;
       border: none;
-      padding: 0.7rem 1.1rem;
-      border-radius: 12px;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
       font-weight: 900;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      flex-shrink: 0;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
     }
 
     /* FOOTER SOLO CON TEXTO ASOFEST © 2026 */
@@ -930,7 +918,6 @@
       margin-bottom: 0.8rem;
     }
 
-    /* CAJÓN TITULAR CON MARCA DE AGUA VECTORIAL ASOFEST1.SVG ACELERADA POR GPU */
     .attendee-hero-box {
       position: relative;
       overflow: hidden;
@@ -1249,7 +1236,6 @@
       text-align: center;
     }
 
-    /* GESTIÓN DE ADMINS AUTORIZADOS (SUPER ADMIN) */
     .admin-manager-box {
       margin-top: 0.95rem;
       padding: 0.95rem;
@@ -1327,7 +1313,6 @@
       line-height: 1;
     }
 
-    /* VISOR DE LISTADO EN VIVO (INGRESADOS / AÚN PENDIENTES + RESPALDO EN PUERTA) */
     .live-list-container {
       margin-top: 1.05rem;
       padding-top: 0.95rem;
@@ -1504,7 +1489,7 @@
   <div class="bg-pattern"></div>
   <div class="bg-beams"></div>
 
-  <!-- BARRA SUPERIOR SIN LOGO IZQUIERDO + COMPARTIR POR WHATSAPP -->
+  <!-- BARRA SUPERIOR CON ÍCONO MÓVIL DE COMPARTIR SIN TEXTO -->
   <header class="navbar">
     <div class="nav-container">
       <nav class="nav-links-left">
@@ -1527,15 +1512,14 @@
       </nav>
 
       <div class="nav-links-right">
-        <button type="button" class="btn-nav-share js-share-whatsapp" aria-label="Compartir por WhatsApp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="btn-nav-share-icon js-share-whatsapp" aria-label="Compartir" title="Compartir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="5" r="3"></circle>
             <circle cx="6" cy="12" r="3"></circle>
             <circle cx="18" cy="19" r="3"></circle>
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
-          <span>Compartir</span>
         </button>
 
         <button id="btnOpenTicketNav" class="btn-nav-cta">
@@ -1555,28 +1539,28 @@
         <div id="lottie-hero-logo"></div>
       </div>
 
-      <p class="poster-date-strip">SÁBADO 5 DE DICIEMBRE 2026 • 12H00 A 02H00</p>
+      <p class="poster-date-subtle">Sábado 5 de diciembre 2026 • Desde las 13h30</p>
 
       <!-- AFICHE DE ARTISTA ESTELARES Y ACTIVIDADES -->
       <div class="poster-lineup-card">
-        <div class="poster-kicker">EN VIVO • GRAN FESTIVAL</div>
-
         <div class="headliners-tier">
           <div class="headliner-band">TERCER MUNDO</div>
-          <div class="headliner-raffle">★ GRAN SORTEO ★</div>
+          <div class="headliner-raffle">★ GRAN RIFA Y SORTEOS ★</div>
         </div>
 
         <div class="poster-divider"></div>
 
         <div class="support-acts-tier">
-          <span class="support-act-name">GRUPO SOLEI</span>
+          <span class="support-act-name">SAN TRÍO</span>
           <span class="support-dot">•</span>
-          <span class="support-act-name">VALLENATOS</span>
+          <span class="support-act-name">SOLEI ORQUESTA</span>
           <span class="support-dot">•</span>
-          <span class="support-act-name">DJ CHARLIE</span>
+          <span class="support-act-name">VALLENATO</span>
+          <span class="support-dot">•</span>
+          <span class="support-act-name">DNJ</span>
         </div>
 
-        <div class="poster-footer-tag">MÚSICA EN VIVO • PREMIOS • FIESTA HASTA LAS 02H00</div>
+        <div class="poster-footer-tag">MÚSICA EN VIVO • PREMIOS • FIESTA</div>
       </div>
 
       <div class="cta-box">
@@ -1609,88 +1593,148 @@
       </div>
     </section>
 
-    <!-- EL SHOW (CARTELERA PRELIMINAR HASTA 02:00 AM - HORARIOS POR CONFIRMAR) -->
+    <!-- EL SHOW (AGENDA OFICIAL SEGÚN PROGRAMACIÓN) -->
     <section id="el-show" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <h2>El Show</h2>
         </div>
-        <span class="show-status-pill">12H00 – 02H00</span>
+        <span class="show-status-pill">13H30 – 00H00</span>
       </div>
 
       <div class="agenda-card">
         <div class="agenda-row">
           <div class="agenda-left">
-            <span class="agenda-time">12:00</span>
+            <span class="agenda-time">13:30</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Apertura de puertas y bienvenida</span>
+            <span class="agenda-title">Apertura de puertas</span>
           </div>
         </div>
 
         <div class="agenda-row">
           <div class="agenda-left">
-            <span class="agenda-time">PRONTO</span>
+            <span class="agenda-time">14:15</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo Solei</span>
+            <span class="agenda-title">Grupo musical - San Trío</span>
+          </div>
+        </div>
+
+        <div class="agenda-row is-raffle">
+          <div class="agenda-left">
+            <span class="agenda-time">14:30</span>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
+            <span class="agenda-title">Sorteo 1</span>
           </div>
         </div>
 
         <div class="agenda-row">
           <div class="agenda-left">
-            <span class="agenda-time">PRONTO</span>
+            <span class="agenda-time">16:00</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Show de Vallenatos</span>
+            <span class="agenda-title">Grupo musical - SOLEI Orquesta</span>
+          </div>
+        </div>
+
+        <div class="agenda-row is-raffle">
+          <div class="agenda-left">
+            <span class="agenda-time">17:30</span>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
+            <span class="agenda-title">Sorteo 2</span>
           </div>
         </div>
 
         <div class="agenda-row is-headliner">
           <div class="agenda-left">
-            <span class="agenda-time">ESTELAR</span>
+            <span class="agenda-time">18:00</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Tercer Mundo en vivo</span>
+            <span class="agenda-title">Grupo musical - Tercer Mundo</span>
           </div>
           <span class="agenda-tag-pill">★ ESTELAR</span>
         </div>
 
         <div class="agenda-row is-headliner">
           <div class="agenda-left">
-            <span class="agenda-time">ESTELAR</span>
+            <span class="agenda-time">19:00</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Gran Sorteo</span>
+            <span class="agenda-title">Gran rifa</span>
           </div>
-          <span class="agenda-tag-pill">★ PREMIOS</span>
+          <span class="agenda-tag-pill">★ GRAN RIFA</span>
         </div>
 
         <div class="agenda-row">
           <div class="agenda-left">
-            <span class="agenda-time">02:00</span>
+            <span class="agenda-time">20:30</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">DJ Charlie & cierre de fiesta</span>
+            <span class="agenda-title">Grupo musical - Vallenato</span>
+          </div>
+        </div>
+
+        <div class="agenda-row is-raffle">
+          <div class="agenda-left">
+            <span class="agenda-time">21:30</span>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
+            <span class="agenda-title">Sorteo 3</span>
+          </div>
+        </div>
+
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">22:30</span>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
+            <span class="agenda-title">Grupo musical - DNJ</span>
+          </div>
+        </div>
+
+        <div class="agenda-row is-raffle">
+          <div class="agenda-left">
+            <span class="agenda-time">0:00</span>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
+            <span class="agenda-title">Sorteo 4</span>
           </div>
         </div>
       </div>
@@ -1765,7 +1809,7 @@
         </div>
       </div>
 
-      <!-- BOLETO DIGITAL UNIFICADO (DESPUÉS DE INDICACIONES DE SEGURIDAD) -->
+      <!-- BOLETO DIGITAL UNIFICADO (SIN OBLIGAR A ACTIVAR SOLO EN PUERTA) -->
       <div class="ticket-rule-unified">
         <div class="ticket-rule-icon">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
@@ -1774,16 +1818,14 @@
         </div>
         <div class="ticket-rule-text">
           <h3>Boleto digital personal e intransferible</h3>
-          <p>Actívalo únicamente en la puerta con tu cédula para no quemar tu entrada. Habilita un solo ingreso en vivo y no se aceptan capturas de pantalla.</p>
+          <p>Genéralo con tu número de cédula; queda guardado en tu teléfono para mostrarlo en el ingreso incluso si no tienes señal. Habilita un solo ingreso en vivo y no se aceptan capturas de pantalla.</p>
         </div>
       </div>
 
-      <!-- COMPARTIR POR WHATSAPP -->
-      <div class="share-banner-card">
-        <div class="share-banner-text">
-          <h3>¿Vas con más compañeros?</h3>
-          <p>Comparte el enlace oficial del Aso Fest 2026.</p>
-        </div>
+      <!-- COMPARTIR POR WHATSAPP (CENTRADO Y SIN RECUADRO) -->
+      <div class="share-closing-unframed">
+        <h3>¿Vas con más compañeros?</h3>
+        <p>Comparte el enlace oficial del Aso Fest 2026.</p>
         <button type="button" class="btn-whatsapp-share js-share-whatsapp">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.91 9.914 9.914 0 0 0 12.031 2zm5.805 14.129c-.244.688-1.422 1.316-1.969 1.398-.504.076-1.141.107-1.842-.115-.426-.135-.973-.316-1.674-.619-2.946-1.272-4.871-4.238-5.018-4.434-.146-.195-1.198-1.594-1.198-3.041 0-1.447.758-2.158 1.027-2.453.27-.295.588-.369.784-.369.196 0 .392.002.563.01.181.009.423-.069.662.505.245.588.833 2.033.906 2.18.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.295.762 1.257 1.636 2.036 1.124 1.002 2.072 1.313 2.366 1.46.294.147.466.123.638-.074.172-.196.736-.859.932-1.153.196-.295.392-.245.662-.147.27.098 1.716.81 2.011.957.294.147.49.221.563.344.074.122.074.711-.17 1.399z"/>
@@ -1815,7 +1857,7 @@
       <div style="font-size: 2.8rem; margin-bottom: 0.45rem;">🎟️</div>
       <h3 style="color: var(--accent-yellow); font-weight: 900; margin-bottom: 0.7rem;">BOLETO DIGITAL</h3>
       <p class="modal-desc" style="color: white; font-size: 0.95rem;">
-        Esta opción se habilitará con un boleto digital el <strong>día y lugar del evento</strong> (sábado 5 de diciembre desde las 12h00).
+        Esta opción se habilitará con un boleto digital el <strong>día y lugar del evento</strong> (sábado 5 de diciembre).
       </p>
       <button id="btnAcknowledgeEarly" class="btn-validate">Entendido</button>
     </div>
@@ -1915,7 +1957,6 @@
         <button id="btnCloseAdmin" class="modal-close">&times;</button>
       </div>
 
-      <!-- LOGIN OBLIGATORIO CON 2 PERFILES: ADMIN Y SUPER ADMIN -->
       <div id="adminLoginBox" class="admin-login">
         <p style="margin-bottom:0.9rem; color:var(--text-muted); font-size:0.88rem;">Selecciona tu perfil e ingresa tu número de cédula autorizado:</p>
         <select id="adminUserSelect">
@@ -1927,7 +1968,6 @@
         <p id="adminLoginError" class="hidden" style="color:#ff5252; margin-top:0.6rem; font-weight:700;">Cédula no autorizada para este perfil</p>
       </div>
 
-      <!-- CONTENIDO DEL PANEL -->
       <div id="adminDashboardContent" class="hidden">
         <div class="admin-session-bar">
           <span>Sesión: <strong id="currentAdminLabel">Admin</strong></span>
@@ -1979,7 +2019,6 @@
           </div>
         </div>
 
-        <!-- BOTONES DE ACCIÓN (SIN NINGUNA DESCARGA) -->
         <div class="admin-actions-grid">
           <label for="csvFileInput" id="btnUploadWrapper" class="btn-tool btn-upload hidden">📤 Cargar CSV (Inscritos)</label>
           <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
@@ -1990,7 +2029,6 @@
 
         <div id="uploadStatus" class="upload-status hidden"></div>
 
-        <!-- GESTOR DE CÉDULAS DE ADMIN (EXCLUSIVO SUPER ADMIN) -->
         <div id="adminManagerSection" class="admin-manager-box hidden">
           <h4>CÉDULAS AUTORIZADAS COMO ADMIN</h4>
           <p>Agrega las cédulas (10 dígitos) del equipo que podrá ingresar al panel como <strong>Admin</strong>.</p>
@@ -2001,7 +2039,6 @@
           <div id="authorizedAdminsList" class="authorized-admins-list"></div>
         </div>
 
-        <!-- TABLA DE VISUALIZACIÓN EN VIVO (PRIMERO INGRESADOS, LUEGO AÚN PENDIENTES) -->
         <div id="liveListSection" class="live-list-container hidden">
           <div class="list-controls">
             <input
@@ -2039,10 +2076,46 @@
     </div>
   </div>
 
-  <!-- SCRIPT PARA LOTTIE, SCROLL RÁPIDO, COMPARTIR WS Y ANTI-CAPTURA -->
+  <!-- SCRIPT PARA LOTTIE, SCROLL RÁPIDO, COMPARTIR WS, CACHÉ OFFLINE Y ANTI-CAPTURA -->
   <script>
+    // Registro de Service Worker offline autocontenido para mitigación de falta de red en puerta
+    if ("serviceWorker" in navigator) {
+      const swCode = `
+        const CACHE_NAME = "asofest2026-offline-v1";
+        const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
+        self.addEventListener("install", (e) => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {})));
+        });
+        self.addEventListener("activate", (e) => {
+          e.waitUntil(self.clients.claim());
+        });
+        self.addEventListener("fetch", (e) => {
+          if (e.request.method !== "GET") return;
+          const url = new URL(e.request.url);
+          if (url.origin !== location.origin) return;
+          e.respondWith(
+            caches.match(e.request).then((cached) => {
+              const networkFetch = fetch(e.request).then((res) => {
+                if (res && res.status === 200) {
+                  const copy = res.clone();
+                  caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+                }
+                return res;
+              }).catch(() => cached);
+              return cached || networkFetch;
+            })
+          );
+        });
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch {}
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-      // 1. Carga diferida y liviana de animación Lottie del logo
       const lottieContainer = document.getElementById("lottie-hero-logo");
       if (lottieContainer && window.lottie) {
         const PAUSA_ENTRE_BUCLES_MS = 6500;
@@ -2061,17 +2134,15 @@
         });
       }
 
-      // 2. Compartir página por WhatsApp (mensaje directo sin instrucciones largas)
       document.querySelectorAll(".js-share-whatsapp").forEach((btn) => {
         btn.addEventListener("click", () => {
           const shareUrl = window.location.origin + window.location.pathname;
-          const shareText = `🎉 ¡Nos vemos en el Aso Fest 2026! Tercer Mundo en vivo, Gran Sorteo, Grupo Solei, Vallenatos y DJ Charlie. Sábado 5 de diciembre desde las 12h00: ${shareUrl}`;
+          const shareText = `🎉 ¡Nos vemos en el Aso Fest 2026! Tercer Mundo en vivo, Gran Rifa y Sorteos, San Trío, SOLEI Orquesta, Vallenato y DNJ. Sábado 5 de diciembre desde las 13h30: ${shareUrl}`;
           const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
           window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         });
       });
 
-      // 3. Scroll rápido en la misma página
       function fastSmoothScrollTo(targetSelector, duration = 280) {
         const target = document.querySelector(targetSelector);
         if (!target) return;
@@ -2098,7 +2169,6 @@
         });
       });
 
-      // 4. Medidas disuasorias anti-captura
       const toast = document.getElementById("securityToast");
       const shield = document.getElementById("antiCaptureShield");
       const stepValid = document.getElementById("stepValid");
@@ -2151,11 +2221,12 @@
     });
   </script>
 
-  <!-- SCRIPT PRINCIPAL DE FIREBASE, CACHÉ OFFLINE Y RECUPERACIÓN SILENCIOSA -->
+  <!-- SCRIPT PRINCIPAL DE FIREBASE CON PERSISTENCIA OFFLINE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getFirestore,
+      enableIndexedDbPersistence,
       collection,
       doc,
       getDoc,
@@ -2179,15 +2250,17 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    // Persistencia offline en IndexedDB para tolerar microcortes de red
+    enableIndexedDbPersistence(db).catch(() => {});
+
     // MODO PRUEBAS ABIERTO HASTA QUE CONFIRMES EL BLOQUEO FINAL
     const GATE_OPEN_FOR_TESTING = true;
-    const EVENT_DATE = new Date("2026-12-05T12:00:00-05:00").getTime();
+    const EVENT_DATE = new Date("2026-12-05T13:30:00-05:00").getTime();
 
     function isGateOpen() {
       return GATE_OPEN_FOR_TESTING || Date.now() >= EVENT_DATE;
     }
 
-    // Mostrar u ocultar botón principal según estado
     const btnOpenModal = document.getElementById("btnOpenModal");
     if (!isGateOpen()) {
       btnOpenModal.classList.add("hidden");
@@ -2227,12 +2300,19 @@
       }, 60);
     }
 
-    // Persistencia doble (localStorage + parámetro URL ?pase=...) para sobrevivir cierres de WhatsApp en iOS/Android
+    // Persistencia triple (localStorage + Cookie 48h + parámetro URL ?pase=...)
     const STORAGE_KEY = "asofest2026_ticket_single";
     function getSavedTicket() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
+      } catch {}
+      try {
+        const match = document.cookie.match(/(?:^|;\s*)asofest_pase=([^;]+)/);
+        if (match) {
+          const decoded = JSON.parse(decodeURIComponent(atob(match[1])));
+          if (decoded && decoded.cedula && decoded.nombre) return decoded;
+        }
       } catch {}
       try {
         const params = new URLSearchParams(window.location.search);
@@ -2246,16 +2326,14 @@
     }
 
     function saveTicketSilently(data) {
+      const payload = { cedula: data.cedula, nombre: data.nombre };
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch {}
       try {
-        const encoded = btoa(encodeURIComponent(JSON.stringify({
-          cedula: data.cedula,
-          nombre: data.nombre
-        })));
-        const newUrl = `${window.location.pathname}?pase=${encoded}`;
-        window.history.replaceState({}, "", newUrl);
+        const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
+        document.cookie = `asofest_pase=${encoded}; max-age=172800; path=/; SameSite=Lax`;
+        window.history.replaceState({}, "", `${window.location.pathname}?pase=${encoded}`);
       } catch {}
     }
 
@@ -2310,7 +2388,6 @@
       showStep(stepValid);
     }
 
-    // Si abren la página con ?pase=... guardado en la URL, mostrar el boleto directo si tocan Mi Boleto
     const initialSaved = getSavedTicket();
     if (initialSaved && new URLSearchParams(window.location.search).get("pase") && isGateOpen()) {
       ticketModal.classList.remove("hidden");
@@ -2362,7 +2439,6 @@
               diffMinutes = (Date.now() - ingresoDate.getTime()) / (1000 * 60);
             }
 
-            // Recuperación silenciosa si cerró WhatsApp/navegador en iPhone/Android dentro de los primeros 40 min
             if (diffMinutes <= 40) {
               return { status: "RECOVERED", nombre: data.nombre, cedula };
             }
@@ -2557,7 +2633,6 @@
       circle.style.strokeDashoffset = circumference - (percent / 100) * circumference;
     }
 
-    // GESTOR DE CÉDULAS DE ADMIN (EXCLUSIVO SUPER ADMIN)
     document.getElementById("btnToggleAdminManager").addEventListener("click", () => {
       adminManagerSection.classList.toggle("hidden");
       renderAuthorizedAdminsList();
@@ -2607,7 +2682,6 @@
       input.value = "";
     });
 
-    // VISOR DE LISTADO EN VIVO (INGRESADOS PRIMERO / AÚN PENDIENTES + RESPALDO MANUAL EN PUERTA)
     btnToggleLiveList.addEventListener("click", () => {
       const isCurrentlyHidden = liveListSection.classList.contains("hidden");
       if (isCurrentlyHidden) {
@@ -2694,7 +2768,6 @@
         `;
       }).join("");
 
-      // Respaldo de validación manual en puerta si un asistente se queda sin datos móviles por el Quito Fest
       tbody.querySelectorAll("[data-checkin-ced]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const ced = btn.getAttribute("data-checkin-ced");
@@ -2718,7 +2791,6 @@
       });
     }
 
-    // CARGA MASIVA CSV (EXCLUSIVO SUPER ADMIN)
     document.getElementById("csvFileInput").addEventListener("change", async (e) => {
       if (currentRole !== "Super Admin") return;
       const file = e.target.files[0];
@@ -2760,7 +2832,6 @@
       statusEl.textContent = `✅ ¡Listo! ${records.length} inscritos cargados en Firebase.`;
     });
 
-    // RESETEAR CONTEO A 0 (EXCLUSIVO SUPER ADMIN)
     document.getElementById("btnResetCount").addEventListener("click", async () => {
       if (currentRole !== "Super Admin") return;
       const enteredList = allAttendees.filter((a) => a.ingresado === true);
@@ -2794,6 +2865,7 @@
       }
 
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      try { document.cookie = "asofest_pase=; max-age=0; path=/"; } catch {}
       try { window.history.replaceState({}, "", window.location.pathname); } catch {}
       statusEl.textContent = `✅ Conteo reiniciado a 0 (${enteredList.length} registros restablecidos).`;
     });
