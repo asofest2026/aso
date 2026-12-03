@@ -2078,7 +2078,7 @@
         </div>
         <div class="ticket-rule-text">
           <h3>Boleto digital personal e intransferible</h3>
-          <p><strong>Genéralo con tu número de cédula</strong>, queda guardado en tu teléfono para mostrarlo en el ingreso incluso si no tienes señal. Habilita un solo ingreso en vivo y no se aceptan capturas de pantalla. <strong>Recuerda: tu manilla es fundamental para el ingreso.</strong></p>
+          <p><strong>Genéralo con tu número de cédula.</strong> Recuerda: tu manilla es fundamental para el ingreso.</p>
         </div>
       </div>
 
@@ -2348,7 +2348,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v5";
+        const CACHE_NAME = "asofest2026-offline-v6";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2488,7 +2488,7 @@
     });
   </script>
 
-  <!-- SCRIPT PRINCIPAL DE FIREBASE (CERRADO PARA PRODUCCIÓN HASTA EL EVENTO) -->
+  <!-- SCRIPT PRINCIPAL DE FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -2519,8 +2519,8 @@
 
     enableIndexedDbPersistence(db).catch(() => {});
 
-    // CERRADO PARA PRODUCCIÓN: se habilita automáticamente el sábado 5 dic 2026 a las 13h30
-    const GATE_OPEN_FOR_TESTING = false;
+    // MODO PRUEBAS ACTIVADO (cambiar a false antes de lanzar en producción)
+    const GATE_OPEN_FOR_TESTING = true;
     const EVENT_DATE = new Date("2026-12-05T13:30:00-05:00").getTime();
 
     function isGateOpen() {
