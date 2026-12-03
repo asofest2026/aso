@@ -307,22 +307,24 @@
       font-size: 0.9rem;
     }
 
-    /* BLOQUE DE DATOS LIMPIO: SOLO ÍCONO + TEXTO SIN RECUADROS */
+    /* BLOQUE DE DATOS LIMPIO: ALINEADO A LA IZQUIERDA DENTRO DE COLUMNA CENTRADA */
     .poster-clean-meta {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
+      text-align: left;
       gap: 0.52rem;
-      margin-bottom: 1.15rem;
-      width: 100%;
-      max-width: 460px;
+      margin: 0 auto 1.15rem;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0 0.25rem;
     }
 
     .clean-meta-item {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0.5rem;
       font-size: 0.78rem;
       font-weight: 700;
       color: #e9e2f8;
@@ -335,6 +337,7 @@
       height: 16px;
       flex-shrink: 0;
       color: var(--accent-cyan);
+      margin-top: 0.12rem;
     }
 
     .clean-meta-item.is-venue:hover {
@@ -461,7 +464,7 @@
     .time-card small { font-size: 0.55rem; font-weight: 700; color: var(--text-muted); }
 
     /* =========================================================
-       SECCIÓN EL SHOW (AGENDA OFICIAL 13H30 - 02H00)
+       SECCIÓN EL SHOW (AGENDA OFICIAL 14H00 - 02H00)
     ========================================================= */
     .section-block {
       margin-bottom: 2.35rem;
@@ -1715,7 +1718,7 @@
   </header>
 
   <main class="container">
-    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. INFO LIMPIA -> 4. BOTÓN (HABILITADO SÁBADO 13H30) -->
+    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. INFO ALINEADA A LA IZQUIERDA -> 4. BOTÓN -->
     <section class="poster-hero">
       <!-- 1. LOGO ASO FEST -->
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
@@ -1748,7 +1751,7 @@
         </div>
       </div>
 
-      <!-- 3. FECHA, UBICACIÓN Y MANILLA LIMPIO (SOLO ÍCONO + TEXTO) -->
+      <!-- 3. FECHA, UBICACIÓN Y MANILLA ALINEADO A LA IZQUIERDA -->
       <div class="poster-clean-meta">
         <div class="clean-meta-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1757,7 +1760,7 @@
             <line x1="8" y1="2" x2="8" y2="6"/>
             <line x1="3" y1="10" x2="21" y2="10"/>
           </svg>
-          <span>Sábado 5 de diciembre 2026 • 13h30 a 02h00</span>
+          <span>Sábado 5 de diciembre • 14h00 a 02h00</span>
         </div>
 
         <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="clean-meta-item is-venue">
@@ -1774,11 +1777,11 @@
             <line x1="8" y1="8" x2="8" y2="16"/>
             <line x1="16" y1="8" x2="16" y2="16"/>
           </svg>
-          <span>Lleva tu manilla puesta, es fundamental para el ingreso</span>
+          <span>Manilla puesta INDISPENSABLE para el ingreso</span>
         </div>
       </div>
 
-      <!-- 4. BOTÓN REGISTRA TU INGRESO (SE HABILITA AUTOMÁTICAMENTE EL SÁBADO 5 DIC A LAS 13H30) -->
+      <!-- 4. BOTÓN REGISTRA TU INGRESO (SE HABILITA AUTOMÁTICAMENTE EL SÁBADO 5 DIC A LAS 14H00) -->
       <div class="cta-box">
         <button id="btnOpenModal" class="btn-giant-cta hidden">
           <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -1809,14 +1812,14 @@
       </div>
     </section>
 
-    <!-- EL SHOW (AGENDA OFICIAL 13H30 - 02H00) -->
+    <!-- EL SHOW (AGENDA OFICIAL) -->
     <section id="el-show" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <h2>El Show</h2>
         </div>
-        <span class="show-status-pill">13H30 – 02H00</span>
+        <span class="show-status-pill">14H00 – 02H00</span>
       </div>
 
       <div class="agenda-card">
@@ -2118,7 +2121,7 @@
       <div style="font-size: 2.8rem; margin-bottom: 0.45rem;">🎟️</div>
       <h3 style="color: var(--accent-yellow); font-weight: 900; margin-bottom: 0.7rem;">BOLETO DIGITAL</h3>
       <p class="modal-desc" style="color: white; font-size: 0.95rem;">
-        Esta opción se habilitará el <strong>día y lugar del evento</strong> (sábado 5 de diciembre desde las 13h30). Recuerda llevar tu <strong>manilla puesta</strong>, es fundamental para el ingreso.
+        Esta opción se habilitará el <strong>día y lugar del evento</strong> (sábado 5 de diciembre desde las 14h00). Recuerda llevar tu <strong>manilla puesta</strong>, es fundamental para el ingreso.
       </p>
       <button id="btnAcknowledgeEarly" class="btn-validate">Entendido</button>
     </div>
@@ -2353,7 +2356,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v8";
+        const CACHE_NAME = "asofest2026-offline-v9";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2524,9 +2527,9 @@
 
     enableIndexedDbPersistence(db).catch(() => {});
 
-    // PRODUCCIÓN: SE HABILITA EL SÁBADO 5 DE DICIEMBRE DE 2026 A LAS 13H30 (ECUADOR -05:00)
+    // PRODUCCIÓN: SE HABILITA EL SÁBADO 5 DE DICIEMBRE A LAS 14H00 (ECUADOR -05:00)
     const GATE_OPEN_FOR_TESTING = false;
-    const EVENT_DATE = new Date("2026-12-05T13:30:00-05:00").getTime();
+    const EVENT_DATE = new Date("2026-12-05T14:00:00-05:00").getTime();
 
     function isGateOpen() {
       return GATE_OPEN_FOR_TESTING || Date.now() >= EVENT_DATE;
