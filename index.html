@@ -193,7 +193,6 @@
       display: block;
     }
 
-    /* FECHA PEQUEÑA SIN RECUADRO */
     .poster-date-subtle {
       color: var(--text-muted);
       font-weight: 700;
@@ -202,7 +201,6 @@
       margin-bottom: 0.9rem;
     }
 
-    /* CARTEL DE LINE-UP ESTILO AFICHE PUBLICITARIO */
     .poster-lineup-card {
       width: 100%;
       max-width: 470px;
@@ -226,7 +224,6 @@
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta), var(--accent-yellow));
     }
 
-    /* HEADLINERS GRANDES: TERCER MUNDO + GRAN RIFA Y SORTEOS */
     .headliners-tier {
       display: flex;
       flex-direction: column;
@@ -268,7 +265,6 @@
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
     }
 
-    /* GRUPOS INVITADOS EN SEGUNDA FILA DE AFICHE */
     .support-acts-tier {
       display: flex;
       flex-wrap: wrap;
@@ -300,7 +296,6 @@
       text-transform: uppercase;
     }
 
-    /* BOTÓN PRINCIPAL GENERA TU BOLETO */
     .cta-box {
       width: 100%;
       display: flex;
@@ -354,7 +349,7 @@
     }
 
     /* =========================================================
-       CONTADOR COMPACTO AL HACER SCROLL
+       CONTADOR COMPACTO AL HACER SCROLL (FINALIZA A LAS 14H00)
     ========================================================= */
     .countdown-section {
       padding: 1.15rem 0 2.15rem;
@@ -622,7 +617,6 @@
       line-height: 1.4;
     }
 
-    /* ÍTEM UNIFICADO DE BOLETO PERSONAL E INTRANSFERIBLE (DEBAJO DE SEGURIDAD) */
     .ticket-rule-unified {
       display: flex;
       align-items: flex-start;
@@ -658,7 +652,6 @@
       line-height: 1.42;
     }
 
-    /* CIERRE CENTRADO SIN RECUADRO PARA COMPARTIR POR WHATSAPP */
     .share-closing-unframed {
       margin-top: 1.75rem;
       padding: 0.5rem 0.5rem 0.25rem;
@@ -697,7 +690,6 @@
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
     }
 
-    /* FOOTER SOLO CON TEXTO ASOFEST © 2026 */
     .footer {
       max-width: 680px;
       margin: 0 auto;
@@ -733,7 +725,7 @@
     .hidden { display: none !important; }
 
     /* =========================================================
-       MODALES ULTRALIVIANOS (SIN BLUR PESADO) Y BOLETO CON SVG GPU
+       MODALES ULTRALIVIANOS Y SELECTOR DE ACOMPAÑANTES
     ========================================================= */
     .modal-overlay {
       position: fixed;
@@ -744,6 +736,7 @@
       align-items: center;
       padding: 0.85rem;
       z-index: 100;
+      overflow-y: auto;
     }
 
     .modal-card {
@@ -756,6 +749,7 @@
       position: relative;
       text-align: center;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75);
+      margin: auto;
     }
 
     .modal-card.ticket-mode {
@@ -809,6 +803,52 @@
       border: none;
       border-radius: 14px;
       cursor: pointer;
+    }
+
+    .saved-tickets-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .ticket-tab-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 0.36rem 0.78rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ticket-tab-chip.active {
+      background: var(--accent-yellow);
+      color: #180c2e;
+      border-color: var(--accent-yellow);
+    }
+
+    .btn-add-companion {
+      margin-top: 0.75rem;
+      width: 100%;
+      padding: 0.78rem 1rem;
+      background: rgba(41, 171, 226, 0.18);
+      color: var(--accent-cyan);
+      border: 1.5px solid var(--accent-cyan);
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
     }
 
     .concert-ticket {
@@ -1541,7 +1581,6 @@
 
       <p class="poster-date-subtle">Sábado 5 de diciembre 2026 • Desde las 13h30</p>
 
-      <!-- AFICHE DE ARTISTA ESTELARES Y ACTIVIDADES -->
       <div class="poster-lineup-card">
         <div class="headliners-tier">
           <div class="headliner-band">TERCER MUNDO</div>
@@ -1580,7 +1619,7 @@
       </a>
     </section>
 
-    <!-- CONTADOR COMPACTO AL HACER SCROLL -->
+    <!-- CONTADOR COMPACTO AL HACER SCROLL (FINALIZA A LAS 14H00) -->
     <section id="contador" class="countdown-section">
       <div id="countdownBox" class="countdown-wrapper">
         <p class="countdown-label">FALTAN PARA EL INICIO:</p>
@@ -1740,7 +1779,7 @@
       </div>
     </section>
 
-    <!-- INFO: INDICACIONES DE SEGURIDAD + BOLETO UNIFICADO -->
+    <!-- INFO: INDICACIONES DE SEGURIDAD + BOLETO UNIFICADO REDUCIDO -->
     <section id="info" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
@@ -1749,7 +1788,6 @@
         </div>
       </div>
 
-      <!-- INDICACIONES DE SEGURIDAD CON ÍCONOS DE FÁCIL LECTURA -->
       <div class="safety-card">
         <div class="safety-card-header">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1809,7 +1847,7 @@
         </div>
       </div>
 
-      <!-- BOLETO DIGITAL UNIFICADO (SIN OBLIGAR A ACTIVAR SOLO EN PUERTA) -->
+      <!-- BOLETO DIGITAL REDUCIDO -->
       <div class="ticket-rule-unified">
         <div class="ticket-rule-icon">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
@@ -1818,11 +1856,10 @@
         </div>
         <div class="ticket-rule-text">
           <h3>Boleto digital personal e intransferible</h3>
-          <p>Genéralo con tu número de cédula; queda guardado en tu teléfono para mostrarlo en el ingreso incluso si no tienes señal. Habilita un solo ingreso en vivo y no se aceptan capturas de pantalla.</p>
+          <p>Genéralo con tu cédula para un solo ingreso en vivo. No se aceptan capturas de pantalla.</p>
         </div>
       </div>
 
-      <!-- COMPARTIR POR WHATSAPP (CENTRADO Y SIN RECUADRO) -->
       <div class="share-closing-unframed">
         <h3>¿Vas con más compañeros?</h3>
         <p>Comparte el enlace oficial del Aso Fest 2026.</p>
@@ -1836,7 +1873,6 @@
     </section>
   </main>
 
-  <!-- FOOTER SOLO CON TEXTO -->
   <footer class="footer">
     <span class="footer-brand-text">ASOFEST © 2026</span>
     <button id="btnOpenAdmin" class="btn-admin-link">
@@ -1845,7 +1881,6 @@
     </button>
   </footer>
 
-  <!-- NOTIFICACIÓN ANTI-CAPTURA -->
   <div id="securityToast" class="security-toast hidden">
     🚫 No está permitido realizar capturas ni copiar este boleto.
   </div>
@@ -1863,7 +1898,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: GENERADOR Y BOLETO VIRTUAL -->
+  <!-- MODAL 1: GENERADOR Y BOLETO VIRTUAL (CON SOPORTE PARA ACOMPAÑANTES) -->
   <div id="ticketModal" class="modal-overlay hidden">
     <div id="ticketModalCard" class="modal-card">
       <button id="btnCloseModal" class="modal-close">&times;</button>
@@ -1871,17 +1906,20 @@
       <!-- FORMULARIO DE CÉDULA -->
       <div id="stepForm" class="modal-step">
         <img src="asofestlogopng.png" alt="Aso Fest" class="modal-logo" />
-        <h3>VALIDA TU INGRESO</h3>
-        <p class="modal-desc">Ingresa tu número de cédula (10 dígitos) para generar tu pase oficial.</p>
+        <h3 id="formStepTitle">VALIDA TU INGRESO</h3>
+        <p id="formStepDesc" class="modal-desc">Ingresa tu número de cédula (10 dígitos) para generar tu pase oficial.</p>
         <form id="ticketForm">
           <input type="tel" id="cedulaInput" maxlength="10" placeholder="Ej: 1712345678" autocomplete="off" required />
           <button type="submit" id="btnSubmitCedula" class="btn-validate">GENERAR BOLETO</button>
         </form>
+        <button type="button" id="btnBackToSavedTickets" class="btn-secondary-action hidden">← Volver a mi boleto generado</button>
         <div id="loadingSpinner" class="hidden" style="margin-top:0.8rem; color:var(--accent-cyan); font-weight:700;">Validando en base de datos...</div>
       </div>
 
       <!-- BOLETO VIRTUAL PROTEGIDO CON MARCA DE AGUA VECTORIAL ASOFEST1.SVG EN GPU -->
       <div id="stepValid" class="modal-step hidden">
+        <div id="savedTicketsSwitcher" class="saved-tickets-switcher hidden"></div>
+
         <div id="protectedTicketCard" class="concert-ticket">
           <div id="antiCaptureShield" class="anti-capture-shield hidden">
             <div style="font-size: 2.5rem;">🚫</div>
@@ -1932,6 +1970,10 @@
             </div>
           </div>
         </div>
+
+        <button type="button" id="btnAddCompanion" class="btn-add-companion">
+          <span>+ Validar ingreso de acompañante</span>
+        </button>
       </div>
 
       <!-- ALERTA ROJA -->
@@ -1942,6 +1984,7 @@
           <p id="errorMessage" class="error-text"></p>
         </div>
         <button id="btnRetry" class="btn-secondary-action">Intentar con otra cédula</button>
+        <button id="btnErrorBackToSaved" class="btn-secondary-action hidden">← Volver a mi boleto guardado</button>
       </div>
     </div>
   </div>
@@ -2078,10 +2121,9 @@
 
   <!-- SCRIPT PARA LOTTIE, SCROLL RÁPIDO, COMPARTIR WS, CACHÉ OFFLINE Y ANTI-CAPTURA -->
   <script>
-    // Registro de Service Worker offline autocontenido para mitigación de falta de red en puerta
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v1";
+        const CACHE_NAME = "asofest2026-offline-v3";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2134,10 +2176,11 @@
         });
       }
 
+      // Mensaje corto y directo de WhatsApp
       document.querySelectorAll(".js-share-whatsapp").forEach((btn) => {
         btn.addEventListener("click", () => {
           const shareUrl = window.location.origin + window.location.pathname;
-          const shareText = `🎉 ¡Nos vemos en el Aso Fest 2026! Tercer Mundo en vivo, Gran Rifa y Sorteos, San Trío, SOLEI Orquesta, Vallenato y DNJ. Sábado 5 de diciembre desde las 13h30: ${shareUrl}`;
+          const shareText = `🎉 ¿ESTÁS LISTO PARA EL ASO FEST? Aquí los detalles: ${shareUrl}`;
           const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
           window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         });
@@ -2221,7 +2264,7 @@
     });
   </script>
 
-  <!-- SCRIPT PRINCIPAL DE FIREBASE CON PERSISTENCIA OFFLINE -->
+  <!-- SCRIPT PRINCIPAL DE FIREBASE CON BLOQUEO ESTRICTO DE DEVICE_ID Y LISTA DE ACOMPAÑANTES -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -2250,12 +2293,12 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Persistencia offline en IndexedDB para tolerar microcortes de red
     enableIndexedDbPersistence(db).catch(() => {});
 
     // MODO PRUEBAS ABIERTO HASTA QUE CONFIRMES EL BLOQUEO FINAL
     const GATE_OPEN_FOR_TESTING = true;
-    const EVENT_DATE = new Date("2026-12-05T13:30:00-05:00").getTime();
+    // Contador configurado para finalizar a las 14h00 del sábado 5 de diciembre de 2026
+    const EVENT_DATE = new Date("2026-12-05T14:00:00-05:00").getTime();
 
     function isGateOpen() {
       return GATE_OPEN_FOR_TESTING || Date.now() >= EVENT_DATE;
@@ -2300,40 +2343,73 @@
       }, 60);
     }
 
-    // Persistencia triple (localStorage + Cookie 48h + parámetro URL ?pase=...)
-    const STORAGE_KEY = "asofest2026_ticket_single";
-    function getSavedTicket() {
+    const STORAGE_LIST_KEY = "asofest2026_tickets_list";
+    const DEVICE_KEY = "asofest2026_device_id";
+    let activeTicketIndex = 0;
+
+    function getDeviceId() {
+      let id = null;
+      try { id = localStorage.getItem(DEVICE_KEY); } catch {}
+      if (!id) {
+        try {
+          const m = document.cookie.match(/(?:^|;\s*)asofest_dev=([^;]+)/);
+          if (m) id = m[1];
+        } catch {}
+      }
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+      }
+      try { localStorage.setItem(DEVICE_KEY, id); } catch {}
+      try { document.cookie = `asofest_dev=${id}; max-age=172800; path=/; SameSite=Lax`; } catch {}
+      return id;
+    }
+
+    const CURRENT_DEVICE_ID = getDeviceId();
+
+    function getSavedTicketsList() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        const raw = localStorage.getItem(STORAGE_LIST_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
       } catch {}
       try {
-        const match = document.cookie.match(/(?:^|;\s*)asofest_pase=([^;]+)/);
+        const match = document.cookie.match(/(?:^|;\s*)asofest_pases=([^;]+)/);
         if (match) {
-          const decoded = JSON.parse(decodeURIComponent(atob(match[1])));
-          if (decoded && decoded.cedula && decoded.nombre) return decoded;
+          const arr = JSON.parse(decodeURIComponent(atob(match[1])));
+          if (Array.isArray(arr)) return arr;
         }
       } catch {}
       try {
         const params = new URLSearchParams(window.location.search);
-        const paseParam = params.get("pase");
+        const paseParam = params.get("pases");
         if (paseParam) {
-          const decoded = JSON.parse(decodeURIComponent(atob(paseParam)));
-          if (decoded && decoded.cedula && decoded.nombre) return decoded;
+          const arr = JSON.parse(decodeURIComponent(atob(paseParam)));
+          if (Array.isArray(arr)) return arr;
         }
       } catch {}
-      return null;
+      return [];
     }
 
-    function saveTicketSilently(data) {
-      const payload = { cedula: data.cedula, nombre: data.nombre };
+    function saveTicketToDeviceList(person) {
+      const list = getSavedTicketsList();
+      const existingIdx = list.findIndex((item) => item.cedula === person.cedula);
+      if (existingIdx >= 0) {
+        list[existingIdx] = { cedula: person.cedula, nombre: person.nombre };
+        activeTicketIndex = existingIdx;
+      } else {
+        list.push({ cedula: person.cedula, nombre: person.nombre });
+        activeTicketIndex = list.length - 1;
+      }
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        localStorage.setItem(STORAGE_LIST_KEY, JSON.stringify(list));
       } catch {}
       try {
-        const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
-        document.cookie = `asofest_pase=${encoded}; max-age=172800; path=/; SameSite=Lax`;
-        window.history.replaceState({}, "", `${window.location.pathname}?pase=${encoded}`);
+        const encoded = btoa(encodeURIComponent(JSON.stringify(list)));
+        document.cookie = `asofest_pases=${encoded}; max-age=172800; path=/; SameSite=Lax`;
+        window.history.replaceState({}, "", `${window.location.pathname}?pases=${encoded}`);
       } catch {}
     }
 
@@ -2355,17 +2431,31 @@
       }
     }
 
+    function openFormStep(isCompanionMode = false) {
+      const list = getSavedTicketsList();
+      document.getElementById("cedulaInput").value = "";
+      document.getElementById("formStepTitle").textContent = isCompanionMode
+        ? "VALIDAR ACOMPAÑANTE"
+        : "VALIDA TU INGRESO";
+      document.getElementById("formStepDesc").textContent = isCompanionMode
+        ? "Ingresa el número de cédula (10 dígitos) de tu acompañante."
+        : "Ingresa tu número de cédula (10 dígitos) para generar tu pase oficial.";
+      document.getElementById("btnBackToSavedTickets").classList.toggle("hidden", list.length === 0);
+      showStep(stepForm);
+    }
+
     function handleOpenGate() {
       if (!isGateOpen()) {
         earlyPopupModal.classList.remove("hidden");
         return;
       }
       ticketModal.classList.remove("hidden");
-      const saved = getSavedTicket();
-      if (saved && saved.cedula) {
-        renderValidTicket(saved);
+      const list = getSavedTicketsList();
+      if (list.length > 0) {
+        if (activeTicketIndex >= list.length) activeTicketIndex = 0;
+        renderValidTicket(list[activeTicketIndex]);
       } else {
-        showStep(stepForm);
+        openFormStep(false);
       }
     }
 
@@ -2375,12 +2465,49 @@
     document.getElementById("btnAcknowledgeEarly").addEventListener("click", () => earlyPopupModal.classList.add("hidden"));
     document.getElementById("btnCloseModal").addEventListener("click", () => ticketModal.classList.add("hidden"));
 
+    document.getElementById("btnAddCompanion").addEventListener("click", () => {
+      openFormStep(true);
+    });
+
+    document.getElementById("btnBackToSavedTickets").addEventListener("click", () => {
+      const list = getSavedTicketsList();
+      if (list.length > 0) renderValidTicket(list[activeTicketIndex] || list[0]);
+    });
+
+    document.getElementById("btnErrorBackToSaved").addEventListener("click", () => {
+      const list = getSavedTicketsList();
+      if (list.length > 0) renderValidTicket(list[activeTicketIndex] || list[0]);
+    });
+
     document.getElementById("btnRetry").addEventListener("click", () => {
-      document.getElementById("cedulaInput").value = "";
-      showStep(stepForm);
+      const list = getSavedTicketsList();
+      openFormStep(list.length > 0);
     });
 
     function renderValidTicket(person) {
+      const list = getSavedTicketsList();
+      const switcher = document.getElementById("savedTicketsSwitcher");
+
+      if (list.length > 1) {
+        switcher.classList.remove("hidden");
+        switcher.innerHTML = list.map((item, idx) => {
+          const shortName = (item.nombre || "Pase").split(" ").slice(0, 2).join(" ");
+          const activeClass = item.cedula === person.cedula ? "active" : "";
+          return `<button type="button" class="ticket-tab-chip ${activeClass}" data-ticket-idx="${idx}">${idx + 1}. ${shortName}</button>`;
+        }).join("");
+
+        switcher.querySelectorAll("[data-ticket-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-ticket-idx"));
+            activeTicketIndex = idx;
+            renderValidTicket(list[idx]);
+          });
+        });
+      } else {
+        switcher.classList.add("hidden");
+        switcher.innerHTML = "";
+      }
+
       document.getElementById("validName").textContent = person.nombre;
       document.getElementById("validCedula").textContent = `C.I. ${person.cedula}`;
       document.getElementById("antiCaptureShield").classList.add("hidden");
@@ -2388,10 +2515,10 @@
       showStep(stepValid);
     }
 
-    const initialSaved = getSavedTicket();
-    if (initialSaved && new URLSearchParams(window.location.search).get("pase") && isGateOpen()) {
+    const initialList = getSavedTicketsList();
+    if (initialList.length > 0 && new URLSearchParams(window.location.search).get("pases") && isGateOpen()) {
       ticketModal.classList.remove("hidden");
-      renderValidTicket(initialSaved);
+      renderValidTicket(initialList[0]);
     }
 
     document.getElementById("ticketForm").addEventListener("submit", async (e) => {
@@ -2411,9 +2538,11 @@
         return;
       }
 
-      const localTicket = getSavedTicket();
-      if (localTicket && localTicket.cedula === cedula) {
-        renderValidTicket(localTicket);
+      const localList = getSavedTicketsList();
+      const alreadyLocal = localList.find((item) => item.cedula === cedula);
+      if (alreadyLocal) {
+        saveTicketToDeviceList(alreadyLocal);
+        renderValidTicket(alreadyLocal);
         return;
       }
 
@@ -2428,19 +2557,15 @@
 
           const data = snap.data();
           if (data.ingresado === true) {
-            let horaTexto = "hace unos momentos";
-            let diffMinutes = 999;
-
-            if (data.horaIngreso && data.horaIngreso.toDate) {
-              const ingresoDate = data.horaIngreso.toDate();
-              horaTexto = ingresoDate.toLocaleTimeString("es-EC", {
-                hour: "2-digit", minute: "2-digit", second: "2-digit"
-              });
-              diffMinutes = (Date.now() - ingresoDate.getTime()) / (1000 * 60);
+            if (data.deviceId && data.deviceId === CURRENT_DEVICE_ID) {
+              return { status: "RECOVERED", nombre: data.nombre, cedula };
             }
 
-            if (diffMinutes <= 40) {
-              return { status: "RECOVERED", nombre: data.nombre, cedula };
+            let horaTexto = "hace unos momentos";
+            if (data.horaIngreso && data.horaIngreso.toDate) {
+              horaTexto = data.horaIngreso.toDate().toLocaleTimeString("es-EC", {
+                hour: "2-digit", minute: "2-digit", second: "2-digit"
+              });
             }
 
             return { status: "ALREADY_USED", nombre: data.nombre, cedula, hora: horaTexto };
@@ -2449,6 +2574,7 @@
           transaction.update(attendeeRef, {
             ingresado: true,
             horaIngreso: serverTimestamp(),
+            deviceId: CURRENT_DEVICE_ID,
             gestionadoPor: "Auto-Puerta"
           });
 
@@ -2456,17 +2582,19 @@
         });
 
         if (result.status === "APPROVED" || result.status === "RECOVERED") {
-          saveTicketSilently(result);
+          saveTicketToDeviceList(result);
           renderValidTicket(result);
         } else if (result.status === "ALREADY_USED") {
           document.getElementById("errorTitle").textContent = "BOLETO YA UTILIZADO";
           document.getElementById("errorMessage").innerHTML =
             `<strong>${result.nombre}</strong> - <strong>${result.cedula}</strong><br><br>Este usuario ya ingresó al evento a las <strong>${result.hora} horas</strong>.`;
+          document.getElementById("btnErrorBackToSaved").classList.toggle("hidden", getSavedTicketsList().length === 0);
           showStep(stepError);
         } else {
           document.getElementById("errorTitle").textContent = "CÉDULA NO REGISTRADA";
           document.getElementById("errorMessage").textContent =
             "Tu número de cédula no consta en la base de invitados del Aso Fest. Acércate al punto de soporte.";
+          document.getElementById("btnErrorBackToSaved").classList.toggle("hidden", getSavedTicketsList().length === 0);
           showStep(stepError);
         }
       } catch (err) {
@@ -2822,6 +2950,7 @@
             nombre: item.nombre,
             ingresado: false,
             horaIngreso: null,
+            deviceId: "",
             gestionadoPor: ""
           });
         });
@@ -2858,14 +2987,15 @@
           batch.update(doc(db, "asistentes", item.cedula), {
             ingresado: false,
             horaIngreso: null,
+            deviceId: "",
             gestionadoPor: ""
           });
         });
         await batch.commit();
       }
 
-      try { localStorage.removeItem(STORAGE_KEY); } catch {}
-      try { document.cookie = "asofest_pase=; max-age=0; path=/"; } catch {}
+      try { localStorage.removeItem(STORAGE_LIST_KEY); } catch {}
+      try { document.cookie = "asofest_pases=; max-age=0; path=/"; } catch {}
       try { window.history.replaceState({}, "", window.location.pathname); } catch {}
       statusEl.textContent = `✅ Conteo reiniciado a 0 (${enteredList.length} registros restablecidos).`;
     });
