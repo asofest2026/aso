@@ -8,7 +8,7 @@
   <title>Aso Fest 2026 | Tercer Mundo & Gran Rifa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
   <style>
     :root {
@@ -70,7 +70,7 @@
     }
 
     /* =========================================================
-       NAVBAR SUPERIOR ULTRALIVIANA (SOLO ÍCONO DE COMPARTIR MÓVIL)
+       NAVBAR SUPERIOR ULTRALIVIANA
     ========================================================= */
     .navbar {
       position: sticky;
@@ -181,9 +181,9 @@
     .floating-logo-box {
       position: relative;
       display: inline-block;
-      width: 310px;
-      max-width: 80vw;
-      margin: 0 auto 0.45rem;
+      width: 300px;
+      max-width: 78vw;
+      margin: 0 auto 0.4rem;
       transform: translateZ(0);
     }
 
@@ -196,9 +196,53 @@
     .poster-date-subtle {
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.76rem;
-      letter-spacing: 0.6px;
-      margin-bottom: 0.9rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .poster-venue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(41, 171, 226, 0.14);
+      border: 1px solid rgba(41, 171, 226, 0.45);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      margin-bottom: 0.55rem;
+    }
+
+    .poster-venue-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .poster-wristband-alert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+      background: rgba(252, 238, 33, 0.16);
+      border: 1.5px solid rgba(252, 238, 33, 0.75);
+      color: var(--accent-yellow);
+      padding: 0.38rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      max-width: 470px;
+    }
+
+    .poster-wristband-alert svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .poster-lineup-card {
@@ -207,8 +251,8 @@
       background: linear-gradient(180deg, rgba(43, 21, 82, 0.92) 0%, rgba(26, 12, 52, 0.96) 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
-      padding: 1.15rem 1rem 1.05rem;
-      margin-bottom: 1.15rem;
+      padding: 1.15rem 1rem 1rem;
+      margin-bottom: 1.1rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       position: relative;
       overflow: hidden;
@@ -228,19 +272,46 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.48rem;
       margin-bottom: 0.78rem;
     }
 
-    .headliner-band {
-      font-size: clamp(1.78rem, 7.6vw, 2.48rem);
-      font-weight: 900;
-      line-height: 0.98;
-      letter-spacing: 1px;
+    /* LOGO TIPOGRÁFICO TERCER MUNDO (ESTILO OFICIAL ARENA/DORADO CLARO) */
+    .tm-logo-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.22rem;
+    }
+
+    .tm-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.78rem, 7.6vw, 2.5rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #ffffff 15%, #29abe2 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #d6be9c;
+      text-shadow: 0 2px 14px rgba(214, 190, 156, 0.25);
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .tm-wordmark .tm-thin {
+      font-weight: 400;
+      color: #cbb08c;
+    }
+
+    .tm-wordmark .tm-bold {
+      font-weight: 800;
+      color: #e4cfa9;
+    }
+
+    .tm-subtitle {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #f3e5cf;
+      opacity: 0.92;
     }
 
     .headliner-raffle {
@@ -250,18 +321,19 @@
       background: linear-gradient(135deg, rgba(252, 238, 33, 0.22), rgba(230, 0, 126, 0.28));
       border: 1.5px solid var(--accent-yellow);
       color: var(--accent-yellow);
-      padding: 0.34rem 1rem;
+      padding: 0.32rem 0.95rem;
       border-radius: 12px;
-      font-size: clamp(0.98rem, 4.1vw, 1.24rem);
+      font-size: clamp(0.92rem, 3.8vw, 1.15rem);
       font-weight: 900;
       letter-spacing: 1px;
       text-transform: uppercase;
+      margin-top: 0.15rem;
     }
 
     .poster-divider {
       height: 1px;
       width: 82%;
-      margin: 0 auto 0.72rem;
+      margin: 0 auto 0.7rem;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
     }
 
@@ -270,15 +342,15 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem 0.62rem;
-      margin-bottom: 0.65rem;
+      gap: 0.38rem 0.55rem;
+      margin-bottom: 0.62rem;
     }
 
     .support-act-name {
-      font-size: clamp(0.82rem, 3.3vw, 0.95rem);
+      font-size: clamp(0.76rem, 3vw, 0.9rem);
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
     }
 
@@ -289,7 +361,7 @@
     }
 
     .poster-footer-tag {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 1.3px;
       color: var(--text-muted);
@@ -307,8 +379,8 @@
       background: linear-gradient(135deg, var(--accent-magenta), #ff2a85);
       color: white;
       border: 2px solid rgba(255, 255, 255, 0.92);
-      padding: 1.05rem 2.15rem;
-      font-size: clamp(1.08rem, 4vw, 1.32rem);
+      padding: 1.05rem 2.05rem;
+      font-size: clamp(1.04rem, 3.9vw, 1.28rem);
       font-weight: 900;
       border-radius: 20px;
       cursor: pointer;
@@ -325,8 +397,8 @@
     }
 
     .cta-ticket-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
       color: var(--accent-yellow);
     }
@@ -349,7 +421,7 @@
     }
 
     /* =========================================================
-       CONTADOR COMPACTO AL HACER SCROLL (FINALIZA A LAS 14H00)
+       CONTADOR COMPACTO AL HACER SCROLL
     ========================================================= */
     .countdown-section {
       padding: 1.15rem 0 2.15rem;
@@ -400,7 +472,7 @@
     .time-card small { font-size: 0.55rem; font-weight: 700; color: var(--text-muted); }
 
     /* =========================================================
-       SECCIÓN EL SHOW (AGENDA OFICIAL)
+       SECCIÓN EL SHOW (AGENDA OFICIAL 13H30 - 02H00)
     ========================================================= */
     .section-block {
       margin-bottom: 2.35rem;
@@ -530,8 +602,60 @@
     }
 
     /* =========================================================
-       SECCIÓN INFO: INDICACIONES DE SEGURIDAD + BOLETO UNIFICADO
+       SECCIÓN INFO: UBICACIÓN, PARQUEADERO, METRO, SEGURIDAD Y BOLETO
     ========================================================= */
+    .venue-info-card {
+      background: linear-gradient(145deg, rgba(41, 171, 226, 0.15), rgba(35, 19, 64, 0.94));
+      border: 1px solid rgba(41, 171, 226, 0.45);
+      border-radius: 20px;
+      padding: 1.15rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .venue-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .venue-title-group h3 {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .venue-title-group p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .btn-maps-link {
+      background: var(--accent-cyan);
+      color: #0e0720;
+      text-decoration: none;
+      padding: 0.52rem 0.85rem;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mobility-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
     .safety-card {
       background: rgba(35, 19, 64, 0.92);
       border: 1px solid var(--border-subtle);
@@ -600,6 +724,12 @@
       color: #ff6b81;
     }
 
+    .safety-point.is-metro .safety-point-icon {
+      background: rgba(0, 230, 118, 0.16);
+      border-color: rgba(0, 230, 118, 0.45);
+      color: var(--valid-green);
+    }
+
     .safety-point-body h4 {
       font-size: 0.9rem;
       font-weight: 800;
@@ -609,6 +739,10 @@
 
     .safety-point.is-mandatory .safety-point-body h4 {
       color: var(--accent-yellow);
+    }
+
+    .safety-point.is-metro .safety-point-body h4 {
+      color: var(--valid-green);
     }
 
     .safety-point-body p {
@@ -622,9 +756,9 @@
       align-items: flex-start;
       gap: 0.9rem;
       background: rgba(45, 28, 72, 0.95);
-      border: 1px solid rgba(252, 238, 33, 0.55);
+      border: 1.5px solid rgba(252, 238, 33, 0.65);
       border-radius: 18px;
-      padding: 1.05rem 1.15rem;
+      padding: 1.1rem 1.15rem;
     }
 
     .ticket-rule-icon {
@@ -641,15 +775,19 @@
 
     .ticket-rule-text h3 {
       font-size: 0.95rem;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--accent-yellow);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     .ticket-rule-text p {
       font-size: 0.82rem;
       color: #e2d9f3;
-      line-height: 1.42;
+      line-height: 1.45;
+    }
+
+    .ticket-rule-text strong {
+      color: #ffffff;
     }
 
     .share-closing-unframed {
@@ -776,6 +914,18 @@
 
     .modal-logo { width: 145px; margin: 0 auto 0.9rem; display: block; }
     .modal-desc { font-size: 0.88rem; color: var(--text-muted); margin: 0.4rem 0 1.15rem; line-height: 1.45; }
+
+    .modal-wristband-note {
+      margin-top: 0.8rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(252, 238, 33, 0.12);
+      border: 1px solid rgba(252, 238, 33, 0.45);
+      color: var(--accent-yellow);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
 
     #cedulaInput, #adminPassInput, #adminUserSelect, #newAdminCedulaInput {
       width: 100%;
@@ -1573,17 +1723,40 @@
   </header>
 
   <main class="container">
-    <!-- PORTADA AFICHE PUBLICITARIO + GENERA TU BOLETO CENTRADA -->
+    <!-- PORTADA AFICHE PUBLICITARIO + UBICACIÓN + MANILLA + REGISTRA TU INGRESO -->
     <section class="poster-hero">
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
         <div id="lottie-hero-logo"></div>
       </div>
 
-      <p class="poster-date-subtle">Sábado 5 de diciembre 2026 • Desde las 13h30</p>
+      <p class="poster-date-subtle">Sábado 5 de diciembre 2026 • 13h30 a 02h00</p>
+
+      <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="poster-venue-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Centro de Convenciones Metropolitano • Ver mapa</span>
+      </a>
+
+      <div class="poster-wristband-alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <rect x="3" y="8" width="18" height="8" rx="4"/>
+          <line x1="8" y1="8" x2="8" y2="16"/>
+          <line x1="16" y1="8" x2="16" y2="16"/>
+        </svg>
+        <span>¡Importante! Lleva tu manilla puesta, es fundamental para el ingreso</span>
+      </div>
 
       <div class="poster-lineup-card">
         <div class="headliners-tier">
-          <div class="headliner-band">TERCER MUNDO</div>
+          <div class="tm-logo-lockup" aria-label="TERCER MUNDO - Íconos del rock nacional en vivo">
+            <div class="tm-wordmark">
+              <span class="tm-thin">TERCER</span><span class="tm-bold">MUNDO</span>
+            </div>
+            <span class="tm-subtitle">Íconos del rock nacional | En vivo</span>
+          </div>
+
           <div class="headliner-raffle">★ GRAN RIFA Y SORTEOS ★</div>
         </div>
 
@@ -1596,7 +1769,7 @@
           <span class="support-dot">•</span>
           <span class="support-act-name">VALLENATO</span>
           <span class="support-dot">•</span>
-          <span class="support-act-name">DNJ</span>
+          <span class="support-act-name">GRUPO DNJ</span>
         </div>
 
         <div class="poster-footer-tag">MÚSICA EN VIVO • PREMIOS • FIESTA</div>
@@ -1607,7 +1780,7 @@
           <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
           </svg>
-          <span>GENERA TU BOLETO</span>
+          <span>REGISTRA TU INGRESO</span>
         </button>
       </div>
 
@@ -1619,7 +1792,7 @@
       </a>
     </section>
 
-    <!-- CONTADOR COMPACTO AL HACER SCROLL (FINALIZA A LAS 14H00) -->
+    <!-- CONTADOR COMPACTO AL HACER SCROLL -->
     <section id="contador" class="countdown-section">
       <div id="countdownBox" class="countdown-wrapper">
         <p class="countdown-label">FALTAN PARA EL INICIO:</p>
@@ -1632,14 +1805,14 @@
       </div>
     </section>
 
-    <!-- EL SHOW (AGENDA OFICIAL SEGÚN PROGRAMACIÓN) -->
+    <!-- EL SHOW (AGENDA OFICIAL 13H30 - 02H00) -->
     <section id="el-show" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <h2>El Show</h2>
         </div>
-        <span class="show-status-pill">13H30 – 00H00</span>
+        <span class="show-status-pill">13H30 – 02H00</span>
       </div>
 
       <div class="agenda-card">
@@ -1761,13 +1934,13 @@
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - DNJ</span>
+            <span class="agenda-title">Grupo musical - Grupo DNJ</span>
           </div>
         </div>
 
         <div class="agenda-row is-raffle">
           <div class="agenda-left">
-            <span class="agenda-time">0:00</span>
+            <span class="agenda-time">00:00</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
@@ -1776,10 +1949,22 @@
             <span class="agenda-title">Sorteo 4</span>
           </div>
         </div>
+
+        <div class="agenda-row">
+          <div class="agenda-left">
+            <span class="agenda-time">02:00</span>
+            <div class="timeline-track">
+              <span class="timeline-line-top"></span>
+              <span class="agenda-dot"></span>
+              <span class="timeline-line-bottom"></span>
+            </div>
+            <span class="agenda-title">Cierre del evento</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- INFO: INDICACIONES DE SEGURIDAD + BOLETO UNIFICADO REDUCIDO -->
+    <!-- INFO: UBICACIÓN, PARQUEADERO, METRO, SEGURIDAD Y BOLETO -->
     <section id="info" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
@@ -1788,6 +1973,43 @@
         </div>
       </div>
 
+      <!-- TARJETA DE LUGAR, PARQUEADERO Y METRO -->
+      <div class="venue-info-card">
+        <div class="venue-top-row">
+          <div class="venue-title-group">
+            <h3>Centro de Convenciones Metropolitano</h3>
+            <p>Parque Bicentenario, Av. Amazonas y Av. La Prensa • Quito</p>
+          </div>
+          <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="btn-maps-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Cómo llegar</span>
+          </a>
+        </div>
+
+        <div class="mobility-grid">
+          <div class="safety-point is-mandatory">
+            <div class="safety-point-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+            </div>
+            <div class="safety-point-body">
+              <h4>Parqueadero privado (con costo)</h4>
+              <p>El recinto dispone de parqueadero tarifado, pero habrá eventos contiguos simultáneos. Toma medidas alternas (auto compartido, taxi/app o llega temprano).</p>
+            </div>
+          </div>
+
+          <div class="safety-point is-metro">
+            <div class="safety-point-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="15" rx="3"/><line x1="4" y1="11" x2="20" y2="11"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><line x1="8" y1="18" x2="6" y2="21"/><line x1="16" y1="18" x2="18" y2="21"/></svg>
+            </div>
+            <div class="safety-point-body">
+              <h4>Estación del Metro cercana</h4>
+              <p>Puedes llegar fácilmente en la Línea 1 del Metro de Quito bajando en la <strong>Estación El Labrador</strong>, ubicada a pocos minutos del recinto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDICACIONES DE SEGURIDAD -->
       <div class="safety-card">
         <div class="safety-card-header">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1800,8 +2022,8 @@
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="8" rx="4"/><line x1="8" y1="8" x2="8" y2="16"/><line x1="16" y1="8" x2="16" y2="16"/></svg>
             </div>
             <div class="safety-point-body">
-              <h4>Control de acceso</h4>
-              <p>El uso de la pulsera es obligatorio para ingresar al evento.</p>
+              <h4>Control de acceso con manilla</h4>
+              <p>El uso de la manilla es obligatorio y fundamental para ingresar al evento.</p>
             </div>
           </div>
 
@@ -1847,7 +2069,7 @@
         </div>
       </div>
 
-      <!-- BOLETO DIGITAL REDUCIDO -->
+      <!-- BOLETO DIGITAL PERSONAL E INTRANSFERIBLE + MANILLA FUNDAMENTAL -->
       <div class="ticket-rule-unified">
         <div class="ticket-rule-icon">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
@@ -1856,7 +2078,7 @@
         </div>
         <div class="ticket-rule-text">
           <h3>Boleto digital personal e intransferible</h3>
-          <p>Genéralo con tu cédula para un solo ingreso en vivo. No se aceptan capturas de pantalla.</p>
+          <p><strong>Genéralo con tu número de cédula</strong>, queda guardado en tu teléfono para mostrarlo en el ingreso incluso si no tienes señal. Habilita un solo ingreso en vivo y no se aceptan capturas de pantalla. <strong>Recuerda: tu manilla es fundamental para el ingreso.</strong></p>
         </div>
       </div>
 
@@ -1892,7 +2114,7 @@
       <div style="font-size: 2.8rem; margin-bottom: 0.45rem;">🎟️</div>
       <h3 style="color: var(--accent-yellow); font-weight: 900; margin-bottom: 0.7rem;">BOLETO DIGITAL</h3>
       <p class="modal-desc" style="color: white; font-size: 0.95rem;">
-        Esta opción se habilitará con un boleto digital el <strong>día y lugar del evento</strong> (sábado 5 de diciembre).
+        Esta opción se habilitará el <strong>día y lugar del evento</strong> (sábado 5 de diciembre desde las 13h30). Recuerda llevar tu <strong>manilla puesta</strong>, es fundamental para el ingreso.
       </p>
       <button id="btnAcknowledgeEarly" class="btn-validate">Entendido</button>
     </div>
@@ -1906,12 +2128,15 @@
       <!-- FORMULARIO DE CÉDULA -->
       <div id="stepForm" class="modal-step">
         <img src="asofestlogopng.png" alt="Aso Fest" class="modal-logo" />
-        <h3 id="formStepTitle">VALIDA TU INGRESO</h3>
+        <h3 id="formStepTitle">REGISTRA TU INGRESO</h3>
         <p id="formStepDesc" class="modal-desc">Ingresa tu número de cédula (10 dígitos) para generar tu pase oficial.</p>
         <form id="ticketForm">
           <input type="tel" id="cedulaInput" maxlength="10" placeholder="Ej: 1712345678" autocomplete="off" required />
-          <button type="submit" id="btnSubmitCedula" class="btn-validate">GENERAR BOLETO</button>
+          <button type="submit" id="btnSubmitCedula" class="btn-validate">REGISTRAR INGRESO</button>
         </form>
+        <div class="modal-wristband-note">
+          ⚠️ Recuerda: es fundamental llevar tu <strong>manilla puesta</strong> junto con este boleto para ingresar.
+        </div>
         <button type="button" id="btnBackToSavedTickets" class="btn-secondary-action hidden">← Volver a mi boleto generado</button>
         <div id="loadingSpinner" class="hidden" style="margin-top:0.8rem; color:var(--accent-cyan); font-weight:700;">Validando en base de datos...</div>
       </div>
@@ -1966,7 +2191,7 @@
               </span>
             </div>
             <div class="guard-instruction">
-              🚫 PROHIBIDO CAPTURAS • VÁLIDO SOLO CON RELOJ EN VIVO
+              🚫 PROHIBIDO CAPTURAS • PRESENTA TU MANILLA + RELOJ EN VIVO
             </div>
           </div>
         </div>
@@ -2123,7 +2348,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v3";
+        const CACHE_NAME = "asofest2026-offline-v5";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2176,7 +2401,6 @@
         });
       }
 
-      // Mensaje corto y directo de WhatsApp
       document.querySelectorAll(".js-share-whatsapp").forEach((btn) => {
         btn.addEventListener("click", () => {
           const shareUrl = window.location.origin + window.location.pathname;
@@ -2264,7 +2488,7 @@
     });
   </script>
 
-  <!-- SCRIPT PRINCIPAL DE FIREBASE CON BLOQUEO ESTRICTO DE DEVICE_ID Y LISTA DE ACOMPAÑANTES -->
+  <!-- SCRIPT PRINCIPAL DE FIREBASE (CERRADO PARA PRODUCCIÓN HASTA EL EVENTO) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -2295,10 +2519,9 @@
 
     enableIndexedDbPersistence(db).catch(() => {});
 
-    // MODO PRUEBAS ABIERTO HASTA QUE CONFIRMES EL BLOQUEO FINAL
-    const GATE_OPEN_FOR_TESTING = true;
-    // Contador configurado para finalizar a las 14h00 del sábado 5 de diciembre de 2026
-    const EVENT_DATE = new Date("2026-12-05T14:00:00-05:00").getTime();
+    // CERRADO PARA PRODUCCIÓN: se habilita automáticamente el sábado 5 dic 2026 a las 13h30
+    const GATE_OPEN_FOR_TESTING = false;
+    const EVENT_DATE = new Date("2026-12-05T13:30:00-05:00").getTime();
 
     function isGateOpen() {
       return GATE_OPEN_FOR_TESTING || Date.now() >= EVENT_DATE;
@@ -2314,6 +2537,7 @@
       if (diff <= 0) {
         document.getElementById("countdownBox").innerHTML =
           `<h2 style="color:#FCEE21; font-weight:900; font-size:1.05rem;">🎉 ¡EL ASO FEST HA COMENZADO! 🎉</h2>`;
+        btnOpenModal.classList.remove("hidden");
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -2343,7 +2567,7 @@
       }, 60);
     }
 
-    const STORAGE_LIST_KEY = "asofest2026_tickets_list";
+    const STORAGE_LIST_KEY = "asofest2026_tickets_list_prod";
     const DEVICE_KEY = "asofest2026_device_id";
     let activeTicketIndex = 0;
 
@@ -2436,7 +2660,7 @@
       document.getElementById("cedulaInput").value = "";
       document.getElementById("formStepTitle").textContent = isCompanionMode
         ? "VALIDAR ACOMPAÑANTE"
-        : "VALIDA TU INGRESO";
+        : "REGISTRA TU INGRESO";
       document.getElementById("formStepDesc").textContent = isCompanionMode
         ? "Ingresa el número de cédula (10 dígitos) de tu acompañante."
         : "Ingresa tu número de cédula (10 dígitos) para generar tu pase oficial.";
@@ -2593,13 +2817,13 @@
         } else {
           document.getElementById("errorTitle").textContent = "CÉDULA NO REGISTRADA";
           document.getElementById("errorMessage").textContent =
-            "Tu número de cédula no consta en la base de invitados del Aso Fest. Acércate al punto de soporte.";
+            "Tu número de cédula no consta en la base de invitados del Aso Fest. Acércate al punto de soporte con tu manilla.";
           document.getElementById("btnErrorBackToSaved").classList.toggle("hidden", getSavedTicketsList().length === 0);
           showStep(stepError);
         }
       } catch (err) {
         console.error(err);
-        alert("Señal débil en la zona. Intenta nuevamente en unos segundos o acércate al punto de control.");
+        alert("Señal débil en la zona. Intenta nuevamente en unos segundos o acércate al punto de control mostrando tu manilla puesta y tu cédula.");
       } finally {
         btnSubmit.disabled = false;
         spinner.classList.add("hidden");
