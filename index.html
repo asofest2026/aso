@@ -165,7 +165,7 @@
     .container { max-width: 680px; margin: 0 auto; padding: 0 1.15rem 3.25rem; }
 
     /* =========================================================
-       PORTADA TIPO AFICHE DE FESTIVAL (100dvh CENTRADA)
+       PORTADA TIPO AFICHE DE FESTIVAL (LIMPIA Y ORDENADA)
     ========================================================= */
     .poster-hero {
       min-height: calc(100dvh - 54px);
@@ -174,7 +174,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0.9rem 0 2.3rem;
+      padding: 0.95rem 0 2.4rem;
       position: relative;
     }
 
@@ -183,7 +183,7 @@
       display: inline-block;
       width: 300px;
       max-width: 78vw;
-      margin: 0 auto 0.4rem;
+      margin: 0 auto 0.65rem;
       transform: translateZ(0);
     }
 
@@ -193,58 +193,6 @@
       display: block;
     }
 
-    .poster-date-subtle {
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 0.45rem;
-    }
-
-    .poster-venue-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: rgba(41, 171, 226, 0.14);
-      border: 1px solid rgba(41, 171, 226, 0.45);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.34rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      margin-bottom: 0.55rem;
-    }
-
-    .poster-venue-pill svg {
-      width: 14px;
-      height: 14px;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-    }
-
-    .poster-wristband-alert {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.42rem;
-      background: rgba(252, 238, 33, 0.16);
-      border: 1.5px solid rgba(252, 238, 33, 0.75);
-      color: var(--accent-yellow);
-      padding: 0.38rem 0.9rem;
-      border-radius: 12px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      margin-bottom: 0.85rem;
-      max-width: 470px;
-    }
-
-    .poster-wristband-alert svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
     .poster-lineup-card {
       width: 100%;
       max-width: 470px;
@@ -252,7 +200,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
       padding: 1.15rem 1rem 1rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       position: relative;
       overflow: hidden;
@@ -276,7 +224,7 @@
       margin-bottom: 0.78rem;
     }
 
-    /* LOGO TIPOGRÁFICO TERCER MUNDO (ESTILO OFICIAL ARENA/DORADO CLARO) */
+    /* LOGO TIPOGRÁFICO TERCER MUNDO */
     .tm-logo-lockup {
       display: flex;
       flex-direction: column;
@@ -366,6 +314,56 @@
       letter-spacing: 1.3px;
       color: var(--text-muted);
       text-transform: uppercase;
+    }
+
+    /* BLOQUE DE DATOS LIMPIO: SOLO ÍCONO + TEXTO SIN RECUADROS */
+    .poster-clean-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.52rem;
+      margin-bottom: 1.15rem;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .clean-meta-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e9e2f8;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .clean-meta-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent-cyan);
+    }
+
+    .clean-meta-item.is-venue:hover {
+      color: var(--accent-cyan);
+    }
+
+    .clean-meta-item.is-venue .map-underline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: var(--accent-cyan);
+      font-weight: 800;
+    }
+
+    .clean-meta-item.is-wristband {
+      color: var(--accent-yellow);
+      font-weight: 800;
+    }
+
+    .clean-meta-item.is-wristband svg {
+      color: var(--accent-yellow);
     }
 
     .cta-box {
@@ -1723,31 +1721,14 @@
   </header>
 
   <main class="container">
-    <!-- PORTADA AFICHE PUBLICITARIO + UBICACIÓN + MANILLA + REGISTRA TU INGRESO -->
+    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. INFO LIMPIA -> 4. REGISTRA TU INGRESO -->
     <section class="poster-hero">
+      <!-- 1. LOGO ASO FEST -->
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
         <div id="lottie-hero-logo"></div>
       </div>
 
-      <p class="poster-date-subtle">Sábado 5 de diciembre 2026 • 13h30 a 02h00</p>
-
-      <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="poster-venue-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-        <span>Centro de Convenciones Metropolitano • Ver mapa</span>
-      </a>
-
-      <div class="poster-wristband-alert">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-          <rect x="3" y="8" width="18" height="8" rx="4"/>
-          <line x1="8" y1="8" x2="8" y2="16"/>
-          <line x1="16" y1="8" x2="16" y2="16"/>
-        </svg>
-        <span>¡Importante! Lleva tu manilla puesta, es fundamental para el ingreso</span>
-      </div>
-
+      <!-- 2. RECUADRO TERCER MUNDO HASTA PREMIOS • FIESTA -->
       <div class="poster-lineup-card">
         <div class="headliners-tier">
           <div class="tm-logo-lockup" aria-label="TERCER MUNDO - Íconos del rock nacional en vivo">
@@ -1775,6 +1756,37 @@
         <div class="poster-footer-tag">MÚSICA EN VIVO • PREMIOS • FIESTA</div>
       </div>
 
+      <!-- 3. FECHA, UBICACIÓN E IMPORTANTE LIMPIO (SOLO ÍCONO + TEXTO) -->
+      <div class="poster-clean-meta">
+        <div class="clean-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Sábado 5 de diciembre 2026 • 13h30 a 02h00</span>
+        </div>
+
+        <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="clean-meta-item is-venue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Centro de Convenciones Metropolitano • <span class="map-underline">Ver mapa</span></span>
+        </a>
+
+        <div class="clean-meta-item is-wristband">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="8" width="18" height="8" rx="4"/>
+            <line x1="8" y1="8" x2="8" y2="16"/>
+            <line x1="16" y1="8" x2="16" y2="16"/>
+          </svg>
+          <span>Importante: lleva tu manilla puesta, es fundamental para el ingreso</span>
+        </div>
+      </div>
+
+      <!-- 4. BOTÓN REGISTRA TU INGRESO -->
       <div class="cta-box">
         <button id="btnOpenModal" class="btn-giant-cta">
           <svg class="cta-ticket-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -2348,7 +2360,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v6";
+        const CACHE_NAME = "asofest2026-offline-v7";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
