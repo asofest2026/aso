@@ -174,7 +174,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0.95rem 0 2.4rem;
+      padding: 0.95rem 0 2.6rem;
       position: relative;
     }
 
@@ -200,7 +200,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
       padding: 1.15rem 1rem 1.05rem;
-      margin-bottom: 1.05rem;
+      margin-bottom: 2.1rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       position: relative;
       overflow: hidden;
@@ -290,11 +290,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem 0.55rem;
+      gap: 0.38rem 0.52rem;
     }
 
     .support-act-name {
-      font-size: clamp(0.76rem, 3vw, 0.9rem);
+      font-size: clamp(0.75rem, 2.95vw, 0.88rem);
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.4px;
@@ -307,57 +307,134 @@
       font-size: 0.9rem;
     }
 
-    /* BLOQUE DE DATOS LIMPIO: ALINEADO A LA IZQUIERDA DENTRO DE COLUMNA CENTRADA */
-    .poster-clean-meta {
+    /* =========================================================
+       3 CAMPOS DE DATOS LIMPIOS SIN RECUADROS (SEPARADOS POR LÍNEAS)
+    ========================================================= */
+    .poster-facts-strip {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto 1.45rem;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       text-align: left;
-      gap: 0.52rem;
-      margin: 0 auto 1.15rem;
-      width: fit-content;
-      max-width: 100%;
-      padding: 0 0.25rem;
+      padding: 0 0.35rem;
     }
 
-    .clean-meta-item {
-      display: inline-flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #e9e2f8;
-      text-decoration: none;
-      line-height: 1.35;
+    .fact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.78rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .clean-meta-item svg {
-      width: 16px;
-      height: 16px;
+    .fact-item:first-child {
+      padding-top: 0;
+    }
+
+    .fact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .fact-icon {
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
       color: var(--accent-cyan);
-      margin-top: 0.12rem;
     }
 
-    .clean-meta-item.is-venue:hover {
+    .fact-item.is-wristband .fact-icon {
+      color: var(--accent-yellow);
+    }
+
+    .fact-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .fact-date-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      line-height: 1;
+    }
+
+    .fact-big-day {
+      font-size: 1.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .fact-month-text {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
       color: var(--accent-cyan);
+      text-transform: uppercase;
     }
 
-    .clean-meta-item.is-venue .map-underline {
+    .fact-sub-time {
+      margin-top: 0.22rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fact-main-text {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .fact-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0.2rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
       text-decoration: underline;
       text-underline-offset: 3px;
-      color: var(--accent-cyan);
-      font-weight: 800;
+      width: fit-content;
     }
 
-    .clean-meta-item.is-wristband {
+    .fact-item.is-wristband .fact-main-text {
       color: var(--accent-yellow);
       font-weight: 800;
     }
 
-    .clean-meta-item.is-wristband svg {
-      color: var(--accent-yellow);
+    @media (min-width: 640px) {
+      .poster-facts-strip {
+        max-width: 640px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+      }
+
+      .fact-item {
+        flex: 1;
+        padding: 0.25rem 0.85rem;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .fact-item:first-child {
+        padding-left: 0;
+        flex: 0.85;
+      }
+
+      .fact-item:last-child {
+        padding-right: 0;
+        border-right: none;
+      }
     }
 
     .cta-box {
@@ -464,7 +541,7 @@
     .time-card small { font-size: 0.55rem; font-weight: 700; color: var(--text-muted); }
 
     /* =========================================================
-       SECCIÓN EL SHOW (AGENDA OFICIAL 14H00 - 02H00)
+       SECCIÓN EL SHOW (AGENDA OFICIAL)
     ========================================================= */
     .section-block {
       margin-bottom: 2.35rem;
@@ -591,6 +668,31 @@
       border: 1px solid rgba(252, 238, 33, 0.45);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .show-refreshment-note {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: rgba(41, 171, 226, 0.12);
+      border: 1px solid rgba(41, 171, 226, 0.38);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: #e6f4ff;
+      line-height: 1.4;
+    }
+
+    .show-refreshment-note svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .show-refreshment-note strong {
+      color: var(--accent-yellow);
     }
 
     /* =========================================================
@@ -1348,7 +1450,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.5rem;
       width: 100%;
-      margin-bottom: 1.15rem;
+      margin-bottom: 0.65rem;
     }
 
     .kpi-box {
@@ -1387,6 +1489,54 @@
     .kpi-total-card { color: var(--accent-cyan); }
     .kpi-green { color: var(--valid-green); }
     .kpi-yellow { color: var(--accent-yellow); }
+
+    /* CONTADOR BÁSICO DE VISITAS A LA PÁGINA (SOLO ADMIN / SUPER ADMIN) */
+    .visits-kpi-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(230, 0, 126, 0.12);
+      border: 1px solid rgba(230, 0, 126, 0.42);
+      border-radius: 14px;
+      padding: 0.72rem 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .visits-kpi-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-align: left;
+    }
+
+    .visits-kpi-left svg {
+      width: 20px;
+      height: 20px;
+      color: #ff69b4;
+      flex-shrink: 0;
+    }
+
+    .visits-kpi-left strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .visits-kpi-left small {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .visits-kpi-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ff80c0;
+      white-space: nowrap;
+    }
 
     .admin-actions-grid {
       display: flex;
@@ -1718,7 +1868,7 @@
   </header>
 
   <main class="container">
-    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. INFO ALINEADA A LA IZQUIERDA -> 4. BOTÓN -->
+    <!-- PORTADA: 1. LOGO -> 2. CARTEL TERCER MUNDO -> 3. 3 CAMPOS LIMPIOS CON LÍNEAS -> 4. BOTÓN -->
     <section class="poster-hero">
       <!-- 1. LOGO ASO FEST -->
       <div class="floating-logo-box" aria-label="Aso Fest 2026">
@@ -1745,39 +1895,58 @@
           <span class="support-dot">•</span>
           <span class="support-act-name">SOLEI ORQUESTA</span>
           <span class="support-dot">•</span>
-          <span class="support-act-name">VALLENATO</span>
+          <span class="support-act-name">VALLENATOS</span>
           <span class="support-dot">•</span>
           <span class="support-act-name">GRUPO DNJ</span>
+          <span class="support-dot">•</span>
+          <span class="support-act-name">FERIA DE EMPRENDIMIENTOS</span>
         </div>
       </div>
 
-      <!-- 3. FECHA, UBICACIÓN Y MANILLA ALINEADO A LA IZQUIERDA -->
-      <div class="poster-clean-meta">
-        <div class="clean-meta-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 3. TRES CAMPOS LIMPIOS CON ÍCONOS BÁSICOS Y DIVISORES -->
+      <div class="poster-facts-strip">
+        <!-- CAMPO 1: CALENDARIO -> 5 DE DICIEMBRE + HORA -->
+        <div class="fact-item">
+          <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2"/>
             <line x1="16" y1="2" x2="16" y2="6"/>
             <line x1="8" y1="2" x2="8" y2="6"/>
             <line x1="3" y1="10" x2="21" y2="10"/>
           </svg>
-          <span>Sábado 5 de diciembre • 14h00 a 02h00</span>
+          <div class="fact-content">
+            <div class="fact-date-headline">
+              <span class="fact-big-day">5</span>
+              <span class="fact-month-text">DE DICIEMBRE</span>
+            </div>
+            <span class="fact-sub-time">14h00 a 02h00</span>
+          </div>
         </div>
 
-        <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="clean-meta-item is-venue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- CAMPO 2: GPS -> CENTRO DE CONVENCIONES METROPOLITANO DE QUITO + VER MAPA -->
+        <div class="fact-item">
+          <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
-          <span>Centro de Convenciones Metropolitano • <span class="map-underline">Ver mapa</span></span>
-        </a>
+          <div class="fact-content">
+            <span class="fact-main-text">Centro de Convenciones Metropolitano de Quito</span>
+            <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="fact-map-link">
+              Ver mapa
+            </a>
+          </div>
+        </div>
 
-        <div class="clean-meta-item is-wristband">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="3" y="8" width="18" height="8" rx="4"/>
-            <line x1="8" y1="8" x2="8" y2="16"/>
-            <line x1="16" y1="8" x2="16" y2="16"/>
+        <!-- CAMPO 3: MANILLA -> MANILLA INDISPENSABLE PARA INGRESO -->
+        <div class="fact-item is-wristband">
+          <svg class="fact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="8" width="20" height="8" rx="4"/>
+            <line x1="7" y1="8" x2="7" y2="16"/>
+            <line x1="17" y1="8" x2="17" y2="16"/>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
           </svg>
-          <span>Manilla puesta INDISPENSABLE para el ingreso</span>
+          <div class="fact-content">
+            <span class="fact-main-text">Manilla indispensable para ingreso</span>
+          </div>
         </div>
       </div>
 
@@ -1917,7 +2086,7 @@
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - Vallenato</span>
+            <span class="agenda-title">Grupo musical - Vallenatos</span>
           </div>
         </div>
 
@@ -1969,6 +2138,18 @@
           </div>
         </div>
       </div>
+
+      <!-- NOTA ADICIONAL DE REFRIGERIO -->
+      <div class="show-refreshment-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+          <line x1="6" y1="1" x2="6" y2="4"/>
+          <line x1="10" y1="1" x2="10" y2="4"/>
+          <line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+        <p><strong>Refrigerio incluido:</strong> Tu entrada incluye refrigerio, el cual se entregará a partir de las <strong>19h00</strong>.</p>
+      </div>
     </section>
 
     <!-- INFO: UBICACIÓN, PARQUEADERO, METRO, SEGURIDAD Y BOLETO -->
@@ -1984,7 +2165,7 @@
       <div class="venue-info-card">
         <div class="venue-top-row">
           <div class="venue-title-group">
-            <h3>Centro de Convenciones Metropolitano</h3>
+            <h3>Centro de Convenciones Metropolitano de Quito</h3>
             <p>Parque Bicentenario, Av. Amazonas y Av. La Prensa • Quito</p>
           </div>
           <a href="https://maps.app.goo.gl/ffU1tcJBqhFM1k5VA?g_st=iw" target="_blank" rel="noopener noreferrer" class="btn-maps-link">
@@ -2294,6 +2475,21 @@
           </div>
         </div>
 
+        <!-- CONTADOR BÁSICO DE VISITAS A LA PÁGINA (SOLO VISIBLE PARA ADMIN Y SUPER ADMIN) -->
+        <div class="visits-kpi-strip">
+          <div class="visits-kpi-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <div>
+              <strong>Visitas a la página</strong>
+              <small>Sesiones únicas acumuladas en la web</small>
+            </div>
+          </div>
+          <span id="kpiPageVisits" class="visits-kpi-count">0</span>
+        </div>
+
         <div class="admin-actions-grid">
           <label for="csvFileInput" id="btnUploadWrapper" class="btn-tool btn-upload hidden">📤 Cargar CSV (Inscritos)</label>
           <input type="file" id="csvFileInput" accept=".csv" class="hidden" />
@@ -2356,7 +2552,7 @@
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v9";
+        const CACHE_NAME = "asofest2026-offline-v10";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2507,6 +2703,7 @@
       getDoc,
       setDoc,
       updateDoc,
+      increment,
       runTransaction,
       onSnapshot,
       writeBatch,
@@ -2526,6 +2723,24 @@
     const db = getFirestore(app);
 
     enableIndexedDbPersistence(db).catch(() => {});
+
+    // =========================================================
+    // CONTADOR BÁSICO DE VISITAS A LA PÁGINA (SOLO VISIBLE EN PANEL ADMIN)
+    // =========================================================
+    const PAGE_VISITS_DOC = doc(db, "metricas", "visitasPagina");
+    const VISIT_SESSION_KEY = "asofest2026_visit_counted";
+
+    async function trackBasicPageVisit() {
+      try {
+        if (sessionStorage.getItem(VISIT_SESSION_KEY) === "1") return;
+        sessionStorage.setItem(VISIT_SESSION_KEY, "1");
+        await setDoc(PAGE_VISITS_DOC, {
+          total: increment(1),
+          ultimaVisita: serverTimestamp()
+        }, { merge: true });
+      } catch {}
+    }
+    trackBasicPageVisit();
 
     // PRODUCCIÓN: SE HABILITA EL SÁBADO 5 DE DICIEMBRE A LAS 14H00 (ECUADOR -05:00)
     const GATE_OPEN_FOR_TESTING = false;
@@ -2862,6 +3077,7 @@
     let allAttendees = [];
     let unsubscribeSnapshot = null;
     let unsubscribeAdminsConfig = null;
+    let unsubscribePageVisits = null;
     let currentListFilter = "ENTERED";
     let currentSearchTerm = "";
 
@@ -2909,6 +3125,10 @@
       if (unsubscribeAdminsConfig) {
         unsubscribeAdminsConfig();
         unsubscribeAdminsConfig = null;
+      }
+      if (unsubscribePageVisits) {
+        unsubscribePageVisits();
+        unsubscribePageVisits = null;
       }
       allAttendees = [];
       adminPassInput.value = "";
@@ -3019,6 +3239,15 @@
           if (!liveListSection.classList.contains("hidden")) {
             renderAttendeesTable();
           }
+        });
+      }
+
+      if (!unsubscribePageVisits) {
+        unsubscribePageVisits = onSnapshot(PAGE_VISITS_DOC, (snap) => {
+          const totalVisits = snap.exists() && typeof snap.data().total === "number"
+            ? snap.data().total
+            : 0;
+          document.getElementById("kpiPageVisits").textContent = totalVisits.toLocaleString("es-EC");
         });
       }
 
@@ -3267,13 +3496,8 @@
       if (currentRole !== "Super Admin") return;
       const enteredList = allAttendees.filter((a) => a.ingresado === true);
 
-      if (enteredList.length === 0) {
-        alert("El conteo de ingresados ya está en 0.");
-        return;
-      }
-
       const confirmReset = confirm(
-        `⚠️ ATENCIÓN: Vas a reiniciar a "Pendiente" los ${enteredList.length} ingresos registrados hasta ahora.\n\n¿Deseas resetear el conteo a 0?`
+        `⚠️ ATENCIÓN: Vas a reiniciar a "Pendiente" los ${enteredList.length} ingresos registrados hasta ahora y el contador de visitas.\n\n¿Deseas resetear el conteo a 0?`
       );
       if (!confirmReset) return;
 
@@ -3295,6 +3519,10 @@
         });
         await batch.commit();
       }
+
+      try {
+        await setDoc(PAGE_VISITS_DOC, { total: 0, ultimaVisita: serverTimestamp() }, { merge: true });
+      } catch {}
 
       try { localStorage.removeItem(STORAGE_LIST_KEY); } catch {}
       try { document.cookie = "asofest_pases=; max-age=0; path=/"; } catch {}
