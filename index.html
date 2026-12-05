@@ -71,6 +71,7 @@
 
     /* =========================================================
        NAVBAR SUPERIOR ULTRALIVIANA
+       IZQUIERDA: EL SHOW + INFO + COMPARTIR | DERECHA: MI BOLETO SOLO
     ========================================================= */
     .navbar {
       position: sticky;
@@ -87,13 +88,19 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
-    .nav-links-left, .nav-links-right {
+    .nav-links-left {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.55rem;
+    }
+
+    .nav-links-right {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
     }
 
     .nav-link-item {
@@ -103,8 +110,8 @@
       font-size: 0.82rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.28rem;
-      padding: 0.38rem 0.48rem;
+      gap: 0.3rem;
+      padding: 0.38rem 0.52rem;
       border-radius: 10px;
       white-space: nowrap;
     }
@@ -133,6 +140,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-left: 0.1rem;
     }
 
     .btn-nav-share-icon svg {
@@ -144,14 +152,14 @@
       background: var(--accent-cyan);
       color: #110824;
       border: none;
-      padding: 0.44rem 0.85rem;
+      padding: 0.44rem 0.9rem;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.78rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.32rem;
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -165,7 +173,7 @@
     .container { max-width: 680px; margin: 0 auto; padding: 0 1.15rem 3.25rem; }
 
     /* =========================================================
-       PORTADA TIPO AFICHE DE FESTIVAL
+       PORTADA TIPO AFICHE DE FESTIVAL + PULSO MUSICAL GPU
     ========================================================= */
     .poster-hero {
       min-height: calc(100dvh - 54px);
@@ -184,7 +192,25 @@
       width: 300px;
       max-width: 78vw;
       margin: 0 auto 0.65rem;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0) scale(1);
+      animation: musicBeatPulse 1.55s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    body.modal-open .floating-logo-box {
+      animation-play-state: paused;
+    }
+
+    @keyframes musicBeatPulse {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      14% { transform: translate3d(0, 0, 0) scale(1.036); }
+      28% { transform: translate3d(0, 0, 0) scale(1.006); }
+      42% { transform: translate3d(0, 0, 0) scale(1.022); }
+      62% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-logo-box { animation: none; }
     }
 
     #lottie-hero-logo {
@@ -200,7 +226,7 @@
       border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
       padding: 1.15rem 1rem 1.05rem;
-      margin-bottom: 2.1rem;
+      margin-bottom: 1.75rem;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
       position: relative;
       overflow: hidden;
@@ -300,12 +326,12 @@
     }
 
     /* =========================================================
-       3 CAMPOS DE DATOS LIMPIOS
+       3 CAMPOS DE DATOS LIMPIOS (FECHA DINÁMICA HOY / REGISTRO)
     ========================================================= */
     .poster-facts-strip {
       width: 100%;
       max-width: 460px;
-      margin: 0 auto 1.45rem;
+      margin: 0 auto 1.35rem;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -352,6 +378,11 @@
       font-weight: 900;
       color: #ffffff;
       letter-spacing: -0.5px;
+    }
+
+    .fact-big-day.is-today {
+      color: var(--accent-yellow);
+      letter-spacing: 0.5px;
     }
 
     .fact-month-text {
@@ -416,9 +447,27 @@
 
     .cta-box {
       width: 100%;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 0.65rem;
+    }
+
+    .gate-tip-banner {
+      background: rgba(252, 238, 33, 0.12);
+      border: 1px solid rgba(252, 238, 33, 0.45);
+      color: #fff6b3;
+      padding: 0.62rem 0.85rem;
+      border-radius: 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.38;
+      text-align: center;
+    }
+
+    .gate-tip-banner strong {
+      color: var(--accent-yellow);
     }
 
     .btn-giant-cta {
@@ -645,10 +694,7 @@
       flex-shrink: 0;
     }
 
-    /* ENLACES INTERACTIVOS DE SORTEOS Y GRAN RIFA */
-    .agenda-row.is-interactive-raffle {
-      cursor: pointer;
-    }
+    .agenda-row.is-interactive-raffle { cursor: pointer; }
 
     .agenda-raffle-link {
       background: none;
@@ -1357,8 +1403,108 @@
       border: 2px solid #ff8a80;
     }
 
+    .ticket-error-card.is-network-warning {
+      background: linear-gradient(135deg, #b26a00, #ff9100);
+      border-color: #ffe57f;
+      color: #180c2e;
+    }
+
+    .ticket-error-card.is-network-warning .error-text {
+      color: #180c2e;
+      font-weight: 700;
+    }
+
     .error-icon { font-size: 2.4rem; margin-bottom: 0.45rem; }
     .error-text { margin-top: 0.7rem; font-size: 0.94rem; line-height: 1.45; font-weight: 600; }
+
+    .btn-request-reentry {
+      margin-top: 0.85rem;
+      width: 100%;
+      padding: 0.88rem 1rem;
+      background: var(--accent-yellow);
+      color: #180c2e;
+      border: 2px solid #ffffff;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(252, 238, 33, 0.35);
+    }
+
+    .btn-request-reentry:disabled {
+      opacity: 0.92;
+      cursor: default;
+      background: rgba(252, 238, 33, 0.22);
+      color: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      box-shadow: none;
+    }
+
+    /* LOADER Y BARRA DE PROGRESO PARA SOLICITUD DE REINGRESO */
+    .reentry-progress-box {
+      margin-top: 0.85rem;
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      background: #140926;
+      border: 1.5px solid var(--accent-yellow);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .reentry-progress-box.is-confirmed {
+      border-color: var(--valid-green);
+      background: rgba(0, 230, 118, 0.14);
+    }
+
+    .reentry-progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      margin-bottom: 0.55rem;
+    }
+
+    .reentry-progress-box.is-confirmed .reentry-progress-header {
+      color: var(--valid-green);
+    }
+
+    .reentry-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(252, 238, 33, 0.3);
+      border-top-color: var(--accent-yellow);
+      border-radius: 50%;
+      animation: spinReentryLoader 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spinReentryLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .reentry-bar-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .reentry-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-yellow), var(--valid-green));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .reentry-progress-box.is-confirmed .reentry-bar-fill {
+      background: var(--valid-green);
+      width: 100% !important;
+    }
 
     .btn-secondary-action {
       margin-top: 0.8rem;
@@ -1465,7 +1611,7 @@
     }
 
     /* =========================================================
-       DASHBOARD ADMIN & SUPER ADMIN (OPTIMIZADO PARA TECLADO MÓVIL)
+       DASHBOARD ADMIN & SUPER ADMIN + ALERTAS DE REINGRESO
     ========================================================= */
     .admin-modal-overlay {
       align-items: flex-start;
@@ -1519,6 +1665,127 @@
       background: rgba(255, 255, 255, 0.05);
       padding: 0.55rem 0.78rem;
       border-radius: 10px;
+    }
+
+    .btn-admin-guide-toggle {
+      background: rgba(41, 171, 226, 0.22);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(41, 171, 226, 0.55);
+      border-radius: 999px;
+      padding: 0.24rem 0.68rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+
+    .admin-guide-drawer {
+      background: rgba(41, 171, 226, 0.12);
+      border: 1px solid rgba(41, 171, 226, 0.48);
+      border-radius: 16px;
+      padding: 0.95rem;
+      margin-bottom: 1rem;
+      text-align: left;
+      font-size: 0.78rem;
+      color: #e6f4ff;
+      line-height: 1.45;
+    }
+
+    .admin-guide-drawer h4 {
+      color: var(--accent-yellow);
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .admin-guide-list li strong {
+      color: #ffffff;
+    }
+
+    /* CAJA DE NOTIFICACIONES DE REINGRESO EN VIVO */
+    .reentry-alerts-box {
+      background: linear-gradient(145deg, rgba(255, 145, 0, 0.22), rgba(252, 238, 33, 0.14));
+      border: 2px solid var(--accent-yellow);
+      border-radius: 16px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 22px rgba(252, 238, 33, 0.2);
+    }
+
+    .reentry-alerts-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reentry-alert-item {
+      background: #140926;
+      border: 1px solid rgba(252, 238, 33, 0.45);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .reentry-alert-item:last-child { margin-bottom: 0; }
+
+    .reentry-alert-info {
+      font-size: 0.78rem;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .reentry-alert-info small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      margin-top: 0.15rem;
+    }
+
+    .reentry-alert-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.45rem;
+    }
+
+    .btn-approve-reentry {
+      background: var(--valid-green);
+      color: #031f0e;
+      border: none;
+      border-radius: 9px;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-dismiss-reentry {
+      background: rgba(255, 23, 68, 0.22);
+      color: #ff8a80;
+      border: 1px solid rgba(255, 23, 68, 0.55);
+      border-radius: 9px;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .gauge-wrapper {
@@ -1733,7 +2000,6 @@
       line-height: 1;
     }
 
-    /* BUSCADOR CON BOTÓN LIMPIAR Y ANTI-TECLADO */
     .live-list-container {
       margin-top: 1.05rem;
       padding-top: 0.95rem;
@@ -1855,6 +2121,19 @@
       white-space: nowrap;
     }
 
+    .td-arrival-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      background: rgba(252, 238, 33, 0.14);
+      border: 1px solid rgba(252, 238, 33, 0.35);
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      margin-bottom: 0.22rem;
+    }
+
     .td-name {
       font-weight: 700;
       color: #ffffff;
@@ -1895,6 +2174,19 @@
       border: 1px solid rgba(252, 238, 33, 0.45);
       font-weight: 800;
       font-size: 0.65rem;
+      white-space: nowrap;
+    }
+
+    .reentry-tag-badge {
+      display: inline-block;
+      margin-top: 0.22rem;
+      padding: 0.14rem 0.42rem;
+      border-radius: 6px;
+      background: rgba(255, 152, 0, 0.22);
+      border: 1px solid rgba(255, 183, 77, 0.65);
+      color: #ffd54f;
+      font-size: 0.61rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
@@ -1939,7 +2231,6 @@
       margin-top: 0.1rem;
     }
 
-    /* RESULTADOS AUTOCOMPLETE PARA SORTEOS EN ADMIN */
     .raffle-picker-results {
       max-height: 155px;
       overflow-y: auto;
@@ -2009,7 +2300,7 @@
   <div class="bg-pattern"></div>
   <div class="bg-beams"></div>
 
-  <!-- BARRA SUPERIOR -->
+  <!-- BARRA SUPERIOR: EL SHOW + INFO + COMPARTIR A LA IZQUIERDA | MI BOLETO SOLO A LA DERECHA -->
   <header class="navbar">
     <div class="nav-container">
       <nav class="nav-links-left">
@@ -2029,9 +2320,6 @@
           </svg>
           <span>Info</span>
         </a>
-      </nav>
-
-      <div class="nav-links-right">
         <button type="button" class="btn-nav-share-icon js-share-whatsapp" aria-label="Compartir" title="Compartir">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="5" r="3"></circle>
@@ -2041,7 +2329,9 @@
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
         </button>
+      </nav>
 
+      <div class="nav-links-right">
         <button id="btnOpenTicketNav" class="btn-nav-cta">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4a2 2 0 0 1 0 4v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 1 0-4z"/>
@@ -2074,13 +2364,13 @@
         <div class="poster-divider"></div>
 
         <div class="support-acts-tier">
-          <span class="support-act-name">SAN TRÍO</span>
+          <span class="support-act-name">SAN TRIO</span>
           <span class="support-dot">•</span>
           <span class="support-act-name">SOLEI ORQUESTA</span>
           <span class="support-dot">•</span>
-          <span class="support-act-name">VALLENATOS</span>
+          <span class="support-act-name">ENCUENTRO VALLENATO</span>
           <span class="support-dot">•</span>
-          <span class="support-act-name">GRUPO DNJ</span>
+          <span class="support-act-name">DNJ</span>
           <span class="support-dot">•</span>
           <span class="support-act-name">FERIA DE EMPRENDIMIENTOS</span>
         </div>
@@ -2096,8 +2386,8 @@
           </svg>
           <div class="fact-content">
             <div class="fact-date-headline">
-              <span class="fact-big-day">5</span>
-              <span class="fact-month-text">DE DICIEMBRE</span>
+              <span id="factBigDay" class="fact-big-day">5</span>
+              <span id="factMonthText" class="fact-month-text">DE DICIEMBRE</span>
             </div>
             <span class="fact-sub-time">14h00 a 02h00</span>
           </div>
@@ -2124,7 +2414,7 @@
             <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
           </svg>
           <div class="fact-content">
-            <span class="fact-main-text">Manilla indispensable para ingreso</span>
+            <span class="fact-main-text">Manilla puesta + Boleto digital</span>
           </div>
         </div>
       </div>
@@ -2136,6 +2426,9 @@
           </svg>
           <span>REGISTRA TU INGRESO</span>
         </button>
+        <div id="gateTipBanner" class="gate-tip-banner hidden">
+          💡 <strong>Tip de ingreso rápido:</strong> Genera tu boleto antes de llegar al recinto y preséntalo junto con tu <strong>manilla puesta</strong>.
+        </div>
       </div>
 
       <a href="#contador" class="scroll-cue" data-scroll-target="#contador">
@@ -2149,7 +2442,7 @@
     <!-- CONTADOR COMPACTO -->
     <section id="contador" class="countdown-section">
       <div id="countdownBox" class="countdown-wrapper">
-        <p class="countdown-label">FALTAN PARA EL INICIO:</p>
+        <p class="countdown-label">FALTAN PARA HABILITAR INGRESOS:</p>
         <div class="countdown-grid">
           <div class="time-card"><span id="cd-days">00</span><small>DÍAS</small></div>
           <div class="time-card"><span id="cd-hours">00</span><small>HORAS</small></div>
@@ -2159,7 +2452,7 @@
       </div>
     </section>
 
-    <!-- EL SHOW (CON ENLACES PERMANENTES PARA CONSULTAR FAVORECIDOS DE SORTEOS Y GRAN RIFA) -->
+    <!-- EL SHOW (AGENDA OFICIAL ACTUALIZADA) -->
     <section id="el-show" class="section-block">
       <div class="section-header-row">
         <div class="section-title-left">
@@ -2190,7 +2483,7 @@
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - San Trío</span>
+            <span class="agenda-title">San Trio</span>
           </div>
         </div>
 
@@ -2215,7 +2508,7 @@
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - SOLEI Orquesta</span>
+            <span class="agenda-title">SOLEI Orquesta</span>
           </div>
         </div>
 
@@ -2240,7 +2533,7 @@
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - Tercer Mundo</span>
+            <span class="agenda-title">Tercer Mundo</span>
           </div>
           <span class="agenda-tag-pill">★ ESTELAR</span>
         </div>
@@ -2266,7 +2559,7 @@
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - Vallenatos</span>
+            <span class="agenda-title">Encuentro Vallenato</span>
           </div>
         </div>
 
@@ -2285,19 +2578,19 @@
 
         <div class="agenda-row">
           <div class="agenda-left">
-            <span class="agenda-time">22:30</span>
+            <span class="agenda-time">22:00</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
               <span class="timeline-line-bottom"></span>
             </div>
-            <span class="agenda-title">Grupo musical - Grupo DNJ</span>
+            <span class="agenda-title">Grupo musical DNJ</span>
           </div>
         </div>
 
         <div class="agenda-row is-raffle is-interactive-raffle" data-raffle-id="sorteo4">
           <div class="agenda-left">
-            <span class="agenda-time">00:00</span>
+            <span class="agenda-time">23:15</span>
             <div class="timeline-track">
               <span class="timeline-line-top"></span>
               <span class="agenda-dot"></span>
@@ -2306,18 +2599,6 @@
             <button type="button" class="agenda-raffle-link">Sorteo 4</button>
           </div>
           <button type="button" class="btn-raffle-winners-pill" data-raffle-badge="sorteo4">🏆 Favorecidos</button>
-        </div>
-
-        <div class="agenda-row">
-          <div class="agenda-left">
-            <span class="agenda-time">02:00</span>
-            <div class="timeline-track">
-              <span class="timeline-line-top"></span>
-              <span class="agenda-dot"></span>
-              <span class="timeline-line-bottom"></span>
-            </div>
-            <span class="agenda-title">Cierre del evento</span>
-          </div>
         </div>
       </div>
 
@@ -2389,8 +2670,8 @@
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="8" rx="4"/><line x1="8" y1="8" x2="8" y2="16"/><line x1="16" y1="8" x2="16" y2="16"/></svg>
             </div>
             <div class="safety-point-body">
-              <h4>Control de acceso con manilla</h4>
-              <p>El uso de la manilla es obligatorio y fundamental para ingresar al evento.</p>
+              <h4>Control de acceso: Manilla + Boleto digital</h4>
+              <p>Lleva tu <strong>manilla puesta</strong> y tu boleto digital en pantalla; ambos son indispensables para ingresar.</p>
             </div>
           </div>
 
@@ -2444,7 +2725,7 @@
         </div>
         <div class="ticket-rule-text">
           <h3>Boleto digital personal e intransferible</h3>
-          <p><strong>Genéralo con tu número de cédula.</strong> Recuerda: tu manilla es fundamental para el ingreso.</p>
+          <p><strong>Genéralo con tu número de cédula antes de llegar</strong> y preséntalo junto con tu <strong>manilla puesta</strong>.</p>
         </div>
       </div>
 
@@ -2480,7 +2761,7 @@
       <div style="font-size: 2.8rem; margin-bottom: 0.45rem;">🎟️</div>
       <h3 style="color: var(--accent-yellow); font-weight: 900; margin-bottom: 0.7rem;">BOLETO DIGITAL</h3>
       <p class="modal-desc" style="color: white; font-size: 0.95rem;">
-        Esta opción se habilitará el <strong>día y lugar del evento</strong> (sábado 5 de diciembre desde las 14h00). Recuerda llevar tu <strong>manilla puesta</strong>, es fundamental para el ingreso.
+        Esta opción se habilitará hoy <strong>sábado 5 de diciembre desde las 12h00</strong>. Recuerda llevar tu <strong>manilla puesta</strong>, es fundamental para el ingreso.
       </p>
       <button id="btnAcknowledgeEarly" class="btn-validate">Entendido</button>
     </div>
@@ -2533,7 +2814,7 @@
             <img src="asofestlogonegro.png" alt="Aso Fest" class="ticket-brand-logo" />
             <div class="ticket-pass-meta">
               <div>PASE OFICIAL</div>
-              <div>SÁB 05 DIC 2026</div>
+              <div id="ticketMetaDate">SÁB 05 DIC 2026</div>
             </div>
           </div>
 
@@ -2578,11 +2859,24 @@
       </div>
 
       <div id="stepError" class="modal-step hidden">
-        <div class="ticket-error-card">
-          <div class="error-icon">⛔</div>
+        <div id="errorCardBox" class="ticket-error-card">
+          <div id="errorIcon" class="error-icon">⛔</div>
           <h2 id="errorTitle">ACCESO DENEGADO</h2>
           <p id="errorMessage" class="error-text"></p>
         </div>
+
+        <button type="button" id="btnRequestReentry" class="btn-request-reentry hidden">🙋 Solicitar reingreso</button>
+
+        <div id="reentryProgressBox" class="reentry-progress-box hidden">
+          <div class="reentry-progress-header">
+            <span id="reentrySpinner" class="reentry-spinner"></span>
+            <span id="reentryProgressText">Solicitud en proceso...</span>
+          </div>
+          <div class="reentry-bar-track">
+            <div id="reentryBarFill" class="reentry-bar-fill"></div>
+          </div>
+        </div>
+
         <button id="btnRetry" class="btn-secondary-action">Intentar con otra cédula</button>
         <button id="btnErrorBackToSaved" class="btn-secondary-action hidden">← Volver a mi boleto guardado</button>
       </div>
@@ -2595,7 +2889,7 @@
       <div class="admin-header">
         <div>
           <h2>PANEL DE CONTROL • ASO FEST</h2>
-          <span class="live-badge">● SINCRONIZADO EN VIVO</span>
+          <span class="live-badge">● SINCRONIZADO EN VIVO (CACHÉ OFFLINE ACTIVA)</span>
         </div>
         <button id="btnCloseAdmin" class="modal-close">&times;</button>
       </div>
@@ -2614,7 +2908,35 @@
       <div id="adminDashboardContent" class="hidden">
         <div class="admin-session-bar">
           <span>👤 <strong id="currentAdminLabel">Admin</strong></span>
-          <span id="roleBadge" style="background:rgba(255,255,255,0.12); padding:0.2rem 0.6rem; border-radius:6px;">Control de Puerta</span>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <span id="roleBadge" style="background:rgba(255,255,255,0.12); padding:0.2rem 0.6rem; border-radius:6px;">Control de Puerta</span>
+            <button type="button" id="btnToggleAdminGuide" class="btn-admin-guide-toggle" title="Ver guía rápida de puerta">❓ Guía</button>
+          </div>
+        </div>
+
+        <!-- ALERTA EN VIVO DE SOLICITUDES DE REINGRESO (2DO AL 5TO) -->
+        <div id="reentryAlertsBox" class="reentry-alerts-box hidden">
+          <div class="reentry-alerts-title">
+            <span>🔔 SOLICITUDES DE REINGRESO EN PUERTA</span>
+            <span id="reentryAlertsCount" style="background:#fcee21; color:#180c2e; padding:0.12rem 0.5rem; border-radius:999px; font-size:0.72rem;">0</span>
+          </div>
+          <div id="reentryAlertsList"></div>
+        </div>
+
+        <!-- GUÍA RÁPIDA INTEGRADA DENTRO DEL PANEL ADMIN -->
+        <div id="adminGuideDrawer" class="admin-guide-drawer hidden">
+          <h4>
+            <span>📘 GUÍA OPERATIVA DE PUERTA Y SORTEOS</span>
+            <button type="button" id="btnCloseAdminGuide" style="background:none; border:none; color:#ffffff; font-size:1.1rem; font-weight:900; cursor:pointer;">&times;</button>
+          </h4>
+          <ul class="admin-guide-list">
+            <li><strong>1. Validación normal:</strong> El asistente presenta su boleto verde animado junto con su <strong>manilla puesta</strong>.</li>
+            <li><strong>2. Reingreso (hasta 5 por persona):</strong> El 1.º reingreso se habilita automáticamente al asistente. Del 2.º al 5.º te llegará la alerta amarilla arriba; verifica su <strong>manilla puesta</strong> y toca <strong>«✓ Habilitar reingreso»</strong>.</li>
+            <li><strong>3. Ingreso manual en puerta:</strong> Si alguien llega sin batería o sin datos, toca <strong>«👁️ Ver Listado en Vivo» → «Aún pendientes»</strong>, búscalo por nombre o cédula y presiona <strong>«✓ Dar ingreso»</strong>.</li>
+            <li><strong>4. Contingencia por red congestionada:</strong> Si la señal del recinto se cae, el teléfono del invitado le indicará pasar mostrando su <strong>manilla puesta</strong> y registrarse luego para los sorteos.</li>
+            <li><strong>5. Invitados de último minuto:</strong> Usa <strong>«➕ Agregar Invitado»</strong> para registrar cédula y nombre al instante sin subir CSV.</li>
+            <li><strong>6. Publicar ganadores:</strong> Entra a <strong>«🏆 Ganadores de Sorteos y Gran Rifa»</strong>, selecciona el sorteo, busca al ganador y publícalo (en la web pública solo se mostrará la inicial de su último apellido).</li>
+          </ul>
         </div>
 
         <div class="gauge-wrapper">
@@ -2673,7 +2995,7 @@
               <small>Sesiones únicas acumuladas en la web</small>
             </div>
           </div>
-          <span id="kpiPageVisits" class="visits-kpi-count">0</span>
+          <span id="kpiPageVisits" class="visits-kpi-count">1.200</span>
         </div>
 
         <div class="admin-actions-grid">
@@ -2689,7 +3011,7 @@
 
         <div id="uploadStatus" class="upload-status hidden"></div>
 
-        <!-- CAJA 1: AGREGAR INVITADO EN VIVO (ADMIN Y SUPER ADMIN) -->
+        <!-- CAJA 1: AGREGAR INVITADO EN VIVO -->
         <div id="addGuestSection" class="admin-manager-box hidden" style="border-color: rgba(124, 77, 255, 0.65); background: rgba(124, 77, 255, 0.12);">
           <h4 style="color: #b388ff;">➕ REGISTRAR NUEVO INVITADO EN BASE</h4>
           <p>Agrega una persona autorizada con cédula y nombre sin necesidad de subir un nuevo CSV.</p>
@@ -2704,7 +3026,7 @@
           </div>
         </div>
 
-        <!-- CAJA 2: GESTIÓN DE GANADORES DE SORTEOS Y GRAN RIFA (ADMIN Y SUPER ADMIN) -->
+        <!-- CAJA 2: GESTIÓN DE GANADORES DE SORTEOS Y GRAN RIFA -->
         <div id="raffleManagerSection" class="admin-manager-box hidden" style="border-color: rgba(255, 193, 7, 0.65); background: rgba(255, 193, 7, 0.09);">
           <h4>🏆 FAVORECIDOS DE SORTEOS Y GRAN RIFA</h4>
           <p>Busca el nombre o cédula dentro de la base oficial y asígnalo al sorteo correspondiente.</p>
@@ -2714,7 +3036,7 @@
               <option value="sorteo2">Sorteo 2 (17:30)</option>
               <option value="granrifa">Gran Rifa (19:00)</option>
               <option value="sorteo3">Sorteo 3 (21:30)</option>
-              <option value="sorteo4">Sorteo 4 (00:00)</option>
+              <option value="sorteo4">Sorteo 4 (23:15)</option>
             </select>
 
             <input type="text" id="raffleAttendeeSearch" placeholder="🔍 Buscar invitado en la base (nombre o cédula)..." autocomplete="off" />
@@ -2732,7 +3054,7 @@
           <div id="adminCurrentRaffleWinnersList" class="authorized-admins-list"></div>
         </div>
 
-        <!-- CAJA 3: GESTIONAR CÉDULAS DE ADMIN (SOLO SUPER ADMIN) -->
+        <!-- CAJA 3: GESTIONAR CÉDULAS DE ADMIN -->
         <div id="adminManagerSection" class="admin-manager-box hidden">
           <h4>ADMINISTRADORES AUTORIZADOS</h4>
           <p>Equipo habilitado para ingresar como <strong>Admin</strong> en control de puerta.</p>
@@ -2744,7 +3066,7 @@
           <div id="authorizedAdminsList" class="authorized-admins-list"></div>
         </div>
 
-        <!-- LISTADO EN VIVO CON BUSCADOR ANTI-TECLADO -->
+        <!-- LISTADO EN VIVO CON ORDEN DE LLEGADA EN INGRESADOS -->
         <div id="liveListSection" class="live-list-container hidden">
           <div id="listControlsBar" class="list-controls">
             <div class="search-input-wrap">
@@ -2758,7 +3080,7 @@
               <button type="button" id="btnClearSearch" class="btn-clear-search hidden" title="Limpiar búsqueda">✕</button>
             </div>
             <div class="filter-tabs">
-              <button type="button" class="filter-tab-btn active" data-filter="ENTERED">Ingresados</button>
+              <button type="button" class="filter-tab-btn active" data-filter="ENTERED">Ingresados (orden llegada)</button>
               <button type="button" class="filter-tab-btn" data-filter="PENDING">Aún pendientes</button>
             </div>
           </div>
@@ -2767,7 +3089,7 @@
             <table class="attendees-table">
               <thead>
                 <tr>
-                  <th>CÉDULA</th>
+                  <th>CÉDULA / #</th>
                   <th>ASISTENTE</th>
                   <th>ESTADO</th>
                 </tr>
@@ -2779,17 +3101,17 @@
               </tbody>
             </table>
           </div>
-          <p class="list-footer-note">Vista en tiempo real • Control de puerta Aso Fest 2026</p>
+          <p class="list-footer-note">Vista en tiempo real • Ordenado por llegada en Ingresados</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT PARA SERVICE WORKER v12, LOTTIE CON RESPALDO, COMPARTIR WS Y ANTI-CAPTURA -->
+  <!-- SCRIPT PARA SERVICE WORKER v16, LOTTIE CON RESPALDO, COMPARTIR WS Y ANTI-CAPTURA -->
   <script>
     if ("serviceWorker" in navigator) {
       const swCode = `
-        const CACHE_NAME = "asofest2026-offline-v12";
+        const CACHE_NAME = "asofest2026-offline-v16";
         const PRECACHE_URLS = ["./", "./index.html", "./asofest1.svg", "./asofestlogopng.png", "./asofestlogonegro.png", "./animagologo.json"];
         self.addEventListener("install", (e) => {
           self.skipWaiting();
@@ -2838,7 +3160,7 @@
           renderer: "svg",
           loop: true,
           autoplay: true,
-          path: "animagologo.json?v=3"
+          path: "animagologo.json?v=4"
         });
         anim.addEventListener("data_failed", showFallbackLogo);
         anim.addEventListener("error", showFallbackLogo);
@@ -2849,7 +3171,7 @@
       document.querySelectorAll(".js-share-whatsapp").forEach((btn) => {
         btn.addEventListener("click", () => {
           const shareUrl = window.location.origin + window.location.pathname;
-          const shareText = `🎉 ¿ESTÁS LISTO PARA EL ASO FEST? Aquí los detalles: ${shareUrl}`;
+          const shareText = `🎉 ¿ESTÁS LISTO PARA EL ASO FEST? Genera tu boleto digital y recuerda llevar tu manilla puesta. Aquí los detalles: ${shareUrl}`;
           const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
           window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         });
@@ -2959,8 +3281,41 @@
     enableIndexedDbPersistence(db).catch(() => {});
 
     // =========================================================
-    // CONTADOR BÁSICO DE VISITAS A LA PÁGINA
+    // FECHA DINÁMICA AUTOMÁTICA: HOY DURANTE EL EVENTO -> 5 DE DICIEMBRE DESPUÉS
     // =========================================================
+    const EVENT_DAY_START = new Date("2026-12-05T00:00:00-05:00").getTime();
+    const EVENT_DAY_END = new Date("2026-12-06T02:30:00-05:00").getTime();
+
+    function applyDynamicEventDateLabels() {
+      const now = Date.now();
+      const isTodayEvent = now >= EVENT_DAY_START && now <= EVENT_DAY_END;
+      const bigDayEl = document.getElementById("factBigDay");
+      const monthTextEl = document.getElementById("factMonthText");
+      const ticketDateEl = document.getElementById("ticketMetaDate");
+
+      if (isTodayEvent) {
+        if (bigDayEl) {
+          bigDayEl.textContent = "HOY";
+          bigDayEl.classList.add("is-today");
+        }
+        if (monthTextEl) monthTextEl.textContent = "SÁB 05 DIC";
+        if (ticketDateEl) ticketDateEl.textContent = "HOY • 05 DIC 2026";
+      } else {
+        if (bigDayEl) {
+          bigDayEl.textContent = "5";
+          bigDayEl.classList.remove("is-today");
+        }
+        if (monthTextEl) monthTextEl.textContent = "DE DICIEMBRE";
+        if (ticketDateEl) ticketDateEl.textContent = "SÁB 05 DIC 2026";
+      }
+    }
+    applyDynamicEventDateLabels();
+    setInterval(applyDynamicEventDateLabels, 60000);
+
+    // =========================================================
+    // CONTADOR DE VISITAS CON BASE HISTÓRICA DE 1.200
+    // =========================================================
+    const PAGE_VISITS_BASE = 1200;
     const PAGE_VISITS_DOC = doc(db, "metricas", "visitasPagina");
     const VISIT_SESSION_KEY = "asofest2026_visit_counted";
 
@@ -2977,28 +3332,32 @@
     trackBasicPageVisit();
 
     // =========================================================
-    // HABILITACIÓN AUTOMÁTICA DEL EVENTO: SÁBADO 5 DIC 14H00
+    // HABILITACIÓN AUTOMÁTICA DEL EVENTO: SÁBADO 5 DIC 12H00
     // =========================================================
     const GATE_OPEN_FOR_TESTING = false;
-    const EVENT_DATE = new Date("2026-12-05T14:00:00-05:00").getTime();
+    const EVENT_DATE = new Date("2026-12-05T12:00:00-05:00").getTime();
 
     function isGateOpen() {
       return GATE_OPEN_FOR_TESTING || Date.now() >= EVENT_DATE;
     }
 
     const btnOpenModal = document.getElementById("btnOpenModal");
+    const gateTipBanner = document.getElementById("gateTipBanner");
     if (isGateOpen()) {
       btnOpenModal.classList.remove("hidden");
+      gateTipBanner.classList.remove("hidden");
     } else {
       btnOpenModal.classList.add("hidden");
+      gateTipBanner.classList.add("hidden");
     }
 
     function updateCountdown() {
       const diff = EVENT_DATE - Date.now();
       if (diff <= 0) {
         document.getElementById("countdownBox").innerHTML =
-          `<h2 style="color:#FCEE21; font-weight:900; font-size:1.05rem;">🎉 ¡EL ASO FEST HA COMENZADO! 🎉</h2>`;
+          `<h2 style="color:#FCEE21; font-weight:900; font-size:1.05rem;">🎉 ¡EL INGRESO AL ASO FEST ESTÁ HABILITADO! 🎉</h2>`;
         btnOpenModal.classList.remove("hidden");
+        gateTipBanner.classList.remove("hidden");
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -3015,14 +3374,14 @@
     updateCountdown();
 
     // =========================================================
-    // SORTEOS Y GRAN RIFA EN VIVO (PÚBLICO + ADMIN)
+    // SORTEOS Y GRAN RIFA EN VIVO (PRIVACIDAD INICIAL ÚLTIMO APELLIDO)
     // =========================================================
     const RAFFLE_META = {
       sorteo1: { title: "Sorteo 1", time: "14:30" },
       sorteo2: { title: "Sorteo 2", time: "17:30" },
       granrifa: { title: "Gran Rifa", time: "19:00" },
       sorteo3: { title: "Sorteo 3", time: "21:30" },
-      sorteo4: { title: "Sorteo 4", time: "00:00" }
+      sorteo4: { title: "Sorteo 4", time: "23:15" }
     };
 
     const RAFFLES_DOC = doc(db, "configuracion", "sorteosGanadores");
@@ -3033,6 +3392,14 @@
       const clean = String(cedula || "").trim();
       if (clean.length < 4) return "XXXXXX" + clean;
       return "XXXXXX" + clean.slice(-4);
+    }
+
+    function formatPublicWinnerName(fullName) {
+      const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length <= 1) return parts.join(" ");
+      const lastWord = parts[parts.length - 1];
+      const initial = lastWord.charAt(0).toUpperCase() + ".";
+      return [...parts.slice(0, -1), initial].join(" ");
     }
 
     function escapeHtml(str) {
@@ -3081,7 +3448,7 @@
             ${winners.map((w) => `
               <div class="raffle-winner-public-item">
                 <div>
-                  <div class="raffle-winner-name">${escapeHtml(w.nombre)}</div>
+                  <div class="raffle-winner-name">${escapeHtml(formatPublicWinnerName(w.nombre))}</div>
                   <div class="raffle-winner-ci">C.I. ${escapeHtml(maskCedulaPrivacy(w.cedula))}</div>
                 </div>
                 ${w.premio ? `<span class="raffle-winner-prize">${escapeHtml(w.premio)}</span>` : ""}
@@ -3118,16 +3485,18 @@
         const rId = row.getAttribute("data-raffle-id");
         renderPublicRaffleModal(rId);
         raffleWinnersModal.classList.remove("hidden");
+        document.body.classList.add("modal-open");
       });
     });
 
     document.getElementById("btnCloseRaffleModal").addEventListener("click", () => {
       raffleWinnersModal.classList.add("hidden");
       activePublicRaffleId = null;
+      document.body.classList.remove("modal-open");
     });
 
     // =========================================================
-    // BOLETO VIRTUAL Y CONTROL DE DISPOSITIVO
+    // BOLETO VIRTUAL Y PERSISTENCIA BLINDADA EN EL CELULAR (LS + IDB + COOKIE)
     // =========================================================
     let clockInterval = null;
     function startLiveTicketClock() {
@@ -3147,6 +3516,47 @@
     const DEVICE_KEY = "asofest2026_device_id";
     let activeTicketIndex = 0;
 
+    function openVaultDB() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open("AsoFestTicketVault", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("vault")) {
+              req.result.createObjectStore("vault");
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function vaultSet(key, val) {
+      const idb = await openVaultDB();
+      if (!idb) return;
+      try {
+        const tx = idb.transaction("vault", "readwrite");
+        tx.objectStore("vault").put(val, key);
+      } catch {}
+    }
+
+    async function vaultGet(key) {
+      const idb = await openVaultDB();
+      if (!idb) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = idb.transaction("vault", "readonly");
+          const req = tx.objectStore("vault").get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
     function getDeviceId() {
       let id = null;
       try { id = localStorage.getItem(DEVICE_KEY); } catch {}
@@ -3160,25 +3570,26 @@
         id = "DEV-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
       }
       try { localStorage.setItem(DEVICE_KEY, id); } catch {}
-      try { document.cookie = `asofest_dev=${id}; max-age=172800; path=/; SameSite=Lax`; } catch {}
+      try { document.cookie = `asofest_dev=${id}; max-age=2592000; path=/; SameSite=Lax`; } catch {}
+      vaultSet(DEVICE_KEY, id);
       return id;
     }
 
-    const CURRENT_DEVICE_ID = getDeviceId();
+    let CURRENT_DEVICE_ID = getDeviceId();
 
     function getSavedTicketsList() {
       try {
         const raw = localStorage.getItem(STORAGE_LIST_KEY);
         if (raw) {
           const arr = JSON.parse(raw);
-          if (Array.isArray(arr)) return arr;
+          if (Array.isArray(arr) && arr.length > 0) return arr;
         }
       } catch {}
       try {
         const match = document.cookie.match(/(?:^|;\s*)asofest_pases=([^;]+)/);
         if (match) {
           const arr = JSON.parse(decodeURIComponent(atob(match[1])));
-          if (Array.isArray(arr)) return arr;
+          if (Array.isArray(arr) && arr.length > 0) return arr;
         }
       } catch {}
       try {
@@ -3186,11 +3597,32 @@
         const paseParam = params.get("pases");
         if (paseParam) {
           const arr = JSON.parse(decodeURIComponent(atob(paseParam)));
-          if (Array.isArray(arr)) return arr;
+          if (Array.isArray(arr) && arr.length > 0) return arr;
         }
       } catch {}
       return [];
     }
+
+    async function hydrateVaultOnStartup() {
+      try {
+        const vaultDev = await vaultGet(DEVICE_KEY);
+        if (vaultDev) {
+          CURRENT_DEVICE_ID = vaultDev;
+          try { localStorage.setItem(DEVICE_KEY, vaultDev); } catch {}
+          try { document.cookie = `asofest_dev=${vaultDev}; max-age=2592000; path=/; SameSite=Lax`; } catch {}
+        }
+        const vaultTickets = await vaultGet(STORAGE_LIST_KEY);
+        const currentLocal = getSavedTicketsList();
+        if (Array.isArray(vaultTickets) && vaultTickets.length > currentLocal.length) {
+          try { localStorage.setItem(STORAGE_LIST_KEY, JSON.stringify(vaultTickets)); } catch {}
+          const encoded = btoa(encodeURIComponent(JSON.stringify(vaultTickets)));
+          try { document.cookie = `asofest_pases=${encoded}; max-age=2592000; path=/; SameSite=Lax`; } catch {}
+        } else if (currentLocal.length > 0) {
+          vaultSet(STORAGE_LIST_KEY, currentLocal);
+        }
+      } catch {}
+    }
+    hydrateVaultOnStartup();
 
     function saveTicketToDeviceList(person) {
       const list = getSavedTicketsList();
@@ -3206,9 +3638,10 @@
       try {
         localStorage.setItem(STORAGE_LIST_KEY, JSON.stringify(list));
       } catch {}
+      vaultSet(STORAGE_LIST_KEY, list);
       try {
         const encoded = btoa(encodeURIComponent(JSON.stringify(list)));
-        document.cookie = `asofest_pases=${encoded}; max-age=172800; path=/; SameSite=Lax`;
+        document.cookie = `asofest_pases=${encoded}; max-age=2592000; path=/; SameSite=Lax`;
         window.history.replaceState({}, "", `${window.location.pathname}?pases=${encoded}`);
       } catch {}
     }
@@ -3219,6 +3652,26 @@
     const stepForm = document.getElementById("stepForm");
     const stepValid = document.getElementById("stepValid");
     const stepError = document.getElementById("stepError");
+    const btnRequestReentry = document.getElementById("btnRequestReentry");
+    const reentryProgressBox = document.getElementById("reentryProgressBox");
+    const reentryProgressText = document.getElementById("reentryProgressText");
+    const reentryBarFill = document.getElementById("reentryBarFill");
+    const reentrySpinner = document.getElementById("reentrySpinner");
+
+    let lastAlreadyUsedAttendee = null;
+    let unsubscribePendingReentryWatcher = null;
+    let reentryProgressInterval = null;
+
+    function stopPendingReentryWatcher() {
+      if (unsubscribePendingReentryWatcher) {
+        unsubscribePendingReentryWatcher();
+        unsubscribePendingReentryWatcher = null;
+      }
+      if (reentryProgressInterval) {
+        clearInterval(reentryProgressInterval);
+        reentryProgressInterval = null;
+      }
+    }
 
     function showStep(stepElement) {
       [stepForm, stepValid, stepError].forEach((el) => el.classList.add("hidden"));
@@ -3232,6 +3685,7 @@
     }
 
     function openFormStep(isCompanionMode = false) {
+      stopPendingReentryWatcher();
       const list = getSavedTicketsList();
       document.getElementById("cedulaInput").value = "";
       document.getElementById("formStepTitle").textContent = isCompanionMode
@@ -3244,12 +3698,15 @@
       showStep(stepForm);
     }
 
-    function handleOpenGate() {
+    async function handleOpenGate() {
       if (!isGateOpen()) {
         earlyPopupModal.classList.remove("hidden");
+        document.body.classList.add("modal-open");
         return;
       }
+      await hydrateVaultOnStartup();
       ticketModal.classList.remove("hidden");
+      document.body.classList.add("modal-open");
       const list = getSavedTicketsList();
       if (list.length > 0) {
         if (activeTicketIndex >= list.length) activeTicketIndex = 0;
@@ -3261,9 +3718,19 @@
 
     btnOpenModal.addEventListener("click", handleOpenGate);
     document.getElementById("btnOpenTicketNav").addEventListener("click", handleOpenGate);
-    document.getElementById("btnCloseEarly").addEventListener("click", () => earlyPopupModal.classList.add("hidden"));
-    document.getElementById("btnAcknowledgeEarly").addEventListener("click", () => earlyPopupModal.classList.add("hidden"));
-    document.getElementById("btnCloseModal").addEventListener("click", () => ticketModal.classList.add("hidden"));
+    document.getElementById("btnCloseEarly").addEventListener("click", () => {
+      earlyPopupModal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    });
+    document.getElementById("btnAcknowledgeEarly").addEventListener("click", () => {
+      earlyPopupModal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    });
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      stopPendingReentryWatcher();
+      ticketModal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    });
 
     document.getElementById("btnAddCompanion").addEventListener("click", () => {
       openFormStep(true);
@@ -3275,6 +3742,7 @@
     });
 
     document.getElementById("btnErrorBackToSaved").addEventListener("click", () => {
+      stopPendingReentryWatcher();
       const list = getSavedTicketsList();
       if (list.length > 0) renderValidTicket(list[activeTicketIndex] || list[0]);
     });
@@ -3284,7 +3752,124 @@
       openFormStep(list.length > 0);
     });
 
+    // =========================================================
+    // LÓGICA DE SOLICITUD DE REINGRESO (1RO AUTOMÁTICO CON LOADER 4S, 2DO AL 5TO ADMIN)
+    // =========================================================
+    const MAX_REINGRESOS = 5;
+
+    function watchForAdminReentryApproval(cedula, nombre) {
+      stopPendingReentryWatcher();
+      unsubscribePendingReentryWatcher = onSnapshot(doc(db, "asistentes", cedula), async (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.ingresado === false && d.solicitudReingreso === false) {
+          stopPendingReentryWatcher();
+          try {
+            await updateDoc(doc(db, "asistentes", cedula), {
+              ingresado: true,
+              horaIngreso: serverTimestamp(),
+              deviceId: CURRENT_DEVICE_ID,
+              gestionadoPor: `Reingreso (${d.reingresosUsados || 1}/${MAX_REINGRESOS})`,
+              solicitudReingreso: false
+            });
+          } catch {}
+          saveTicketToDeviceList({ cedula, nombre });
+          renderValidTicket({ cedula, nombre });
+        }
+      });
+    }
+
+    btnRequestReentry.addEventListener("click", async () => {
+      if (!lastAlreadyUsedAttendee) return;
+      const { cedula, nombre, reingresosUsados = 0 } = lastAlreadyUsedAttendee;
+
+      if (reingresosUsados >= MAX_REINGRESOS) {
+        btnRequestReentry.disabled = true;
+        btnRequestReentry.textContent = "Límite de reingresos alcanzado • Presenta tu manilla";
+        return;
+      }
+
+      const nextCount = reingresosUsados + 1;
+      btnRequestReentry.classList.add("hidden");
+      reentryProgressBox.classList.remove("hidden", "is-confirmed");
+      reentrySpinner.classList.remove("hidden");
+      reentryProgressText.textContent = "Solicitud en proceso...";
+      reentryBarFill.style.width = "0%";
+
+      // CASO A: PRIMER REINGRESO -> AUTOMÁTICO CON BARRA DE 4 SEGUNDOS
+      if (nextCount === 1) {
+        const startMs = Date.now();
+        const durationMs = 4000;
+
+        reentryProgressInterval = setInterval(() => {
+          const pct = Math.min(100, ((Date.now() - startMs) / durationMs) * 100);
+          reentryBarFill.style.width = `${pct}%`;
+        }, 60);
+
+        try {
+          const updatePromise = updateDoc(doc(db, "asistentes", cedula), {
+            ingresado: true,
+            horaIngreso: serverTimestamp(),
+            deviceId: CURRENT_DEVICE_ID,
+            gestionadoPor: `Reingreso automático (1/${MAX_REINGRESOS})`,
+            solicitudReingreso: false,
+            reingresosUsados: 1
+          });
+
+          const timerPromise = new Promise((res) => setTimeout(res, durationMs));
+          await Promise.all([updatePromise, timerPromise]);
+
+          clearInterval(reentryProgressInterval);
+          reentryProgressInterval = null;
+
+          reentryBarFill.style.width = "100%";
+          reentryProgressBox.classList.add("is-confirmed");
+          reentrySpinner.classList.add("hidden");
+          reentryProgressText.textContent = "✅ Solicitud confirmada";
+
+          await new Promise((res) => setTimeout(res, 650));
+          reentryProgressBox.classList.add("hidden");
+
+          saveTicketToDeviceList({ cedula, nombre });
+          renderValidTicket({ cedula, nombre });
+        } catch (err) {
+          console.error(err);
+          clearInterval(reentryProgressInterval);
+          reentryProgressInterval = null;
+          reentryProgressBox.classList.add("hidden");
+          btnRequestReentry.classList.remove("hidden");
+          btnRequestReentry.disabled = false;
+          alert("No se pudo procesar el reingreso. Verifica tu conexión o presenta tu manilla en puerta.");
+        }
+        return;
+      }
+
+      // CASO B: REINGRESOS #2 AL #5 -> NOTIFICACIÓN EN VIVO AL ADMIN
+      reentryBarFill.style.width = "65%";
+      try {
+        await updateDoc(doc(db, "asistentes", cedula), {
+          solicitudReingreso: true,
+          solicitudReingresoNumero: nextCount,
+          solicitudReingresoHora: serverTimestamp()
+        });
+
+        reentryBarFill.style.width = "100%";
+        reentryProgressBox.classList.add("is-confirmed");
+        reentrySpinner.classList.add("hidden");
+        reentryProgressText.textContent = "✓ Solicitud enviada • Presenta tu manilla para ingresar";
+
+        watchForAdminReentryApproval(cedula, nombre);
+      } catch (err) {
+        console.error(err);
+        reentryProgressBox.classList.add("hidden");
+        btnRequestReentry.classList.remove("hidden");
+        btnRequestReentry.disabled = false;
+        alert("No se pudo enviar la solicitud. Presenta tu manilla en el punto de control.");
+      }
+    });
+
     function renderValidTicket(person) {
+      stopPendingReentryWatcher();
       const list = getSavedTicketsList();
       const switcher = document.getElementById("savedTicketsSwitcher");
 
@@ -3318,32 +3903,19 @@
     const initialList = getSavedTicketsList();
     if (initialList.length > 0 && new URLSearchParams(window.location.search).get("pases") && isGateOpen()) {
       ticketModal.classList.remove("hidden");
+      document.body.classList.add("modal-open");
       renderValidTicket(initialList[0]);
     }
 
-    document.getElementById("ticketForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isGateOpen()) {
-        ticketModal.classList.add("hidden");
-        earlyPopupModal.classList.remove("hidden");
-        return;
-      }
+    // =========================================================
+    // VALIDACIÓN CON CONTINGENCIA ESCALONADA DE RED CONGESTIONADA
+    // =========================================================
+    let consecutiveNetworkFailures = 0;
 
-      const cedula = document.getElementById("cedulaInput").value.trim();
-      const spinner = document.getElementById("loadingSpinner");
-      const btnSubmit = document.getElementById("btnSubmitCedula");
-
-      if (!/^\d{10}$/.test(cedula)) {
-        alert("Ingresa un número de cédula válido de 10 dígitos.");
-        return;
-      }
-
-      btnSubmit.disabled = true;
-      spinner.classList.remove("hidden");
-
-      try {
-        const attendeeRef = doc(db, "asistentes", cedula);
-        const result = await runTransaction(db, async (transaction) => {
+    async function runAttendeeValidationTransaction(cedula) {
+      const attendeeRef = doc(db, "asistentes", cedula);
+      return Promise.race([
+        runTransaction(db, async (transaction) => {
           const snap = await transaction.get(attendeeRef);
           if (!snap.exists()) return { status: "NOT_FOUND" };
 
@@ -3360,38 +3932,124 @@
               });
             }
 
-            return { status: "ALREADY_USED", nombre: data.nombre, cedula, hora: horaTexto };
+            return {
+              status: "ALREADY_USED",
+              nombre: data.nombre,
+              cedula,
+              hora: horaTexto,
+              solicitudReingreso: data.solicitudReingreso === true,
+              reingresosUsados: typeof data.reingresosUsados === "number" ? data.reingresosUsados : 0
+            };
           }
 
+          const usedReentries = typeof data.reingresosUsados === "number" ? data.reingresosUsados : 0;
           transaction.update(attendeeRef, {
             ingresado: true,
             horaIngreso: serverTimestamp(),
             deviceId: CURRENT_DEVICE_ID,
-            gestionadoPor: "Auto-Puerta"
+            gestionadoPor: usedReentries > 0 ? `Reingreso (${usedReentries}/${MAX_REINGRESOS})` : "Auto-Puerta",
+            solicitudReingreso: false
           });
 
           return { status: "APPROVED", nombre: data.nombre, cedula };
-        });
+        }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("NETWORK_TIMEOUT")), 6500))
+      ]);
+    }
+
+    document.getElementById("ticketForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isGateOpen()) {
+        ticketModal.classList.add("hidden");
+        earlyPopupModal.classList.remove("hidden");
+        return;
+      }
+
+      const cedula = document.getElementById("cedulaInput").value.trim();
+      const spinner = document.getElementById("loadingSpinner");
+      const btnSubmit = document.getElementById("btnSubmitCedula");
+      const errorCardBox = document.getElementById("errorCardBox");
+
+      if (!/^\d{10}$/.test(cedula)) {
+        alert("Ingresa un número de cédula válido de 10 dígitos.");
+        return;
+      }
+
+      const localExisting = getSavedTicketsList().find((t) => t.cedula === cedula);
+      if (localExisting) {
+        saveTicketToDeviceList(localExisting);
+        renderValidTicket(localExisting);
+        return;
+      }
+
+      stopPendingReentryWatcher();
+      btnSubmit.disabled = true;
+      spinner.textContent = "Validando en base de datos...";
+      spinner.classList.remove("hidden");
+      errorCardBox.classList.remove("is-network-warning");
+      document.getElementById("errorIcon").textContent = "⛔";
+      btnRequestReentry.classList.add("hidden");
+      reentryProgressBox.classList.add("hidden");
+      lastAlreadyUsedAttendee = null;
+
+      try {
+        let result = null;
+        try {
+          result = await runAttendeeValidationTransaction(cedula);
+        } catch (firstAttemptErr) {
+          spinner.textContent = "Reintentando conexión...";
+          result = await runAttendeeValidationTransaction(cedula);
+        }
+
+        consecutiveNetworkFailures = 0;
 
         if (result.status === "APPROVED" || result.status === "RECOVERED") {
           saveTicketToDeviceList(result);
           renderValidTicket(result);
         } else if (result.status === "ALREADY_USED") {
+          lastAlreadyUsedAttendee = result;
           document.getElementById("errorTitle").textContent = "BOLETO YA UTILIZADO";
           document.getElementById("errorMessage").innerHTML =
-            `<strong>${result.nombre}</strong> - <strong>${result.cedula}</strong><br><br>Este usuario ya ingresó al evento a las <strong>${result.hora} horas</strong>.`;
+            `<strong>${escapeHtml(result.nombre)}</strong><br><strong>C.I. ${escapeHtml(result.cedula)}</strong><br><br>Este ingreso ya fue registrado a las <strong>${result.hora} horas</strong>.<br>Presenta tu manilla para ingresar.`;
+
+          btnRequestReentry.classList.remove("hidden");
+
+          if (result.reingresosUsados >= MAX_REINGRESOS) {
+            btnRequestReentry.disabled = true;
+            btnRequestReentry.textContent = "Límite de reingresos alcanzado • Presenta tu manilla";
+          } else if (result.solicitudReingreso) {
+            btnRequestReentry.disabled = true;
+            btnRequestReentry.textContent = "✓ Solicitud enviada • Presenta tu manilla para ingresar";
+            watchForAdminReentryApproval(result.cedula, result.nombre);
+          } else {
+            btnRequestReentry.disabled = false;
+            btnRequestReentry.textContent = "🙋 Solicitar reingreso";
+          }
+
           document.getElementById("btnErrorBackToSaved").classList.toggle("hidden", getSavedTicketsList().length === 0);
           showStep(stepError);
         } else {
           document.getElementById("errorTitle").textContent = "CÉDULA NO REGISTRADA";
           document.getElementById("errorMessage").textContent =
-            "Tu número de cédula no consta en la base de invitados del Aso Fest. Acércate al punto de soporte con tu manilla.";
+            "Tu número de cédula no consta en la base de invitados del Aso Fest. Acércate al punto de soporte con tu manilla puesta.";
           document.getElementById("btnErrorBackToSaved").classList.toggle("hidden", getSavedTicketsList().length === 0);
           showStep(stepError);
         }
       } catch (err) {
         console.error(err);
-        alert("Señal débil en la zona. Intenta nuevamente en unos segundos o acércate al punto de control mostrando tu manilla puesta y tu cédula.");
+        consecutiveNetworkFailures += 1;
+
+        if (consecutiveNetworkFailures >= 3) {
+          errorCardBox.classList.add("is-network-warning");
+          document.getElementById("errorIcon").textContent = "📶";
+          document.getElementById("errorTitle").textContent = "RED CONGESTIONADA";
+          document.getElementById("errorMessage").innerHTML =
+            `La señal en el recinto está saturada en este momento.<br><br><strong>Presenta tu manilla puesta al personal de puerta para ingresar</strong> y recuerda registrar tu ingreso aquí cuando la red esté disponible para participar en los sorteos.`;
+          document.getElementById("btnErrorBackToSaved").classList.toggle("hidden", getSavedTicketsList().length === 0);
+          showStep(stepError);
+        } else {
+          alert(`Señal intermitente (intento ${consecutiveNetworkFailures} de 3). Presiona nuevamente «REGISTRAR INGRESO» para completar tu boleto.`);
+        }
       } finally {
         btnSubmit.disabled = false;
         spinner.classList.add("hidden");
@@ -3399,7 +4057,7 @@
     });
 
     // =========================================================
-    // PANEL ADMIN & SUPER ADMIN CON CACHÉ OFFLINE DE SESIÓN
+    // PANEL ADMIN & SUPER ADMIN + NOTIFICACIONES DE REINGRESO EN VIVO
     // =========================================================
     const SUPER_ADMIN_USER = {
       cedula: "0401444765",
@@ -3424,6 +4082,22 @@
     let unsubscribePageVisits = null;
     let currentListFilter = "ENTERED";
     let currentSearchTerm = "";
+    let knownReentryRequestIds = new Set();
+
+    function playReentryBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.16);
+      } catch {}
+    }
 
     function getCachedAdminsList() {
       try {
@@ -3482,12 +4156,14 @@
     const adminManagerSection = document.getElementById("adminManagerSection");
     const addGuestSection = document.getElementById("addGuestSection");
     const raffleManagerSection = document.getElementById("raffleManagerSection");
+    const adminGuideDrawer = document.getElementById("adminGuideDrawer");
 
     function resetAdminSessionToLogin() {
       if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
       if (unsubscribeAdminsConfig) { unsubscribeAdminsConfig(); unsubscribeAdminsConfig = null; }
       if (unsubscribePageVisits) { unsubscribePageVisits(); unsubscribePageVisits = null; }
       allAttendees = [];
+      knownReentryRequestIds.clear();
       adminPassInput.value = "";
       adminLoginError.classList.add("hidden");
       adminDashboardContent.classList.add("hidden");
@@ -3495,6 +4171,8 @@
       adminManagerSection.classList.add("hidden");
       addGuestSection.classList.add("hidden");
       raffleManagerSection.classList.add("hidden");
+      adminGuideDrawer.classList.add("hidden");
+      document.getElementById("reentryAlertsBox").classList.add("hidden");
       btnToggleLiveList.textContent = "👁️ Ver Listado en Vivo";
       adminLoginBox.classList.remove("hidden");
     }
@@ -3502,11 +4180,21 @@
     document.getElementById("btnOpenAdmin").addEventListener("click", () => {
       resetAdminSessionToLogin();
       adminModal.classList.remove("hidden");
+      document.body.classList.add("modal-open");
     });
 
     document.getElementById("btnCloseAdmin").addEventListener("click", () => {
       resetAdminSessionToLogin();
       adminModal.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    });
+
+    document.getElementById("btnToggleAdminGuide").addEventListener("click", () => {
+      adminGuideDrawer.classList.toggle("hidden");
+    });
+
+    document.getElementById("btnCloseAdminGuide").addEventListener("click", () => {
+      adminGuideDrawer.classList.add("hidden");
     });
 
     btnAdminLogin.addEventListener("click", async () => {
@@ -3532,7 +4220,6 @@
             matchedName = SUPER_ADMIN_USER.nombre;
           }
         } else {
-          // Usa caché local primero para permitir ingreso incluso sin señal/Wi-Fi
           let mergedAdmins = getCachedAdminsList();
           try {
             const cfgSnap = await Promise.race([
@@ -3568,7 +4255,6 @@
           adminLoginBox.classList.add("hidden");
           adminDashboardContent.classList.remove("hidden");
 
-          // Herramientas exclusivas de Super Admin
           document.getElementById("btnUploadWrapper").classList.toggle("hidden", !isSuperAdmin);
           document.getElementById("btnDownloadCsv").classList.toggle("hidden", !isSuperAdmin);
           document.getElementById("btnToggleAdminManager").classList.toggle("hidden", !isSuperAdmin);
@@ -3595,13 +4281,120 @@
       }
     });
 
+    function getArrivalMillis(person) {
+      if (!person || !person.horaIngreso) return 0;
+      if (typeof person.horaIngreso.toMillis === "function") return person.horaIngreso.toMillis();
+      if (typeof person.horaIngreso.seconds === "number") return person.horaIngreso.seconds * 1000;
+      return 0;
+    }
+
+    function renderReentryAlertsBox() {
+      const box = document.getElementById("reentryAlertsBox");
+      const listEl = document.getElementById("reentryAlertsList");
+      const countEl = document.getElementById("reentryAlertsCount");
+
+      const pendingRequests = allAttendees.filter((a) => a.solicitudReingreso === true && a.ingresado === true);
+
+      if (pendingRequests.length === 0) {
+        box.classList.add("hidden");
+        listEl.innerHTML = "";
+        knownReentryRequestIds.clear();
+        return;
+      }
+
+      let hasNewAlert = false;
+      pendingRequests.forEach((req) => {
+        if (!knownReentryRequestIds.has(req.cedula)) {
+          knownReentryRequestIds.add(req.cedula);
+          hasNewAlert = true;
+        }
+      });
+
+      if (hasNewAlert) playReentryBeep();
+
+      box.classList.remove("hidden");
+      countEl.textContent = String(pendingRequests.length);
+
+      listEl.innerHTML = pendingRequests.map((req) => {
+        const usedNow = typeof req.reingresosUsados === "number" ? req.reingresosUsados : 1;
+        const nextNum = Math.min(MAX_REINGRESOS, usedNow + 1);
+        let horaSol = "Hace un momento";
+        if (req.solicitudReingresoHora && req.solicitudReingresoHora.toDate) {
+          horaSol = "Solicitado a las " + req.solicitudReingresoHora.toDate().toLocaleTimeString("es-EC", {
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          });
+        }
+        return `
+          <div class="reentry-alert-item">
+            <div class="reentry-alert-info">
+              <strong>${escapeHtml(req.nombre)}</strong> • C.I. ${escapeHtml(req.cedula)}
+              <small>Reingreso #${nextNum} de ${MAX_REINGRESOS} • ${horaSol} • Verifica su manilla puesta</small>
+            </div>
+            <div class="reentry-alert-actions">
+              <button type="button" class="btn-approve-reentry" data-approve-reentry-ced="${escapeHtml(req.cedula)}" data-approve-reentry-name="${escapeHtml(req.nombre)}" data-approve-next-num="${nextNum}">✓ Habilitar reingreso (${nextNum}/${MAX_REINGRESOS})</button>
+              <button type="button" class="btn-dismiss-reentry" data-dismiss-reentry-ced="${escapeHtml(req.cedula)}">✕ Rechazar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-approve-reentry-ced]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ced = btn.getAttribute("data-approve-reentry-ced");
+          const nom = btn.getAttribute("data-approve-reentry-name");
+          const nextNum = Number(btn.getAttribute("data-approve-next-num")) || 2;
+          btn.disabled = true;
+          btn.textContent = "Habilitando...";
+          try {
+            await updateDoc(doc(db, "asistentes", ced), {
+              ingresado: false,
+              horaIngreso: null,
+              deviceId: "",
+              gestionadoPor: "",
+              solicitudReingreso: false,
+              reingresosUsados: nextNum,
+              revocadoPor: `Reingreso #${nextNum} aprobado por ${currentAdminName} (${currentRole})`
+            });
+            knownReentryRequestIds.delete(ced);
+            const statusEl = document.getElementById("uploadStatus");
+            statusEl.classList.remove("hidden");
+            statusEl.textContent = `✅ Reingreso #${nextNum} habilitado para ${nom} (${ced}).`;
+          } catch (err) {
+            console.error(err);
+            alert("No se pudo habilitar el reingreso.");
+            btn.disabled = false;
+            btn.textContent = `✓ Habilitar reingreso (${nextNum}/${MAX_REINGRESOS})`;
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-dismiss-reentry-ced]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ced = btn.getAttribute("data-dismiss-reentry-ced");
+          btn.disabled = true;
+          try {
+            await updateDoc(doc(db, "asistentes", ced), {
+              solicitudReingreso: false
+            });
+            knownReentryRequestIds.delete(ced);
+          } catch (err) {
+            console.error(err);
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
     function initRealtimeDashboard(isSuperAdmin) {
+      getDocs(collection(db, "asistentes")).catch(() => {});
+
       if (!unsubscribeSnapshot) {
         unsubscribeSnapshot = onSnapshot(collection(db, "asistentes"), (snapshot) => {
           allAttendees = [];
           snapshot.forEach((d) => allAttendees.push({ cedula: d.id, ...d.data() }));
           allAttendees.sort((a, b) => (a.nombre || "").localeCompare(b.nombre || ""));
           updateDashboardKPIs();
+          renderReentryAlertsBox();
           if (!liveListSection.classList.contains("hidden")) {
             renderAttendeesTable();
           }
@@ -3610,9 +4403,10 @@
 
       if (!unsubscribePageVisits) {
         unsubscribePageVisits = onSnapshot(PAGE_VISITS_DOC, (snap) => {
-          const totalVisits = snap.exists() && typeof snap.data().total === "number"
+          const firestoreVisits = snap.exists() && typeof snap.data().total === "number"
             ? snap.data().total
             : 0;
+          const totalVisits = PAGE_VISITS_BASE + firestoreVisits;
           document.getElementById("kpiPageVisits").textContent = totalVisits.toLocaleString("es-EC");
         });
       }
@@ -3654,9 +4448,10 @@
         return;
       }
 
-      const headers = ["CEDULA", "NOMBRE", "ESTADO", "HORA_INGRESO", "GESTIONADO_POR", "ULTIMA_REVOCACION"];
+      const headers = ["CEDULA", "NOMBRE", "ESTADO", "REINGRESOS_USADOS", "HORA_INGRESO", "GESTIONADO_POR", "ULTIMA_REVOCACION"];
       const rows = allAttendees.map((p) => {
         const estado = p.ingresado === true ? "INGRESO" : "PENDIENTE";
+        const reingresos = typeof p.reingresosUsados === "number" ? `${p.reingresosUsados}/${MAX_REINGRESOS}` : "0/5";
         let horaStr = "";
         if (p.horaIngreso && p.horaIngreso.toDate) {
           horaStr = p.horaIngreso.toDate().toLocaleString("es-EC");
@@ -3665,6 +4460,7 @@
           p.cedula || "",
           (p.nombre || "").replace(/"/g, '""'),
           estado,
+          reingresos,
           horaStr,
           (p.gestionadoPor || "").replace(/"/g, '""'),
           (p.revocadoPor || "").replace(/"/g, '""')
@@ -3723,6 +4519,8 @@
           ingresado: autoCheckin,
           horaIngreso: autoCheckin ? serverTimestamp() : null,
           deviceId: "",
+          solicitudReingreso: false,
+          reingresosUsados: 0,
           gestionadoPor: autoCheckin ? `Agregado e ingresado por ${currentAdminName} (${currentRole})` : `Agregado por ${currentAdminName} (${currentRole})`
         });
 
@@ -3923,7 +4721,7 @@
     });
 
     // =========================================================
-    // LISTADO EN VIVO + BUSCADOR ANTI-TECLADO + REVOCAR + EDITAR NOMBRE
+    // LISTADO EN VIVO + ORDEN CRONOLÓGICO POR LLEGADA + MARCA DE REINGRESO
     // =========================================================
     const attendeeSearchInput = document.getElementById("attendeeSearchInput");
     const btnClearSearch = document.getElementById("btnClearSearch");
@@ -3941,7 +4739,6 @@
       }
     });
 
-    // Auto-scroll hacia el buscador al tocarlo para evitar que el teclado tape los nombres
     attendeeSearchInput.addEventListener("focus", () => {
       setTimeout(() => {
         if (listControlsBar && adminPanelBox) {
@@ -3978,7 +4775,15 @@
       const tbody = document.getElementById("attendeesTableBody");
       const isSuperAdmin = currentRole === "Super Admin";
 
-      const filtered = allAttendees.filter((person) => {
+      const enteredChronological = allAttendees
+        .filter((a) => a.ingresado === true)
+        .sort((a, b) => getArrivalMillis(a) - getArrivalMillis(b));
+      const arrivalOrderMap = new Map();
+      enteredChronological.forEach((person, idx) => {
+        arrivalOrderMap.set(person.cedula, idx + 1);
+      });
+
+      let filtered = allAttendees.filter((person) => {
         if (currentListFilter === "ENTERED" && person.ingresado !== true) return false;
         if (currentListFilter === "PENDING" && person.ingresado === true) return false;
 
@@ -3990,6 +4795,10 @@
         return true;
       });
 
+      if (currentListFilter === "ENTERED") {
+        filtered.sort((a, b) => getArrivalMillis(b) - getArrivalMillis(a));
+      }
+
       if (filtered.length === 0) {
         const emptyLabel = currentListFilter === "ENTERED"
           ? "Aún no hay asistentes ingresados con ese filtro."
@@ -3999,12 +4808,23 @@
       }
 
       tbody.innerHTML = filtered.map((p) => {
+        const reingresosCount = typeof p.reingresosUsados === "number" ? p.reingresosUsados : 0;
+        const reentryBadgeHtml = reingresosCount > 0
+          ? `<span class="reentry-tag-badge">↻ Reingresó (${reingresosCount}/${MAX_REINGRESOS})</span><br>`
+          : "";
+
         let estadoHtml = `
           <span class="status-pill-pending">PENDIENTE</span><br>
+          ${reentryBadgeHtml}
           <button type="button" class="btn-manual-checkin" data-checkin-ced="${escapeHtml(p.cedula)}" data-checkin-name="${escapeHtml(p.nombre)}">✓ Dar ingreso</button>
         `;
 
+        let arrivalBadgeHtml = "";
         if (p.ingresado === true) {
+          const orderNum = arrivalOrderMap.get(p.cedula);
+          if (orderNum) {
+            arrivalBadgeHtml = `<span class="td-arrival-badge">#${orderNum}</span><br>`;
+          }
           let horaTexto = "";
           if (p.horaIngreso && p.horaIngreso.toDate) {
             horaTexto = p.horaIngreso.toDate().toLocaleTimeString("es-EC", {
@@ -4015,7 +4835,8 @@
           }
           const origenTexto = p.gestionadoPor ? escapeHtml(p.gestionadoPor) : "Registrado";
           estadoHtml = `
-            <span class="status-pill-in">INGRESÓ</span>
+            <span class="status-pill-in">INGRESÓ</span><br>
+            ${reentryBadgeHtml}
             ${horaTexto ? `<span class="td-time-sub">${horaTexto}</span>` : ""}
             <span class="td-source-sub">${origenTexto}</span>
             <button type="button" class="btn-revoke-checkin" data-revoke-ced="${escapeHtml(p.cedula)}" data-revoke-name="${escapeHtml(p.nombre)}">↺ Revocar ingreso</button>
@@ -4028,14 +4849,13 @@
 
         return `
           <tr>
-            <td class="td-cedula">${escapeHtml(p.cedula)}</td>
+            <td class="td-cedula">${arrivalBadgeHtml}${escapeHtml(p.cedula)}</td>
             <td class="td-name">${escapeHtml(p.nombre)}${editBtnHtml}</td>
             <td>${estadoHtml}</td>
           </tr>
         `;
       }).join("");
 
-      // Acción: Dar ingreso manual
       tbody.querySelectorAll("[data-checkin-ced]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const ced = btn.getAttribute("data-checkin-ced");
@@ -4047,6 +4867,7 @@
             await updateDoc(doc(db, "asistentes", ced), {
               ingresado: true,
               horaIngreso: serverTimestamp(),
+              solicitudReingreso: false,
               gestionadoPor: `${currentAdminName} (${currentRole})`
             });
           } catch (err) {
@@ -4058,7 +4879,6 @@
         });
       });
 
-      // Acción: Revocar ingreso (habilitar entrada nuevamente)
       tbody.querySelectorAll("[data-revoke-ced]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const ced = btn.getAttribute("data-revoke-ced");
@@ -4072,6 +4892,7 @@
               horaIngreso: null,
               deviceId: "",
               gestionadoPor: "",
+              solicitudReingreso: false,
               revocadoPor: `${currentAdminName} (${currentRole})`
             });
           } catch (err) {
@@ -4083,7 +4904,6 @@
         });
       });
 
-      // Acción: Editar nombre (exclusivo Super Admin)
       if (isSuperAdmin) {
         tbody.querySelectorAll("[data-edit-ced]").forEach((btn) => {
           btn.addEventListener("click", async () => {
@@ -4134,7 +4954,6 @@
         }
       }
 
-      // Eliminar registros antiguos de pruebas que no estén en el nuevo CSV
       const existingSnap = await getDocs(collection(db, "asistentes"));
       const obsoleteIds = [];
       existingSnap.forEach((d) => {
@@ -4158,7 +4977,9 @@
             ingresado: false,
             horaIngreso: null,
             deviceId: "",
-            gestionadoPor: ""
+            gestionadoPor: "",
+            solicitudReingreso: false,
+            reingresosUsados: 0
           });
         });
         await batch.commit();
@@ -4170,20 +4991,20 @@
     });
 
     // =========================================================
-    // RESETEAR CONTEO A 0 (EXCLUSIVO SUPER ADMIN)
+    // RESETEAR CONTEO DE INGRESOS A 0 (SIN BORRAR VISITAS)
     // =========================================================
     document.getElementById("btnResetCount").addEventListener("click", async () => {
       if (currentRole !== "Super Admin") return;
-      const enteredList = allAttendees.filter((a) => a.ingresado === true);
+      const enteredList = allAttendees.filter((a) => a.ingresado === true || (a.reingresosUsados || 0) > 0);
 
       const confirmReset = confirm(
-        `⚠️ ATENCIÓN: Vas a reiniciar a "Pendiente" los ${enteredList.length} ingresos registrados hasta ahora y el contador de visitas.\n\n¿Deseas resetear el conteo a 0?`
+        `⚠️ ATENCIÓN: Vas a reiniciar a "Pendiente" los ${enteredList.length} ingresos y reingresos registrados hasta ahora.\n\n¿Deseas resetear el conteo de ingresos a 0?`
       );
       if (!confirmReset) return;
 
       const statusEl = document.getElementById("uploadStatus");
       statusEl.classList.remove("hidden");
-      statusEl.textContent = "Reseteando conteo en Firebase...";
+      statusEl.textContent = "Reseteando conteo de ingresos en Firebase...";
 
       const BATCH_SIZE = 450;
       for (let i = 0; i < enteredList.length; i += BATCH_SIZE) {
@@ -4194,20 +5015,19 @@
             ingresado: false,
             horaIngreso: null,
             deviceId: "",
-            gestionadoPor: ""
+            gestionadoPor: "",
+            solicitudReingreso: false,
+            reingresosUsados: 0
           });
         });
         await batch.commit();
       }
 
-      try {
-        await setDoc(PAGE_VISITS_DOC, { total: 0, ultimaVisita: serverTimestamp() }, { merge: true });
-      } catch {}
-
       try { localStorage.removeItem(STORAGE_LIST_KEY); } catch {}
+      vaultSet(STORAGE_LIST_KEY, []);
       try { document.cookie = "asofest_pases=; max-age=0; path=/"; } catch {}
       try { window.history.replaceState({}, "", window.location.pathname); } catch {}
-      statusEl.textContent = `✅ Conteo reiniciado a 0 (${enteredList.length} registros restablecidos).`;
+      statusEl.textContent = `✅ Conteo de ingresos reiniciado a 0 (${enteredList.length} registros restablecidos).`;
     });
   </script>
 </body>
